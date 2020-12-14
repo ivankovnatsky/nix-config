@@ -86,8 +86,8 @@ static const struct arg args[] = {
 
 	{ battery_perc,		"  %s%% ",	"BAT0" },
 
-	{ run_command,		"%s ",		"curl -s wttr.in/?format=\"+%c+%t\""},
-	{ keymap,		" %s ",	NULL },
+	{ keymap,		" %s",		NULL },
+	{ run_command,		"%s ",		"curl -s wttr.in/?format=\"+%t\""},
 
 	{ datetime,		"%s",		"%a %b %d %H:%M" },
 };
