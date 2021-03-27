@@ -1,26 +1,8 @@
-{ ... }:
-
 {
   programs.home-manager.enable = true;
 
   home.username = "ivan";
   home.homeDirectory = "/home/ivan";
-
-  imports = [
-    ./neovim/default.nix
-    ./xserver/main.nix
-
-    ./packages.nix
-    ./programs.nix
-    ./services.nix
-
-    ./alacritty.nix
-    ./git.nix
-    ./gtk.nix
-    ./i3status.nix
-    ./tmux.nix
-    ./zsh.nix
-  ];
 
   nixpkgs.config.allowUnfree = true;
   nixpkgs.overlays = [ (import ./overlays/default.nix) ];
@@ -44,6 +26,4 @@
       '';
     };
   };
-
-  home.stateVersion = "21.03";
 }
