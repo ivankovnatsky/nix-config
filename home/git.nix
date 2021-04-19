@@ -17,7 +17,6 @@
       };
 
       include.path = "~/.config/git/config-home";
-      includeIf."gitdir:~/Sources/Work/".path = "~/.config/git/config-work";
 
       merge.tool = "nvim";
 
@@ -40,15 +39,6 @@
         	email = "user@example.com"
         	name = "Ivan Kovnatsky"
         	signingKey = "user@example.com"
-      '';
-    };
-
-    ".config/git/config-work" = {
-      text = ''
-        [user]
-        	email = "user@work.example.com"
-        	name = "Ivan Kovnatsky"
-        	signingKey = "user@work.example.com"
       '';
     };
   };
