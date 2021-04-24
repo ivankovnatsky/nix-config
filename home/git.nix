@@ -36,9 +36,9 @@
     ".config/git/config-home" = {
       text = ''
         [user]
-        	email = "user@example.com"
+        	email = "75213+ivankovnatsky@users.noreply.github.com"
         	name = "Ivan Kovnatsky"
-        	signingKey = "user@example.com"
+        	signingKey = "75213+ivankovnatsky@users.noreply.github.com"
       '';
     };
   };
