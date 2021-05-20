@@ -33,6 +33,15 @@ in {
   sound.enable = true;
   time.timeZone = "Etc/UTC";
 
+  hardware = {
+    opengl = {
+      enable = true;
+
+      driSupport = true;
+      driSupport32Bit = true;
+    };
+  };
+
   programs = {
     seahorse.enable = true;
     dconf.enable = true;
