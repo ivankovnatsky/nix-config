@@ -36,7 +36,6 @@ in
 
   i18n.defaultLocale = "en_US.UTF-8";
   sound.enable = true;
-  time.timeZone = "Etc/UTC";
 
   hardware = {
     opengl = {
