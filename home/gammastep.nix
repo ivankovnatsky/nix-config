@@ -2,7 +2,9 @@
   services = {
     gammastep = {
       enable = true;
-      provider = "geoclue2";
+
+      latitude = "0.0,";
+      longitude = "0.0";
 
       settings = {
         # otherwise causes funky color tilt
