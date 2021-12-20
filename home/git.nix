@@ -9,7 +9,6 @@ in
   home.packages = with pkgs; [
     gitAndTools.pre-commit
     git-crypt
-    lastpass-cli
     pinentry
     (rbw.override { withFzf = true; })
   ];
@@ -74,8 +73,6 @@ in
           email = "user@work.example.com"
           name = "Ivan Kovnatsky"
           signingKey = "user@work.example.com"
-        [credential]
-          helper = "lastpass";
       '';
     };
   };
