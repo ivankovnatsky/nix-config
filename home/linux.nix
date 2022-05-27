@@ -104,9 +104,7 @@ in
   services = {
     ${config.variables.nightShiftManager} = {
       enable = true;
-
-      latitude = "0.0";
-      longitude = "0.0";
+      provider = "geoclue2";
 
       temperature = {
         day = 5500;
