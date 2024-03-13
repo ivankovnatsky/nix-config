@@ -11,6 +11,10 @@
 
   time.timeZone = "Etc/UTC";
 
+  variables = {
+    enableFishShell = false;
+  };
+
   nixpkgs.overlays = [
     (
       self: super: {
