@@ -12,6 +12,7 @@
   time.timeZone = "Etc/UTC";
 
   variables = {
+    darkMode = false;
     enableFishShell = false;
   };
 
