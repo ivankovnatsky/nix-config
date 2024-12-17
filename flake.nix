@@ -198,8 +198,8 @@
           ];
         };
 
-        "Ivans-MBP0" = makeDarwinConfig {
-          hostname = "Ivans-MBP0";
+        "Work-Macbook-Name-Lastname" = makeDarwinConfig {
+          hostname = "Work-Macbook-Name-Lastname";
           system = "aarch64-darwin";
           username = "Ivan.Kovnatskyi";
           modules = [
