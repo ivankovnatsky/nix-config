@@ -72,7 +72,7 @@
         { username, ... }:
         {
           # Kandji sets it automatically, kept for reference.
-          # networking.hostName = "Work-Macbook-Name-Lastname";
+          networking.hostName = "Work-Macbook-Name-Lastname";
           users.users.${username}.home = "/Users/${username}";
           system.stateVersion = 4;
         }
