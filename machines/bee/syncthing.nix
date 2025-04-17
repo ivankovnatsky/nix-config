@@ -63,6 +63,9 @@
         "Ivans-MacBook-Pro" = {
           id = config.secrets.syncthing.devices.IvansMacBookPro;
         };
+        "Ally" = {
+          id = "AAAAAAA-BBBBBBB-CCCCCCC-DDDDDDD-EEEEEEE-FFFFFFF-GGGGGGG-HHHHHHH";
+        };
       };
 
       # Define your folders here
