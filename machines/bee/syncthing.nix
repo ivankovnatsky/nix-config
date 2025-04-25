@@ -37,8 +37,8 @@
         insecureSkipHostcheck = false;
         insecureAllowFrameLoading = false;
 
-        user = config.secrets.syncthingCredentials.username;
-        password = config.secrets.syncthingCredentials.hashedPassword;
+        user = config.secrets.syncthing.credentials.username;
+        password = config.secrets.syncthing.credentials.hashedPassword;
       };
 
       # Global options
@@ -54,9 +54,6 @@
 
       # Define your devices here
       devices = {
-        "Work-Macbook-Name-Lastname" = { 
-          id = config.secrets.syncthing.devices.WorkMacbookNameLastname;
-        };
         "Ivans-Mac-mini" = {
           id = config.secrets.syncthing.devices.IvansMacMini;
         };
@@ -66,8 +63,11 @@
         "Ivans-MacBook-Pro" = {
           id = config.secrets.syncthing.devices.IvansMacBookPro;
         };
+        "Work-Macbook-Name-Lastname" = {
+          id = config.secrets.syncthing.devices.WorkMacbookNameLastname;
+        };
         "Ally" = {
-          id = "AAAAAAA-BBBBBBB-CCCCCCC-DDDDDDD-EEEEEEE-FFFFFFF-GGGGGGG-HHHHHHH";
+          id = config.secrets.syncthing.devices.Ally;
         };
       };
 
