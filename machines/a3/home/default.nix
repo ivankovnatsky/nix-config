@@ -14,7 +14,7 @@
     ./gnome.nix
     ./kde.nix
     ./flags.nix
-    ./home-session-vars.nix
+    ../../../home/home-session-vars.nix
     ./firefox.nix
     ./packages.nix
     ./syncthing.nix
