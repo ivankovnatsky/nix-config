@@ -66,9 +66,6 @@
         "Work-Macbook-Name-Lastname" = {
           id = config.secrets.syncthing.devices.WorkMacbookNameLastname;
         };
-        "Ally" = {
-          id = config.secrets.syncthing.devices.Ally;
-        };
       };
 
       # Define your folders here
@@ -78,8 +75,10 @@
           label = "nixos-config";
           path = "/home/ivan/Sources/github.com/ivankovnatsky/nixos-config";
           devices = [
-            "Work-Macbook-Name-Lastname"
             "Ivans-Mac-mini"
+            "Ivans-MacBook-Air"
+            "Ivans-MacBook-Pro"
+            "Work-Macbook-Name-Lastname"
           ];
         };
       };
