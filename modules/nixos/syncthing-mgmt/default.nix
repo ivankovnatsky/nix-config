@@ -64,19 +64,26 @@ in
     };
 
     devices = mkOption {
-      type = types.attrsOf types.str;
-      default = {};
-      example = {
-        "Device-Name" = "AAAA111-BBBB222-CCCC333-DDDD444-EEEE555-FFFF666-GGGG777-HHHH888";
-      };
-      description = "Devices to add to Syncthing (name = device ID)";
+      type = types.listOf types.str;
+      default = [];
+      example = [ "Device-Name" "Another-Device" ];
+      description = ''
+        List of device names to connect to on this machine.
+        Device IDs are looked up from deviceDefinitionsFile.
+        Devices referenced in folders are automatically included.
+      '';
     };
 
-    devicesFile = mkOption {
+    deviceDefinitionsFile = mkOption {
       type = types.nullOr types.path;
       default = null;
       example = "/run/secrets/syncthing-devices.json";
-      description = "Path to JSON file containing devices (alternative to devices option)";
+      description = ''
+        Path to JSON file containing device name to ID mappings (device registry).
+        This acts as a lookup table for all known devices.
+        Devices are merged with the 'devices' option (this file takes precedence).
+        Only devices referenced in folders will actually be configured.
+      '';
     };
 
     folders = mkOption {
@@ -192,10 +199,28 @@ in
               '{username: $username, password: $password}')
           ''}
 
-          DEVICES_JSON='${builtins.toJSON cfg.devices}'
-          ${optionalString (cfg.devicesFile != null) ''
-            # Strip leading whitespace from each line and compact JSON
-            DEVICES_JSON=$(cat ${cfg.devicesFile} | ${pkgs.jq}/bin/jq -c .)
+          ${if cfg.deviceDefinitionsFile != null then ''
+            # Load full device registry from file
+            ALL_DEVICES=$(cat ${cfg.deviceDefinitionsFile} | ${pkgs.jq}/bin/jq -c .)
+
+            # Extract device names from folders configuration
+            FOLDERS_JSON_TMP='${builtins.toJSON cfg.folders}'
+            FOLDER_DEVICES=$(echo "$FOLDERS_JSON_TMP" | ${pkgs.jq}/bin/jq -r '[.[] | .devices[]] | unique | .[]')
+
+            # Combine explicit devices list with folder devices
+            EXPLICIT_DEVICES='${builtins.toJSON cfg.devices}'
+            NEEDED_DEVICES=$(echo "$EXPLICIT_DEVICES" | ${pkgs.jq}/bin/jq -r '.[]'; echo "$FOLDER_DEVICES" | sort -u)
+
+            # Filter device registry to only needed devices
+            DEVICES_JSON=$(echo "$ALL_DEVICES" | ${pkgs.jq}/bin/jq -c \
+              --argjson needed "$(echo "$NEEDED_DEVICES" | ${pkgs.jq}/bin/jq -R -s 'split("\n") | map(select(length > 0)) | unique')" \
+              'with_entries(select(.key as $k | $needed | index($k)))')
+
+            echo "Configured devices (from registry):" >&2
+            echo "$DEVICES_JSON" | ${pkgs.jq}/bin/jq -r 'keys[]' >&2
+          '' else ''
+            # No device registry, devices must be empty
+            DEVICES_JSON='{}'
           ''}
 
           FOLDERS_JSON='${builtins.toJSON cfg.folders}'
