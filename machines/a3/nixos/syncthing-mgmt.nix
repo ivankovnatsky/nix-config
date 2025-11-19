@@ -26,6 +26,7 @@
       "a3" # This machine
       "Ivans-Mac-mini"
       "Ivans-MacBook-Pro"
+      "Ivans-MacBook-Air"
       "Work-Macbook-Name-Lastname"
       "steamdeck"
     ];
@@ -39,6 +40,7 @@
           "a3"
           "Ivans-Mac-mini"
           "Ivans-MacBook-Pro"
+          "Ivans-MacBook-Air"
           "steamdeck"
         ];
       };
