@@ -26,6 +26,7 @@
       "a3" # This machine
       "Ivans-Mac-mini"
       "Ivans-MacBook-Pro"
+      "Work-Macbook-Name-Lastname"
       "steamdeck"
     ];
 
@@ -49,7 +50,32 @@
           "a3"
           "Ivans-Mac-mini"
           "Ivans-MacBook-Pro"
+          "Work-Macbook-Name-Lastname"
           "steamdeck"
+        ];
+      };
+
+      "kwhyl-jbqmu" = {
+        path = "/home/${username}/Sources/github.com/NixOS/nixpkgs";
+        label = "Sources/github.com/NixOS/nixpkgs";
+        devices = [
+          "Work-Macbook-Name-Lastname"
+        ];
+      };
+
+      "nixos-config-ai-docs" = {
+        path = "/home/${username}/Sources/github.com/ivankovnatsky/nixos-config-ai-docs";
+        label = "Sources/github.com/ivankovnatsky/nixos-config-ai-docs";
+        devices = [
+          "Work-Macbook-Name-Lastname"
+        ];
+      };
+
+      "ryjnn-fdrug" = {
+        path = "/home/${username}/Sources/github.com/ivankovnatsky/notes";
+        label = "Sources/github.com/ivankovnatsky/notes";
+        devices = [
+          "Work-Macbook-Name-Lastname"
         ];
       };
     };
