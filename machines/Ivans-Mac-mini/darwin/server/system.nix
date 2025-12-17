@@ -1,4 +1,6 @@
 {
+  time.timeZone = "Etc/UTC";
+
   system = {
     defaults = {
       CustomUserPreferences = {
