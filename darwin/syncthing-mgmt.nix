@@ -33,6 +33,7 @@ in
       "Ivans-MacBook-Air"
       "Ivans-MacBook-Pro"
       "Work-Macbook-Name-Lastname"
+      "steamdeck"
     ];
 
     # Folders can reference devices by name (resolved from deviceDefinitionsFile)
@@ -63,6 +64,7 @@ in
         devices = [
           "Ivans-Mac-mini"
           "Ivans-MacBook-Pro"
+          "steamdeck"
           "Ivans-MacBook-Air"
           "a3"
         ];
@@ -77,6 +79,7 @@ in
           "Ivans-MacBook-Air"
           "Work-Macbook-Name-Lastname"
           "a3"
+          "steamdeck"
         ];
       };
 
