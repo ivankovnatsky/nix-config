@@ -29,7 +29,6 @@
       "Ivans-MacBook-Pro"
       "Ivans-MacBook-Air"
       "Work-Macbook-Name-Lastname"
-      "steamdeck"
     ];
 
     # Folders can reference devices by name (resolved from deviceDefinitionsFile)
@@ -63,7 +62,6 @@
           "Ivans-MacBook-Air"
           "Work-Macbook-Name-Lastname"
           "a3"
-          "steamdeck"
         ];
       };
     };
