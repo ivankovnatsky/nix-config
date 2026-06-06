@@ -25,7 +25,6 @@
     devices = [
       "Ivans-Mac-mini" # This machine
       "a3"
-      "Ivans-iPhone"
       "Ivans-MacBook-Pro"
       "Ivans-MacBook-Air"
       "Work-Macbook-Name-Lastname"
