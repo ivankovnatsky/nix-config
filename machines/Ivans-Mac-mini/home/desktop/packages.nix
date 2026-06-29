@@ -1,7 +1,8 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    smctemp
-    launchd-mgmt
+    genpass
+    go-grip
+    ssh-to-age
   ];
 }
