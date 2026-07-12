@@ -28,7 +28,6 @@
       "Ivans-iPhone"
       "Ivans-MacBook-Pro"
       "Ivans-MacBook-Air"
-      "Work-Macbook-Name-Lastname"
     ];
 
     # Folders can reference devices by name (resolved from deviceDefinitionsFile)
