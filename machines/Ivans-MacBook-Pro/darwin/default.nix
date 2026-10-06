@@ -23,7 +23,7 @@
     ../../../system/documentation.nix
     ../../../system/nix.nix
     ../../../system/sops-secrets.nix
-    ../../Ivans-MacBook-Air/darwin/users.nix
+    ./users.nix
     ./accessibility.nix
     ./dns.nix
     ./login-items.nix

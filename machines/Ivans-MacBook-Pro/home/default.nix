@@ -61,9 +61,9 @@
     ../../../modules/home/tools
     ../../../modules/home/unison
     ../../../modules/inventory
-    ../../Ivans-MacBook-Air/home/dock.nix
-    ../../Ivans-MacBook-Air/home/packages.nix
-    ../../Ivans-MacBook-Air/home/reposync.nix
+    ./dock.nix
+    ./packages.nix
+    ./reposync.nix
     ./settings-daemon.nix
   ];
 }
