@@ -4,12 +4,22 @@ keys:
   - &a3-user age1rw5u356cck5mx4ee5hjtqlc2380ycyvctddl6l3kwfj2nkqksf4qclnx0w
   - &mini age1t3hxyftxh0mqtj7j9nh9h4ph6g5j00frsvqvptjh8emtv9my8qcqx982ka
   - &mini-user age1s7wndc459u3azqegj66wcj5y9yydymnpwt7vzazsxagv3sjcwsfs2enwdu
-  - &macbook-pro age1grre437d8vhr7wlq2h05mtn8ufxddwdktzv6aw60qyuqgy87t4ps0f2tgs
-  - &macbook-pro-user age1x42q97xw3synk305twvsxkslld2205h97t8d9z8hy8vl8hzcpgas6d48rh
   - &macbook-air age13sfhwx56gvfzprjzg2guzf5l27jsk5szu2n54tfc80q7s84w8etsfw550z
   - &macbook-air-user age13qs0kqn9gnyuv30xehzls8cvshs372j0g02lthfvn36s53erp4tsy2n854
+  # Separate identity: only this machine can read its own secrets, and it is not
+  # a recipient of the shared secrets/default.yaml.
+  - &mooings-macbook-pro age1rmjy5v2zgh6uqmhc0d05acusfexu6vcg0vqs6u2nv7xdpe8ckfnsms6jmw
+  - &mooing 96AD12B9B3F7D65047FDC1095662DFA75DBE66B9
 
 creation_rules:
+  # Must come before the generic rule below: sops uses the first match, and
+  # `secrets/.*\.yaml$` would match this path too.
+  - path_regex: machines/Mooings-MacBook-Pro/secrets/.*\.yaml$
+    key_groups:
+    - pgp:
+      - *mooing
+      age:
+      - *mooings-macbook-pro
   - path_regex: secrets/.*\.yaml$
     key_groups:
     - pgp:
@@ -19,7 +29,5 @@ creation_rules:
       - *a3-user
       - *mini
       - *mini-user
-      - *macbook-pro
-      - *macbook-pro-user
       - *macbook-air
       - *macbook-air-user
