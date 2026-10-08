@@ -5,7 +5,7 @@
     ../../../darwin/flags.nix
     ../../../darwin/fonts.nix
     ../../../darwin/git.nix
-    ../../../darwin/homebrew.nix
+    # ../../../darwin/homebrew.nix
     ../../../darwin/init.nix
     ../../../darwin/nix.nix
     ../../../darwin/no-dock-restart.nix
@@ -15,17 +15,18 @@
     ../../../darwin/system.nix
     ../../../darwin/users.nix
     ../../../modules/darwin/launchd
-    ../../../modules/darwin/nextdns
     ../../../modules/darwin/pam
     ../../../modules/darwin/sudo
     ../../../modules/flags
     ../../../modules/inventory
     ../../../system/documentation.nix
     ../../../system/nix.nix
-    ../../../system/sops-secrets.nix
-    ./users.nix
     ./accessibility.nix
     ./dns.nix
+    ./git-identity.nix
+    ./homebrew.nix
     ./login-items.nix
+    ./nextdns
+    ./users.nix
   ];
 }
