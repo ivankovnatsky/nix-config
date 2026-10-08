@@ -38,10 +38,34 @@ let
         };
         description = "Variables to substitute from file contents (@KEY@ → file content)";
       };
+
+      apiKeyFile = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = "/run/secrets/nextdns-api-key";
+        description = "API key file; null uses the home-manager sops-nix default path";
+      };
+
+      profileIdFile = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = "/run/secrets/nextdns-profile-mooing";
+        description = "Profile id file; null uses the home-manager sops-nix default path";
+      };
     };
   };
 
   enabledProfiles = filterAttrs (_: profile: profile.enable) cfg;
+
+  # Optional --api-key-file/--profile-id-file flags (trailing space included).
+  secretFileArgs =
+    profile:
+    concatMapStrings (a: a + " ") (
+      optionals (profile.apiKeyFile != null) [ "--api-key-file ${escapeShellArg profile.apiKeyFile}" ]
+      ++ optionals (profile.profileIdFile != null) [
+        "--profile-id-file ${escapeShellArg profile.profileIdFile}"
+      ]
+    );
 
   mkSyncScript =
     name: profile:
@@ -77,7 +101,7 @@ let
 
       ${pkgs.nextdns-mgmt}/bin/nextdns-mgmt update \
         --name "${name}" \
-        --profile-file "$PROFILE_JSON" 2>&1 || echo "Warning: NextDNS update for ${name} failed with exit code $?"
+        ${secretFileArgs profile}--profile-file "$PROFILE_JSON" 2>&1 || echo "Warning: NextDNS update for ${name} failed with exit code $?"
 
       echo "NextDNS profile ${name} update completed"
     '';
