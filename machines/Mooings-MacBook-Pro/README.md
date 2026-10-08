@@ -110,6 +110,9 @@ aws-sso login
 aws-sso setup profiles --force   # writes ~/.aws/config profiles
 ```
 
+For several accounts at once, turn on multi-session support in the AWS console
+(account menu → Turn on multi-session support).
+
 ## rbw
 
 ```console
