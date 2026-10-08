@@ -24,6 +24,7 @@
     ./accessibility.nix
     ./aws-sso.nix
     ./dns.nix
+    ./fulldiskaccess.nix
     ./git-identity.nix
     ./homebrew.nix
     ./login-items.nix
