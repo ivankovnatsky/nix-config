@@ -60,7 +60,7 @@ let
   # Optional --api-key-file/--profile-id-file flags; null values are omitted.
   secretFileArgs =
     profile:
-    lib.cli.toGNUCommandLineShell { } {
+    lib.cli.toCommandLineShellGNU { } {
       api-key-file = profile.apiKeyFile;
       profile-id-file = profile.profileIdFile;
     };
