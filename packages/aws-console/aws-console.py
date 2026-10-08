@@ -6,6 +6,10 @@ Reads ~/.aws/config for SSO profiles (anything whose credential_process line
 contains an iam::<acct>:role/<role> ARN) and ~/.aws-sso/config.yaml for the
 SSO portal start URL (AWS_SSO_START_URL env var overrides).
 
+The console opens in --region, else DefaultRegion from ~/.aws-sso/config.yaml.
+Without either, AWS picks the region (the account's default Region setting or
+the last one used).
+
 With no flags it shows an fzf picker. --account / --role narrow the candidates;
 when they leave exactly one match the picker is skipped (non-interactive use).
 """
@@ -24,6 +28,7 @@ AWS_CONFIG = Path.home() / ".aws" / "config"
 AWS_SSO_CONFIG = Path.home() / ".aws-sso" / "config.yaml"
 ARN_RE = re.compile(r"arn:aws:iam::(\d+):role/(\S+)")
 START_URL_RE = re.compile(r"^\s*StartUrl:\s*(\S+)", re.MULTILINE)
+DEFAULT_REGION_RE = re.compile(r"^\s*DefaultRegion:\s*(\S+)", re.MULTILINE)
 
 
 def load_start_url() -> str:
@@ -37,6 +42,16 @@ def load_start_url() -> str:
     raise click.ClickException(
         f"SSO start URL not found. Set AWS_SSO_START_URL or populate {AWS_SSO_CONFIG}"
     )
+
+
+def load_region(region: str | None) -> str | None:
+    if region:
+        return region
+    if AWS_SSO_CONFIG.is_file():
+        m = DEFAULT_REGION_RE.search(AWS_SSO_CONFIG.read_text())
+        if m:
+            return m.group(1)
+    return None
 
 
 def load_profiles() -> list[tuple[str, str, str]]:
@@ -96,13 +111,20 @@ def match(
 )
 @click.option("-r", "--role", help="Exact SSO role name.")
 @click.option(
+    "-R",
+    "--region",
+    help="Console region (default: DefaultRegion in ~/.aws-sso/config.yaml).",
+)
+@click.option(
     "-p",
     "--print",
     "print_url",
     is_flag=True,
     help="Print the URL instead of opening it.",
 )
-def main(account: str | None, role: str | None, print_url: bool) -> None:
+def main(
+    account: str | None, role: str | None, region: str | None, print_url: bool
+) -> None:
     """Open the AWS SSO console for a selected profile."""
     start_url = load_start_url()
     entries = load_profiles()
@@ -119,7 +141,14 @@ def main(account: str | None, role: str | None, print_url: bool) -> None:
     else:
         _, account_id, role_name = pick(candidates)
 
-    qs = urllib.parse.urlencode({"account_id": account_id, "role_name": role_name})
+    params = {"account_id": account_id, "role_name": role_name}
+    console_region = load_region(region)
+    if console_region:
+        params["destination"] = (
+            f"https://{console_region}.console.aws.amazon.com/console/home"
+            f"?region={console_region}"
+        )
+    qs = urllib.parse.urlencode(params)
     url = f"{start_url.rstrip('/')}/#/console?{qs}"
     if print_url:
         click.echo(url)
