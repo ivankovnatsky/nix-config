@@ -30,6 +30,7 @@
     # Kubernetes
     (wrapHelm kubernetes-helm { plugins = with pkgs.kubernetes-helmPlugins; [ helm-secrets ]; })
     k8s-context
+    k9s
     kail
     krew
     kubecolor
