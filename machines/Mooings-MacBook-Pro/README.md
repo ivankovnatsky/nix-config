@@ -1,0 +1,109 @@
+# nix-darwin
+
+Install claude code CLI:
+https://code.claude.com/docs/en/quickstart#native-install-recommended
+
+Install nix using determinate system:
+
+(Probably a good idea to check for the latest release)
+
+```console
+curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix \
+  | sh -s -- install
+
+. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+```
+
+Install Developer tools, they still needed for brew to work normally, run any
+git command for that.
+
+Grant Terminal Full Disk Access: System Settings → Privacy & Security → Full
+Disk Access → enable Terminal.
+
+Check instructions here:
+
+<https://github.com/nix-darwin/nix-darwin>
+
+Install rosetta:
+
+```console
+softwareupdate --install-rosetta
+```
+
+Enable Remote Login (SSH) to generate host keys for sops-nix:
+
+```console
+sudo systemsetup -setremotelogin on
+```
+
+SSH from another machine to trigger host key generation:
+
+```console
+ssh Mooings-MacBook-Pro.local
+sudo systemsetup -setremotelogin off   # host keys exist now; SSH not needed
+```
+
+Finally:
+
+```console
+sudo nix --extra-experimental-features nix-command --extra-experimental-features \
+  flakes run nix-darwin -- switch  --flake ".#Mooings-MacBook-Pro"
+sudo mv /etc/nix/nix.conf /etc/nix/nix.conf.before-nix-darwin
+sudo mv /etc/zshenv /etc/zshenv.before-nix-darwin
+```
+
+## Secrets (sops)
+
+Own file. Host key (age) decrypts on activation, GPG key edits. Not a recipient
+of `secrets/default.yaml`.
+
+GPG key:
+
+```console
+gpg --full-generate-key
+gpg --list-secret-keys --keyid-format long   # copy the fingerprint
+```
+
+Host key:
+
+```console
+nix shell nixpkgs#ssh-to-age -c ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub
+```
+
+Add both keys to the Mooing rule in `.sops.yaml` (above the generic rule).
+
+Create or edit:
+
+```console
+sops machines/Mooings-MacBook-Pro/secrets/default.yaml
+```
+
+## Git signing (GitHub identity)
+
+`home/git.nix`: Mooing identity by default, main GitHub identity under
+`~/Sources/github.com/ivankovnatsky/`. The Mooing name and email live in sops
+(`darwin/git-identity.nix`).
+
+Both identities sign with the same GPG key, which needs both emails as uids:
+
+```console
+gpg --quick-add-uid 5662DFA75DBE66B9 "Ivan Kovnatsky <75213+ivankovnatsky@users.noreply.github.com>"
+gpg --check-trustdb   # new uid shows [unknown] until the trustdb is rebuilt
+gpg -K 5662DFA75DBE66B9   # uid should show [ultimate]
+# export only the GitHub uid, so the other email isn't published
+gpg --armor --export-options export-minimal \
+  --export-filter keep-uid="mbox=75213+ivankovnatsky@users.noreply.github.com" \
+  --export 5662DFA75DBE66B9 | pbcopy
+```
+
+Paste into GitHub → Settings → SSH and GPG keys → New GPG key.
+
+## Homebrew Package Management
+
+### Update Workflow
+
+1. Update homebrew flakes to get latest package definitions:
+
+   ```console
+   make flake-update-homebrew
+   ```
