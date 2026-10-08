@@ -43,8 +43,19 @@ def login_list() -> list[str]:
     return items
 
 
-def login_add(app_name: str) -> bool:
-    app_path = f"/Applications/{app_name}.app"
+def _app_name(entry: str) -> str:
+    """Login item name: the bundle name for a path, else the entry itself."""
+    return Path(entry).stem if "/" in entry else entry
+
+
+def _app_path(entry: str) -> str:
+    """Accept a full .app path (e.g. ~/Applications/Home Manager Apps/X.app)
+    or a bare name resolved under /Applications."""
+    return entry if "/" in entry else f"/Applications/{entry}.app"
+
+
+def login_add(entry: str) -> bool:
+    app_path = _app_path(entry)
     if not Path(app_path).exists():
         print(f"Error: {app_path} does not exist", file=sys.stderr)
         return False
@@ -84,10 +95,10 @@ def login_set(target_apps: list[str]) -> bool:
         return False
 
     current = set(current_list)
-    target = set(target_apps)
+    target = {_app_name(a) for a in target_apps}
 
     to_remove = current - target
-    to_add = target - current
+    to_add = [a for a in target_apps if _app_name(a) not in current]
 
     if not to_remove and not to_add:
         print("Skipping login set (already configured)")
@@ -103,7 +114,7 @@ def login_set(target_apps: list[str]) -> bool:
             ok = False
     for app in sorted(to_add):
         if login_add(app):
-            print(f"Added login item: {app}")
+            print(f"Added login item: {_app_name(app)}")
         else:
             ok = False
     try:
@@ -150,7 +161,7 @@ def register(cli):
             ok = True
             for app in app_list:
                 existing = login_list()
-                if app in existing:
+                if _app_name(app) in existing:
                     print(f"Already a login item: {app}")
                     continue
                 if login_add(app):
