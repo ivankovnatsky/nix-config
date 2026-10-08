@@ -38,6 +38,7 @@
     ../../../home/ranger.nix
     ../../../home/rebuild-diff.nix
     ../../../home/safari.nix
+    ../../../home/ssh.nix
     ../../../home/starship
     ../../../home/summarize.nix
     # FIXME: Needs sops secrets (syncthing-devices); re-enable with sops.
