@@ -189,7 +189,11 @@ in
       # (used to scroll in less) hits the shell and exits the terminal instead
       iniContent.core.pager = lib.mkForce "LESS=R delta";
 
-      settings.credential.helper = "${forgejoCredentialHelper}";
+      # Only when sops provides the Forgejo secrets (absent on machines without
+      # a sops identity, e.g. Mooings-MacBook-Pro).
+      settings.credential.helper = lib.mkIf (
+        config.sops.secrets ? external-domain
+      ) "${forgejoCredentialHelper}";
 
       settings = {
         mergetool =
