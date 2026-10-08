@@ -57,15 +57,21 @@ let
 
   enabledProfiles = filterAttrs (_: profile: profile.enable) cfg;
 
-  # Optional --api-key-file/--profile-id-file flags (trailing space included).
+  # Optional --api-key-file/--profile-id-file flags; null values are omitted.
   secretFileArgs =
     profile:
-    concatMapStrings (a: a + " ") (
-      optionals (profile.apiKeyFile != null) [ "--api-key-file ${escapeShellArg profile.apiKeyFile}" ]
-      ++ optionals (profile.profileIdFile != null) [
-        "--profile-id-file ${escapeShellArg profile.profileIdFile}"
-      ]
-    );
+    lib.cli.toGNUCommandLineShell { } {
+      api-key-file = profile.apiKeyFile;
+      profile-id-file = profile.profileIdFile;
+    };
+
+  # Secret files set explicitly (e.g. system sops in /run/secrets).
+  secretFiles =
+    profile:
+    filter (f: f != null) [
+      profile.apiKeyFile
+      profile.profileIdFile
+    ];
 
   mkSyncScript =
     name: profile:
@@ -74,14 +80,27 @@ let
 
       echo "Updating NextDNS profile ${name}..."
 
-      # API key and profile id are read by the CLI from
+      # API key and profile id: apiKeyFile/profileIdFile when set, otherwise
       # ~/.config/sops-nix/secrets/{nextdns-api-key,nextdns-profile-${name}}.
-
+      ${optionalString (secretFiles profile != [ ]) ''
+        # This agent runs at login; system sops may still be decrypting
+        # /run/secrets after boot, so wait (up to 2 minutes) for the files.
+        for _ in $(${pkgs.coreutils}/bin/seq 60); do
+          ready=1
+          for f in ${escapeShellArgs (secretFiles profile)}; do
+            [ -r "$f" ] || ready=0
+          done
+          [ "$ready" = 1 ] && break
+          ${pkgs.coreutils}/bin/sleep 2
+        done
+      ''}
       STATE_DIR=$(${pkgs.coreutils}/bin/mktemp -d -t nextdns-mgmt.XXXXXX)
       ${pkgs.coreutils}/bin/chmod 700 "$STATE_DIR"
       trap '${pkgs.coreutils}/bin/rm -rf "$STATE_DIR"' EXIT
       PROFILE_JSON="$STATE_DIR/profile.json"
       SED_SCRIPT="$STATE_DIR/sed-script"
+      # Exists even when the profile has no vars, so sed -f below can't fail.
+      : > "$SED_SCRIPT"
       ${pkgs.coreutils}/bin/cp "${profile.profileFile}" "$PROFILE_JSON"
       # Build a sed script file so sops varsFiles values never appear on argv.
       ${concatStringsSep "\n      " (
@@ -101,7 +120,8 @@ let
 
       ${pkgs.nextdns-mgmt}/bin/nextdns-mgmt update \
         --name "${name}" \
-        ${secretFileArgs profile}--profile-file "$PROFILE_JSON" 2>&1 || echo "Warning: NextDNS update for ${name} failed with exit code $?"
+        ${secretFileArgs profile} \
+        --profile-file "$PROFILE_JSON" 2>&1 || echo "Warning: NextDNS update for ${name} failed with exit code $?"
 
       echo "NextDNS profile ${name} update completed"
     '';
