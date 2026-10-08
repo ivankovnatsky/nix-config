@@ -107,6 +107,7 @@ Paste into GitHub → Settings → SSH and GPG keys → New GPG key.
 
 ```console
 aws-sso login
+aws-sso setup profiles --force   # writes ~/.aws/config profiles
 ```
 
 ## rbw
