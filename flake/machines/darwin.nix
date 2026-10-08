@@ -8,15 +8,15 @@
 #   activation rather than inheriting the source machine's value.
 { inputs, ... }:
 {
-  "Ivans-MacBook-Pro" = inputs.nix-darwin-darwin-unstable.lib.darwinSystem {
+  "Mooings-MacBook-Pro" = inputs.nix-darwin-darwin-unstable.lib.darwinSystem {
     system = "aarch64-darwin";
     modules = [
       # Import machine-specific configuration
-      ../../machines/Ivans-MacBook-Pro
+      ../../machines/Mooings-MacBook-Pro
 
       # SOPS secrets management
       inputs.sops-nix-darwin-unstable.darwinModules.sops
-      ../../secrets/sops-nix.nix
+      ../../machines/Mooings-MacBook-Pro/secrets/sops-nix.nix
 
       # Basic system configuration
       {
@@ -31,12 +31,12 @@
         };
 
         # System settings
-        networking.hostName = "Ivans-MacBook-Pro";
-        users.users.ivan.home = "/Users/ivan";
-        system.stateVersion = 4;
+        networking.hostName = "Mooings-MacBook-Pro";
+        users.users.mooing.home = "/Users/mooing";
+        system.stateVersion = 7;
 
         # Set primary user for nix-darwin features
-        system.primaryUser = "ivan";
+        system.primaryUser = "mooing";
       }
 
       # Home Manager module
@@ -46,22 +46,22 @@
           useGlobalPkgs = true;
           useUserPackages = true;
           backupFileExtension = "backup";
-          users.ivan = {
+          users.mooing = {
             imports = [
-              ../../machines/Ivans-MacBook-Pro/home
+              ../../machines/Mooings-MacBook-Pro/home
               inputs.nixvim-darwin-unstable.homeModules.nixvim
               inputs.sops-nix-darwin-unstable.homeManagerModules.sops
               {
                 programs.home-manager.enable = true;
-                home.username = "ivan";
-                home.stateVersion = "23.11";
+                home.username = "mooing";
+                home.stateVersion = "26.11";
               }
             ];
           };
           extraSpecialArgs = {
             inherit inputs;
             system = "aarch64-darwin";
-            username = "ivan";
+            username = "mooing";
           };
           sharedModules = [
             {
@@ -81,7 +81,7 @@
           nix-homebrew = {
             enable = true;
             enableRosetta = true;
-            user = "ivan";
+            user = "mooing";
             autoMigrate = true;
             taps = {
               "homebrew/homebrew-core" = inputs.homebrew-core;
@@ -108,7 +108,7 @@
     ];
     specialArgs = {
       system = "aarch64-darwin";
-      username = "ivan";
+      username = "mooing";
     };
   };
 
