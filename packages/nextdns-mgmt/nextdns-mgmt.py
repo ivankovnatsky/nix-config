@@ -290,7 +290,8 @@ def sync(api_key, profile_id, profile_file, dry_run):
 @click.option(
     "--profile-id-file",
     default=None,
-    help="File containing the profile id (default: per-name file under the sops-nix secrets dir)",
+    help="File containing the profile id; required to exist when given "
+    "(default: per-name file under the sops-nix secrets dir)",
 )
 @click.option(
     "--dry-run",
@@ -301,10 +302,11 @@ def sync(api_key, profile_id, profile_file, dry_run):
 def update(name, profile_file, api_key_file, profile_id_file, dry_run):
     """Update profile using nested endpoints (section by section).
 
-    Reads NextDNS API key from ~/.config/sops-nix/secrets/nextdns-api-key.
-    If --name is given, also tries
-    ~/.config/sops-nix/secrets/nextdns-profile-<name> for the profile id;
-    falls back to name-based lookup when that file is absent.
+    Reads the API key from --api-key-file (default
+    ~/.config/sops-nix/secrets/nextdns-api-key). The profile id comes from
+    --profile-id-file, which must exist when given; otherwise, with --name,
+    ~/.config/sops-nix/secrets/nextdns-profile-<name> is tried and a missing
+    file falls back to name-based lookup.
     """
     api_key = _read_file(api_key_file)
     if not api_key:
@@ -314,8 +316,19 @@ def update(name, profile_file, api_key_file, profile_id_file, dry_run):
         )
         sys.exit(1)
     profile_id = None
-    if name or profile_id_file:
-        id_path = profile_id_file or DEFAULT_PROFILE_ID_PATH_TEMPLATE.format(name=name)
+    if profile_id_file:
+        # An explicit file must exist: falling back to name lookup could
+        # create a duplicate remote profile.
+        profile_id = _read_file(profile_id_file)
+        if not profile_id:
+            click.echo(
+                f"Error: missing NextDNS profile id (expected file at {profile_id_file})",
+                err=True,
+            )
+            sys.exit(1)
+        click.echo(f"Using profile id from {profile_id_file}", err=True)
+    elif name:
+        id_path = DEFAULT_PROFILE_ID_PATH_TEMPLATE.format(name=name)
         profile_id = _read_file(id_path)
         if profile_id:
             click.echo(f"Using profile id from sops file for '{name}'", err=True)
