@@ -40,7 +40,12 @@ SSH from another machine to trigger host key generation:
 
 ```console
 ssh Mooings-MacBook-Pro.local
-sudo systemsetup -setremotelogin off   # host keys exist now; SSH not needed
+```
+
+Back on this machine, turn Remote Login off again:
+
+```console
+sudo systemsetup -setremotelogin off
 ```
 
 Finally:
@@ -97,6 +102,18 @@ gpg --armor --export-options export-minimal \
 ```
 
 Paste into GitHub → Settings → SSH and GPG keys → New GPG key.
+
+## aws-sso
+
+```console
+aws-sso login
+```
+
+## rbw
+
+```console
+rbw login
+```
 
 ## Homebrew Package Management
 
