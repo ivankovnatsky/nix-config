@@ -14,8 +14,16 @@ local debounce_time = 10000 -- 10 seconds in milliseconds
 local is_closing = false
 
 -- Function to check macOS appearance asynchronously
+-- Ask AppKit for the effective appearance: macOS 27 no longer writes the
+-- AppleInterfaceStyle global default, so `defaults read` always looked light.
 local function get_macos_appearance(callback)
-  vim.system({ "defaults", "read", "-g", "AppleInterfaceStyle" }, { text = true }, function(obj)
+  vim.system({
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "-e",
+    'ObjC.import("AppKit"); $.NSApplication.sharedApplication.effectiveAppearance.name.js',
+  }, { text = true }, function(obj)
     if obj.code == 0 and obj.stdout:match("Dark") then
       callback("dark")
     else
