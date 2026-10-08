@@ -2,24 +2,24 @@
 """
 Kubernetes context switcher with one isolated kubeconfig per cluster.
 
-Each cluster lives in its own ~/.kube.<account>.<short-name>/config, so a
+Each cluster lives in its own ~/.kube.<account>.<cluster-name>/config, so a
 shell only ever sees the single cluster its KUBECONFIG points at. The account
 name keeps similar cluster names apart across accounts.
 
 Under fish shell:
-    eval (k8s-context)                     # interactive mode
-    eval (k8s-context account.short-name)  # direct mode
-    k8s-context generate                   # write configs for all declared clusters
-    k8s-context generate --prune           # also remove generated configs no longer declared
+    eval (k8s-context)                       # interactive mode
+    eval (k8s-context account.cluster-name)  # direct mode
+    k8s-context generate                     # write configs for all discovered clusters
+    k8s-context generate --prune             # also remove generated configs no longer found
+    k8s-context generate -p some-profile     # only scan the given AWS profile(s)
 
-Clusters file (default ~/.config/k8s-context/clusters, override with
-K8S_CONTEXT_CLUSTERS), one EKS cluster per line, '#' starts a comment:
-
-    <aws-profile> <region> <eks-cluster-name> [short-name]
-
-<short-name> defaults to the EKS cluster name. <account> is resolved from the
-profile's account ID: the aws-sso account name when aws-sso knows it,
-otherwise the account ID itself. Both parts are lowercased.
+generate discovers EKS clusters in every AWS account reachable through the
+configured AWS profiles, using the first profile (by name) per account and
+that profile's default region: the aws-sso DefaultRegion for the role, the
+profile's configured region, AWS_REGION / AWS_DEFAULT_REGION, then the
+aws-sso instance or global DefaultRegion. <account> is the aws-sso account
+name when aws-sso knows it, otherwise the account ID. Both parts are
+lowercased.
 """
 
 import csv
@@ -34,12 +34,12 @@ from functools import cache
 from pathlib import Path
 
 import click
+import yaml
 
 HOME = Path.home()
 KUBE_DIR_PREFIX = ".kube."
-CLUSTERS_LINE_FORMAT = "<aws-profile> <region> <eks-cluster-name> [short-name]"
-# Each part of the ~/.kube.<account>.<short-name> path; no dots, so the
-# account and short name stay unambiguous
+# Each part of the ~/.kube.<account>.<cluster-name> path; no dots, so the
+# account and cluster name stay unambiguous
 NAME_PART_RE = re.compile(r"^[a-z0-9_-]+$")
 
 
@@ -48,7 +48,11 @@ class Cluster:
     profile: str
     region: str
     name: str
-    short_name: str
+    account: str
+
+    @property
+    def config_name(self) -> str:
+        return f"{self.account}.{self.name.lower()}"
 
 
 def log(msg: str) -> None:
@@ -65,13 +69,6 @@ def kube_dir(name: str) -> Path:
     return HOME / f"{KUBE_DIR_PREFIX}{name}"
 
 
-def clusters_file() -> Path:
-    if path := os.environ.get("K8S_CONTEXT_CLUSTERS"):
-        return Path(path)
-    config_home = os.environ.get("XDG_CONFIG_HOME") or HOME / ".config"
-    return Path(config_home) / "k8s-context" / "clusters"
-
-
 def existing_clusters() -> list[str]:
     """Find all config names with a ~/.kube.<name>/config file."""
     return sorted(
@@ -86,31 +83,49 @@ def to_name_part(value: str) -> str:
     return re.sub(r"[^a-z0-9_-]+", "-", value.lower()).strip("-")
 
 
-def parse_clusters(path: Path) -> list[Cluster]:
-    """Parse and validate the whole clusters file before anything is written."""
-    if not path.is_file():
-        fail(f"Clusters file '{path}' not found")
+def aws(profile: str | None, *args: str) -> subprocess.CompletedProcess:
+    """Run an aws CLI call, never letting it see KUBECONFIG."""
+    cmd = ["aws", *args, "--output", "text"]
+    if profile:
+        cmd += ["--profile", profile]
+    env = {k: v for k, v in os.environ.items() if k != "KUBECONFIG"}
+    return subprocess.run(cmd, capture_output=True, text=True, env=env)
 
-    clusters: list[Cluster] = []
-    for line_no, line in enumerate(path.read_text().splitlines(), start=1):
-        fields = line.split("#", 1)[0].split()
-        if not fields:
-            continue
-        where = f"{path}:{line_no}"
-        if len(fields) not in (3, 4):
-            fail(f"{where}: expected '{CLUSTERS_LINE_FORMAT}'")
-        profile, region, name = fields[:3]
-        short_name = (fields[3] if len(fields) == 4 else name).lower()
-        if not NAME_PART_RE.match(short_name):
-            fail(
-                f"{where}: short name '{short_name}' may only contain "
-                "letters, digits, '_' and '-'"
-            )
-        clusters.append(Cluster(profile, region, name, short_name))
 
-    if not clusters:
-        fail(f"No clusters declared in '{path}'")
-    return clusters
+def aws_profiles() -> list[str]:
+    result = aws(None, "configure", "list-profiles")
+    if result.returncode != 0:
+        fail(f"cannot list AWS profiles: {result.stderr.strip()}")
+    return sorted(set(result.stdout.split()))
+
+
+@cache
+def aws_sso_profiles() -> dict[str, tuple[str, str]]:
+    """Map profile to its aws-sso (SSO instance, DefaultRegion)."""
+    if not shutil.which("aws-sso"):
+        return {}
+    result = subprocess.run(
+        ["aws-sso", "list", "--csv", "Profile", "SSO", "DefaultRegion"],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        return {}
+    return {
+        row[0]: (row[1], row[2])
+        for row in csv.reader(result.stdout.splitlines())
+        if len(row) == 3
+    }
+
+
+@cache
+def aws_sso_config() -> dict:
+    path = Path(os.environ.get("AWS_SSO_CONFIG") or HOME / ".aws-sso" / "config.yaml")
+    try:
+        config = yaml.safe_load(path.read_text())
+    except (OSError, yaml.YAMLError):
+        return {}
+    return config if isinstance(config, dict) else {}
 
 
 @cache
@@ -137,27 +152,42 @@ def aws_sso_account_names() -> dict[str, str]:
 
 
 @cache
-def account_name(profile: str) -> str | None:
-    """Resolve a profile to a stable account name, None if it can't be resolved."""
-    result = subprocess.run(
-        [
-            "aws",
-            "sts",
-            "get-caller-identity",
-            "--profile",
-            profile,
-            "--query",
-            "Account",
-            "--output",
-            "text",
-        ],
-        stdout=subprocess.PIPE,
-        text=True,
+def account_id(profile: str) -> str | None:
+    result = aws(profile, "sts", "get-caller-identity", "--query", "Account")
+    account = result.stdout.strip()
+    return account if result.returncode == 0 and account else None
+
+
+def account_name(account: str) -> str:
+    """Stable, path-safe account name: the aws-sso name, else the account ID."""
+    return to_name_part(aws_sso_account_names().get(account, account)) or account
+
+
+@cache
+def profile_region(profile: str) -> str | None:
+    """The profile's default region, None if none is configured anywhere."""
+    sso, sso_region = aws_sso_profiles().get(profile, ("", ""))
+    sso_instance = aws_sso_config().get("SSOConfig", {}).get(sso) or {}
+    candidates = [
+        sso_region,
+        aws(profile, "configure", "get", "region").stdout.strip(),
+        os.environ.get("AWS_REGION"),
+        os.environ.get("AWS_DEFAULT_REGION"),
+        sso_instance.get("DefaultRegion") if sso else None,
+        aws_sso_config().get("DefaultRegion") if sso else None,
+    ]
+    return next((region for region in candidates if region), None)
+
+
+def list_clusters(profile: str, region: str) -> list[str] | None:
+    """EKS cluster names in a region, None if they can't be listed."""
+    result = aws(
+        profile, "eks", "list-clusters", "--region", region, "--query", "clusters[]"
     )
-    account_id = result.stdout.strip()
-    if result.returncode != 0 or not account_id:
+    if result.returncode != 0:
+        log(result.stderr.strip())
         return None
-    return to_name_part(aws_sso_account_names().get(account_id, account_id)) or None
+    return sorted(result.stdout.split())
 
 
 def is_generated(config_name: str) -> bool:
@@ -182,38 +212,31 @@ def is_generated(config_name: str) -> bool:
     } <= lines
 
 
-def write_config(cluster: Cluster, config_name: str) -> bool:
+def write_config(cluster: Cluster) -> bool:
     """Write a fresh kubeconfig to a temp dir, then swap it in atomically.
 
     Nothing under ~/.kube.<config-name> is created or changed if aws fails.
     """
-    target_dir = kube_dir(config_name)
+    target_dir = kube_dir(cluster.config_name)
 
-    # Never let aws pick up or modify a config from the environment
-    env = {k: v for k, v in os.environ.items() if k != "KUBECONFIG"}
     # Temp dir in HOME keeps the final rename on the same filesystem
     with tempfile.TemporaryDirectory(prefix=".k8s-context-generate.", dir=HOME) as tmp:
         tmp_config = Path(tmp) / "config"
-        result = subprocess.run(
-            [
-                "aws",
-                "eks",
-                "update-kubeconfig",
-                "--kubeconfig",
-                str(tmp_config),
-                "--profile",
-                cluster.profile,
-                "--region",
-                cluster.region,
-                "--name",
-                cluster.name,
-                "--alias",
-                config_name,
-            ],
-            env=env,
-            stdout=subprocess.DEVNULL,
+        result = aws(
+            cluster.profile,
+            "eks",
+            "update-kubeconfig",
+            "--kubeconfig",
+            str(tmp_config),
+            "--region",
+            cluster.region,
+            "--name",
+            cluster.name,
+            "--alias",
+            cluster.config_name,
         )
         if result.returncode != 0 or not tmp_config.is_file():
+            log(result.stderr.strip())
             return False
         tmp_config.chmod(0o600)
         target_dir.mkdir(mode=0o700, exist_ok=True)
@@ -269,44 +292,94 @@ def use(cluster_name):
         click.echo(f"export KUBECONFIG='{kube_dir(selected) / 'config'}'")
 
 
+def discover_clusters(profiles: list[str]) -> tuple[list[Cluster], set[str], bool]:
+    """Find clusters across all accounts reachable through the profiles.
+
+    Returns the clusters, the names of every fully scanned account, and
+    whether anything failed along the way.
+    """
+    failed = False
+    accounts: dict[str, str] = {}  # account ID -> first profile reaching it
+    for profile in profiles:
+        account = account_id(profile)
+        if account is None:
+            log(f"failed  profile {profile} (cannot get caller identity)")
+            failed = True
+        elif account in accounts:
+            log(f"skipped profile {profile} (same account as {accounts[account]})")
+        else:
+            accounts[account] = profile
+
+    clusters: list[Cluster] = []
+    scanned: set[str] = set()
+    for account, profile in accounts.items():
+        name = account_name(account)
+        region = profile_region(profile)
+        if region is None:
+            log(f"failed  account {name} (no default region for profile {profile})")
+            failed = True
+            continue
+        names = list_clusters(profile, region)
+        if names is None:
+            log(f"failed  account {name} region {region} (cannot list clusters)")
+            failed = True
+            continue
+        scanned.add(name)
+        clusters += [Cluster(profile, region, cluster, name) for cluster in names]
+
+    return clusters, scanned, failed
+
+
 @cli.command()
+@click.option(
+    "-p",
+    "--profile",
+    "profiles",
+    multiple=True,
+    help="AWS profile to scan, repeatable. Default: all configured profiles.",
+)
 @click.option(
     "--prune",
     is_flag=True,
-    help="Remove generated configs of clusters no longer declared.",
+    help="Remove generated configs of clusters no longer found.",
 )
-def generate(prune):
-    """Write ~/.kube.<account>.<short-name>/config for every declared cluster.
+def generate(profiles, prune):
+    """Write ~/.kube.<account>.<cluster-name>/config for every discovered cluster.
 
     Only ever writes those files: never touches ~/.kube/config and keeps the
-    existing file on failure. Undeclared configs are left untouched unless
-    --prune is given, and even then only ones generate wrote are removed, and
-    only when every declared cluster succeeded.
+    existing file on failure. Configs of clusters that are no longer found are
+    left untouched unless --prune is given, and even then only ones generate
+    wrote for scanned accounts are removed, and only when nothing failed.
     """
-    clusters = parse_clusters(clusters_file())
     if not shutil.which("aws"):
         fail("aws is not installed")
 
-    # Resolve every name before writing anything, so duplicates abort the run
-    failed = False
+    all_profiles = aws_profiles()
+    for profile in profiles:
+        if profile not in all_profiles:
+            fail(f"AWS profile '{profile}' not found")
+    clusters, scanned, failed = discover_clusters(sorted(set(profiles)) or all_profiles)
+
+    # Check every name before writing anything, so duplicates abort the run
     named: dict[str, Cluster] = {}
     for cluster in clusters:
-        account = account_name(cluster.profile)
-        if account is None:
-            log(
-                f"failed  {cluster.name} (cannot resolve account for profile '{cluster.profile}')"
-            )
+        if not NAME_PART_RE.match(cluster.name.lower()):
+            log(f"failed  {cluster.config_name} (unsupported cluster name)")
             failed = True
             continue
-        config_name = f"{account}.{cluster.short_name}"
-        if config_name in named:
+        if cluster.config_name in named:
+            other = named[cluster.config_name]
             fail(
-                f"duplicate cluster '{config_name}' ({named[config_name].name} and {cluster.name})"
+                f"duplicate cluster '{cluster.config_name}' "
+                f"({other.region} and {cluster.region})"
             )
-        named[config_name] = cluster
+        named[cluster.config_name] = cluster
+
+    if not named and not failed:
+        log("No EKS clusters found")
 
     for config_name, cluster in named.items():
-        if write_config(cluster, config_name):
+        if write_config(cluster):
             log(f"ok      {config_name} -> {kube_dir(config_name) / 'config'}")
         else:
             log(f"failed  {config_name} (existing config left unchanged)")
@@ -316,9 +389,11 @@ def generate(prune):
         if name in named:
             continue
         if not prune:
-            log(f"skipped {name} (not declared, left untouched)")
+            log(f"skipped {name} (not found, left untouched)")
         elif failed:
-            log(f"skipped {name} (not pruned, some clusters failed)")
+            log(f"skipped {name} (not pruned, something failed)")
+        elif name.split(".", 1)[0] not in scanned:
+            log(f"skipped {name} (account not scanned, left untouched)")
         elif not is_generated(name):
             log(
                 f"skipped {name} (not generated by k8s-context or holds other files, left untouched)"
