@@ -19,16 +19,16 @@
     "brew-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1781226006,
-        "narHash": "sha256-w4ZTuOnhYiDxjaynrMTASzp802QblBWmo3wpB8wVN4Y=",
+        "lastModified": 1789661079,
+        "narHash": "sha256-geVTQ51PGZ1mLULM5k7wO7qt/6xenOR/YG8X7Q3eCaI=",
         "owner": "Homebrew",
         "repo": "brew",
-        "rev": "109191be4988470b51a60a5ef1998520aa24c01b",
+        "rev": "edb70f031e4170c780799633a1226ff73e1077f4",
         "type": "github"
       },
       "original": {
         "owner": "Homebrew",
-        "ref": "6.0.1",
+        "ref": "7.0.4",
         "repo": "brew",
         "type": "github"
       }
@@ -232,11 +232,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1783531459,
-        "narHash": "sha256-62lMeRPoZo8i01jkM1SluwlirI6KhpWWf0nbxspuX5I=",
+        "lastModified": 1791360885,
+        "narHash": "sha256-KsrdqinVaFC9z3yq3c5v+ZPruCP3BljLxiAvhi6UZbk=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "6563137647bcfa529ba3d1cc700722ef2fb8849e",
+        "rev": "7b8f640994d5f0c45121983bd3957be43fad1180",
         "type": "github"
       },
       "original": {
@@ -248,11 +248,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1783534606,
-        "narHash": "sha256-PKYBfLoxxkA7yCEfYeU7vrUEZAxfVeQicRBAnguU3iw=",
+        "lastModified": 1791362175,
+        "narHash": "sha256-fCLJT0pVff3Xxy4oN/bYpmsaGsFwgwPlHVv9gS28ui8=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "45fec3a8d89f7812d8f375440fdd1839b1e4b6b6",
+        "rev": "1669a6231e55b61397e3a7cba1ad71a68d9088a7",
         "type": "github"
       },
       "original": {
@@ -303,11 +303,11 @@
         "brew-src": "brew-src"
       },
       "locked": {
-        "lastModified": 1781389246,
-        "narHash": "sha256-ORqLAo/hoJdsZC7UPAuEHev6S0+XIqKEC7vjo5prz1k=",
+        "lastModified": 1789928041,
+        "narHash": "sha256-iV37ieTcE4ZLOYEe0VznW6dWMBe4lEL8AbK1vblyZGM=",
         "owner": "zhaofengli",
         "repo": "nix-homebrew",
-        "rev": "de7953a08ed4bb9245be043e468561c17b89130d",
+        "rev": "c11cccfdd36dd69b5323d70d354b2853379c2426",
         "type": "github"
       },
       "original": {
