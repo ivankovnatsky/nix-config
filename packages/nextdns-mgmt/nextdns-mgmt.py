@@ -282,12 +282,23 @@ def sync(api_key, profile_id, profile_file, dry_run):
 )
 @click.option("--profile-file", required=True, help="NextDNS profile JSON file")
 @click.option(
+    "--api-key-file",
+    default=DEFAULT_API_KEY_PATH,
+    show_default=True,
+    help="File containing the NextDNS API key",
+)
+@click.option(
+    "--profile-id-file",
+    default=None,
+    help="File containing the profile id (default: per-name file under the sops-nix secrets dir)",
+)
+@click.option(
     "--dry-run",
     is_flag=True,
     default=False,
     help="Show what would be updated without making changes",
 )
-def update(name, profile_file, dry_run):
+def update(name, profile_file, api_key_file, profile_id_file, dry_run):
     """Update profile using nested endpoints (section by section).
 
     Reads NextDNS API key from ~/.config/sops-nix/secrets/nextdns-api-key.
@@ -295,22 +306,23 @@ def update(name, profile_file, dry_run):
     ~/.config/sops-nix/secrets/nextdns-profile-<name> for the profile id;
     falls back to name-based lookup when that file is absent.
     """
-    api_key = _read_file(DEFAULT_API_KEY_PATH)
+    api_key = _read_file(api_key_file)
     if not api_key:
         click.echo(
-            f"Error: missing NextDNS API key (expected file at {DEFAULT_API_KEY_PATH})",
+            f"Error: missing NextDNS API key (expected file at {api_key_file})",
             err=True,
         )
         sys.exit(1)
     profile_id = None
-    if name:
-        profile_id = _read_file(DEFAULT_PROFILE_ID_PATH_TEMPLATE.format(name=name))
+    if name or profile_id_file:
+        id_path = profile_id_file or DEFAULT_PROFILE_ID_PATH_TEMPLATE.format(name=name)
+        profile_id = _read_file(id_path)
         if profile_id:
             click.echo(f"Using profile id from sops file for '{name}'", err=True)
         else:
             click.echo(
                 f"No sops profile id file for '{name}' "
-                f"({DEFAULT_PROFILE_ID_PATH_TEMPLATE.format(name=name)}); "
+                f"({id_path}); "
                 f"falling back to remote name-based lookup",
                 err=True,
             )
