@@ -22,11 +22,13 @@
     ../../../system/documentation.nix
     ../../../system/nix.nix
     ./accessibility.nix
+    ./aws-sso.nix
     ./dns.nix
     ./git-identity.nix
     ./homebrew.nix
     ./login-items.nix
     ./nextdns
+    ./rbw.nix
     ./users.nix
   ];
 }

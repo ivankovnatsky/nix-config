@@ -14,7 +14,6 @@
     ../../../home/fish.nix
     ../../../home/flags.nix
     ../../../home/fzf.nix
-    ../../../home/ghorg.nix
     ../../../home/git
     ../../../home/go.nix
     ../../../home/gpg.nix
@@ -37,7 +36,6 @@
     ../../../home/packages.nix
     ../../../home/parallel.nix
     ../../../home/ranger.nix
-    ../../../home/rbw.nix
     ../../../home/rebuild-diff.nix
     ../../../home/safari.nix
     ../../../home/starship
@@ -62,11 +60,14 @@
     ../../../modules/home/tools
     ../../../modules/home/unison
     ../../../modules/inventory
+    ./aws-sso.nix
     ./dock.nix
     ./firefox.nix
+    ./ghorg.nix
     ./git.nix
     ./nextdns
     ./packages.nix
+    ./rbw.nix
     # FIXME: Needs sops secrets (discord webhook, forgejo domain/user);
     # re-enable with sops.
     # ./reposync.nix
