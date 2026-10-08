@@ -7,9 +7,4 @@
     "Thunderbolt Ethernet Slot 0"
     "Wi-Fi"
   ];
-
-  local.nextdns = {
-    enable = true;
-    machine = "Pro";
-  };
 }
