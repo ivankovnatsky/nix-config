@@ -2,7 +2,8 @@
 
 {
   imports = [
-    ../../../darwin/unison.nix
+    # Unison ~/Notes bridge off for now; nixvim.nix points at the iCloud vault.
+    # ../../../darwin/unison.nix
     ../../../home/atuin.nix
     ../../../home/bat.nix
     ../../../home/brctl.nix
@@ -59,7 +60,7 @@
     ../../../modules/home/settings-daemon
     ../../../modules/home/syncthing-mgmt
     ../../../modules/home/tools
-    ../../../modules/home/unison
+    # ../../../modules/home/unison
     ../../../modules/inventory
     ./aws-sso.nix
     ./dock.nix
@@ -68,6 +69,7 @@
     ./git.nix
     ./man.nix
     ./nextdns
+    ./nixvim.nix
     ./packages.nix
     ./rbw.nix
     ./flags.nix
