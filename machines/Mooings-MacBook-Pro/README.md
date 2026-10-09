@@ -103,6 +103,28 @@ gpg --armor --export-options export-minimal \
 
 Paste into GitHub → Settings → SSH and GPG keys → New GPG key.
 
+## GitHub push access (nix-config only)
+
+A fine-grained token scoped to this repo, instead of an account SSH key or
+`gh auth login` via browser (both grant access to every repo).
+
+1. <https://github.com/settings/personal-access-tokens/new> (personal account)
+2. Name `mooing-nix-config`, Expiration **No expiration**, Resource owner
+   `ivankovnatsky`
+3. Repository access → Only select repositories → `ivankovnatsky/nix-config`
+4. Permissions → Repositories → Contents: **Read and write** (Metadata read-only
+   is added automatically)
+5. Generate token and copy it (shown once)
+
+```console
+gh auth login --hostname github.com --with-token   # paste, Enter, Ctrl-D
+gh auth status
+git push
+```
+
+`gh` stores it in the Keychain; git already uses `gh auth git-credential` for
+`https://github.com`.
+
 ## aws-sso
 
 ```console
