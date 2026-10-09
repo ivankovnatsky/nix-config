@@ -1,7 +1,7 @@
 # nix-darwin
 
 Install claude code CLI:
-https://code.claude.com/docs/en/quickstart#native-install-recommended
+<https://code.claude.com/docs/en/quickstart#native-install-recommended>
 
 Install nix using determinate system:
 
@@ -59,8 +59,9 @@ sudo mv /etc/zshenv /etc/zshenv.before-nix-darwin
 
 ## Secrets (sops)
 
-Own file. Host key (age) decrypts on activation, GPG key edits. Not a recipient
-of `secrets/default.yaml`.
+Own file. Host key (age) decrypts for nix-darwin, user SSH key (age) for
+home-manager (`home/sops.nix`), GPG key edits. Not a recipient of
+`secrets/default.yaml`.
 
 GPG key:
 
@@ -75,7 +76,18 @@ Host key:
 nix shell nixpkgs#ssh-to-age -c ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
-Add both keys to the Mooing rule in `.sops.yaml` (above the generic rule).
+User key (home-manager):
+
+```console
+nix shell nixpkgs#ssh-to-age -c ssh-to-age < ~/.ssh/id_ed25519.pub
+```
+
+Add the keys to the Mooing rule in `.sops.yaml` (above the generic rule), then
+re-encrypt:
+
+```console
+sops updatekeys machines/Mooings-MacBook-Pro/secrets/default.yaml
+```
 
 Create or edit:
 
