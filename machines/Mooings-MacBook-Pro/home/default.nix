@@ -69,6 +69,7 @@
     ./nextdns
     ./packages.nix
     ./rbw.nix
+    ./flags.nix
     # FIXME: Needs sops secrets (discord webhook, forgejo domain/user);
     # re-enable with sops.
     # ./reposync.nix
