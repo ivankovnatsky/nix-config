@@ -131,16 +131,14 @@ Paste into GHE → Settings → SSH and GPG keys → New GPG key.
 A fine-grained token scoped to this repo, instead of an account SSH key or
 `gh auth login` via browser (both grant access to every repo).
 
-1. <https://github.com/settings/personal-access-tokens/new> (personal account)
-2. Name `mooing-nix-config`, Expiration **No expiration**, Resource owner
-   `ivankovnatsky`
-3. Repository access → Only select repositories → `ivankovnatsky/nix-config`
-4. Permissions → Repositories → Contents: **Read and write** (Metadata read-only
-   is added automatically)
-5. Generate token and copy it (shown once)
+1. Open the prefilled form (personal account):
+   <https://github.com/settings/personal-access-tokens/new?name=mooing-nix-config&target_name=ivankovnatsky&expires_in=none&contents=write>
+2. Repository access → Only select repositories → `ivankovnatsky/nix-config`
+   (can't be prefilled)
+3. Generate token and copy it (shown once)
 
 ```console
-gh auth login --hostname github.com --with-token   # paste, Enter, Ctrl-D
+pbpaste | gh auth login --hostname github.com --with-token   # token copied in step 3
 gh auth status
 git push
 ```
