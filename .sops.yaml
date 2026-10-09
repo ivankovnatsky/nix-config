@@ -10,6 +10,7 @@ keys:
   # a recipient of the shared secrets/default.yaml.
   - &mooings-macbook-pro age1rmjy5v2zgh6uqmhc0d05acusfexu6vcg0vqs6u2nv7xdpe8ckfnsms6jmw
   - &mooing 96AD12B9B3F7D65047FDC1095662DFA75DBE66B9
+  - &mooings-macbook-pro-user age1cxxw85gqay2ltggz605hulzv7jk8ejzna54hqcd4ja9pejgpvcgswmekdy
 
 creation_rules:
   # Must come before the generic rule below: sops uses the first match, and
@@ -20,6 +21,7 @@ creation_rules:
       - *mooing
       age:
       - *mooings-macbook-pro
+      - *mooings-macbook-pro-user
   - path_regex: secrets/.*\.yaml$
     key_groups:
     - pgp:
