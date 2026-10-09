@@ -95,7 +95,7 @@ Create or edit:
 sops machines/Mooings-MacBook-Pro/secrets/default.yaml
 ```
 
-## Git signing (GitHub identity)
+## Git signing
 
 `home/git.nix`: Mooing identity by default, main GitHub identity under
 `~/Sources/github.com/ivankovnatsky/`. The Mooing name and email live in sops
