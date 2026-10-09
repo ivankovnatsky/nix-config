@@ -115,6 +115,17 @@ gpg --armor --export-options export-minimal \
 
 Paste into GitHub → Settings → SSH and GPG keys → New GPG key.
 
+For GHE, export only the Mooing uid (email read from the sops-rendered
+identity):
+
+```console
+gpg --armor --export-options export-minimal \
+  --export-filter keep-uid="mbox=$(git config -f /run/secrets/rendered/git-identity user.email)" \
+  --export 5662DFA75DBE66B9 | pbcopy
+```
+
+Paste into GHE → Settings → SSH and GPG keys → New GPG key.
+
 ## GitHub push access (nix-config only)
 
 A fine-grained token scoped to this repo, instead of an account SSH key or
