@@ -83,13 +83,4 @@
   # stateVersion 26.05+ uses the system man on darwin (package = null), so
   # fish's default cache generation has nothing to do.
   programs.man.generateCaches = false;
-
-  # No Unison bridge to ~/Notes on this machine; use the Obsidian iCloud vault
-  # directly.
-  programs.nixvim.plugins.obsidian.settings.workspaces = lib.mkForce [
-    {
-      name = "Notes";
-      path = "~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes";
-    }
-  ];
 }
