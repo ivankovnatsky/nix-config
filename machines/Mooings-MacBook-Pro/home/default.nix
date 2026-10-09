@@ -74,9 +74,9 @@
     ./packages.nix
     ./rbw.nix
     ./flags.nix
-    # FIXME: Needs sops secrets (discord webhook, forgejo domain/user);
-    # re-enable with sops.
-    # ./reposync.nix
+    # FIXME: nix-config only for now; later consider Discord failure
+    # notifications and Forgejo repos (home, notes) via sops.
+    ./reposync.nix
     ./settings-daemon.nix
     ./sops.nix
   ];
