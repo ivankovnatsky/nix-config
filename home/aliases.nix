@@ -32,7 +32,7 @@ if config.flags.purpose == "home" then
 else
   commonShellAliases
   // {
-    p = "${pkgs.pulumi-bin}/bin/pulumi";
+    p = "${pkgs.pulumi}/bin/pulumi";
     k = "${pkgs.kubectl}/bin/kubectl";
     argocd = "${pkgs.argocd}/bin/argocd --grpc-web";
   }
