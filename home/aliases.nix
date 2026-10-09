@@ -32,9 +32,7 @@ if config.flags.purpose == "home" then
 else
   commonShellAliases
   // {
-    # We tenv version manager so pkgs interpolation is not needed.
-    tf = "tofu";
-    tg = "terragrunt";
+    p = "${pkgs.pulumi-bin}/bin/pulumi";
     k = "${pkgs.kubectl}/bin/kubectl";
     argocd = "${pkgs.argocd}/bin/argocd --grpc-web";
   }
