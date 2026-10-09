@@ -15,8 +15,4 @@
       };
     }
   ];
-
-  # FIXME: Re-enable once GitHub auth for this identity is sorted out.
-  # Disables the interactive `gh auth login` prompt from home/git.
-  home.activation.ghAuth = lib.mkForce (lib.hm.dag.entryAfter [ "writeBoundary" ] "");
 }

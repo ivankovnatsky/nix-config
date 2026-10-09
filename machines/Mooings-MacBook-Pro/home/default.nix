@@ -66,6 +66,7 @@
     ./dock.nix
     ./firefox.nix
     ./ghorg.nix
+    ./gh.nix
     ./git.nix
     ./man.nix
     ./nextdns
@@ -77,5 +78,6 @@
     # re-enable with sops.
     # ./reposync.nix
     ./settings-daemon.nix
+    ./sops.nix
   ];
 }
