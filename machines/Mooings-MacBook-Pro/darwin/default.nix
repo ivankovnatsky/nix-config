@@ -21,15 +21,15 @@
     ../../../modules/inventory
     ../../../system/documentation.nix
     ../../../system/nix.nix
-    ./accessibility.nix
-    ./aws-sso.nix
-    ./dns.nix
-    ./fulldiskaccess.nix
-    ./git-identity.nix
-    ./homebrew.nix
-    ./login-items.nix
-    ./nextdns
-    ./rbw.nix
+    ../../.mooing/darwin/accessibility.nix
+    ../../.mooing/darwin/aws-sso.nix
+    ../../.mooing/darwin/dns.nix
+    ../../.mooing/darwin/fulldiskaccess.nix
+    ../../.mooing/darwin/git-identity.nix
+    ../../.mooing/darwin/homebrew.nix
+    ../../.mooing/darwin/login-items.nix
+    ../../.mooing/darwin/nextdns
+    ../../.mooing/darwin/rbw.nix
     ./users.nix
   ];
 }

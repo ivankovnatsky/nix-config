@@ -62,22 +62,22 @@
     ../../../modules/home/tools
     # ../../../modules/home/unison
     ../../../modules/inventory
-    ./aws-sso.nix
-    ./dock.nix
-    ./firefox.nix
-    ./ghorg.nix
-    ./gh.nix
-    ./git.nix
-    ./man.nix
-    ./nextdns
-    ./nixvim.nix
-    ./packages.nix
-    ./rbw.nix
-    ./flags.nix
+    ../../.mooing/home/aws-sso.nix
+    ../../.mooing/home/dock.nix
+    ../../.mooing/home/firefox.nix
+    ../../.mooing/home/ghorg.nix
+    ../../.mooing/home/gh.nix
+    ../../.mooing/home/git.nix
+    ../../.mooing/home/man.nix
+    ../../.mooing/home/nextdns
+    ../../.mooing/home/nixvim.nix
+    ../../.mooing/home/packages.nix
+    ../../.mooing/home/rbw.nix
+    ../../.mooing/home/flags.nix
     # FIXME: nix-config only for now; later consider Discord failure
     # notifications and Forgejo repos (home, notes) via sops.
-    ./reposync.nix
-    ./settings-daemon.nix
-    ./sops.nix
+    ../../.mooing/home/reposync.nix
+    ../../.mooing/home/settings-daemon.nix
+    ../../.mooing/home/sops.nix
   ];
 }

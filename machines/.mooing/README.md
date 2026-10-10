@@ -1,5 +1,8 @@
 # nix-darwin
 
+Shared by Mooings-MacBook-Pro and Mooings-MacBook-Air: both import their
+modules and the sops file from here. `<host>` below is either name.
+
 Install claude code CLI:
 <https://code.claude.com/docs/en/quickstart#native-install-recommended>
 
@@ -39,7 +42,7 @@ sudo systemsetup -setremotelogin on
 SSH from another machine to trigger host key generation:
 
 ```console
-ssh Mooings-MacBook-Pro.local
+ssh <host>.local
 ```
 
 Back on this machine, turn Remote Login off again:
@@ -52,18 +55,18 @@ Finally:
 
 ```console
 sudo nix --extra-experimental-features nix-command --extra-experimental-features \
-  flakes run nix-darwin -- switch  --flake ".#Mooings-MacBook-Pro"
+  flakes run nix-darwin -- switch  --flake ".#<host>"
 sudo mv /etc/nix/nix.conf /etc/nix/nix.conf.before-nix-darwin
 sudo mv /etc/zshenv /etc/zshenv.before-nix-darwin
 ```
 
 ## Secrets (sops)
 
-Own file. Host key (age) decrypts for nix-darwin, user SSH key (age) for
-home-manager (`home/sops.nix`), GPG key edits. Not a recipient of
-`secrets/default.yaml`.
+Own file, shared by both hosts. Each host key (age) decrypts for nix-darwin,
+each user SSH key (age) for home-manager (`home/sops.nix`), GPG key edits. Not
+a recipient of `secrets/default.yaml`.
 
-GPG key:
+GPG key (first host only; import it on the other host instead):
 
 ```console
 gpg --full-generate-key
@@ -86,13 +89,13 @@ Add the keys to the Mooing rule in `.sops.yaml` (above the generic rule), then
 re-encrypt:
 
 ```console
-sops updatekeys machines/Mooings-MacBook-Pro/secrets/default.yaml
+sops updatekeys machines/.mooing/secrets/default.yaml
 ```
 
 Create or edit:
 
 ```console
-sops machines/Mooings-MacBook-Pro/secrets/default.yaml
+sops machines/.mooing/secrets/default.yaml
 ```
 
 ## Git signing
