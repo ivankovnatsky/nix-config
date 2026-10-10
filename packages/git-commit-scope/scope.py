@@ -7,6 +7,8 @@ import click
 MACHINE_MAPPINGS = {
     "Ivans-Mac-mini": "mini",
     "Ivans-MacBook-Air": "air",
+    "Ivans-MacBook-Pro": "pro",
+    "Mooings-MacBook-Air": "mooings-air",
     "Mooings-MacBook-Pro": "mooings-pro",
 }
 
