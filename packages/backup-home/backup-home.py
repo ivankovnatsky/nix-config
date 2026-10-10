@@ -62,47 +62,70 @@ def _read_secret(name: str) -> str | None:
     return None
 
 
-def check_tar_on_darwin() -> None:
-    """On Darwin, verify we're using native bsdtar, not GNU tar.
+TAR_BACKENDS = ("bsdtar", "gnutar")
 
-    TODO: decide whether to move to GNU tar on macOS. 2026-10-10 on
-    Ivans-MacBook-Air, bsdtar 3.5.3 (libarchive 3.7.4) abandoned the traversal
-    at the first unreadable file — one SIP-protected CoreSpeech plist — and
-    exited 1 with only "non-fatal errors". Result: 514,839 entries / 19.5 GiB
-    against GNU tar 1.35's 702,355 / 66 GiB on the same home. Missing: all of
-    Pictures, Library/Messages, Mobile Documents, Keychains, .config, .gnupg.
-    Excluding the offending file just moves the abort to the next one.
-    Whole dirs vanish without an error of their own because libarchive defers
-    directory descent LIFO, so the dirs listed first are still unvisited when
-    it quits; their headers are already written from the listing pass.
-    If switching: GNU tar exits 2 on unreadable files, which macOS always has,
-    so pass --ignore-failed-read or branch the exit check per implementation,
-    and re-verify every EXCLUDE_PATTERNS glob — `**` is bsdtar semantics and
-    GNU tar treats it as plain `*`.
-    """
-    if platform.system() != "Darwin":
-        return
+# Probed in order, each verified by --version: gnutar in PATH shadows Apple's
+# tar, and bare "tar" is GNU on Linux, so neither name can be trusted.
+BSDTAR_CANDIDATES = ("bsdtar", "/usr/bin/tar", "tar")
+GNUTAR_CANDIDATES = ("gtar", "tar")
 
+# Linux has no bsdtar; only macOS ships one worth defaulting to.
+DEFAULT_TAR_BACKEND = "bsdtar" if platform.system() == "Darwin" else "gnutar"
+
+
+def _tar_flavor(binary: str) -> str | None:
+    """Return 'gnutar' or 'bsdtar' for a tar binary, None if it isn't one."""
     try:
         result = subprocess.run(
-            ["tar", "--version"], capture_output=True, text=True, check=False
+            [binary, "--version"],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=10,
         )
-        version_output = result.stdout + result.stderr
-        if "GNU" in version_output:
-            click.echo(
-                "Error: GNU tar detected on macOS. Please use native bsdtar.",
-                err=True,
-            )
-            sys.exit(1)
-    except FileNotFoundError:
-        click.echo("Error: tar not found", err=True)
-        sys.exit(1)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    version_output = result.stdout + result.stderr
+    if "GNU tar" in version_output:
+        return "gnutar"
+    if "bsdtar" in version_output:
+        return "bsdtar"
+    return None
+
+
+def resolve_tar(backend: str) -> str:
+    """Find a tar binary matching the requested backend, or exit.
+
+    2026-10-10, Ivans-MacBook-Air: bsdtar 3.5.3 (libarchive 3.7.4) abandons the
+    traversal at the first unreadable file — one SIP-protected CoreSpeech plist
+    was enough — and exits 1 reporting only "non-fatal errors". That produced
+    514,839 entries / 19.5 GiB against GNU tar 1.35's 702,355 / 66 GiB on the
+    same home, losing all of Pictures, Library/Messages, Mobile Documents,
+    Keychains, .config and .gnupg. Excluding the offending file only moves the
+    abort to the next unreadable one. Whole directories disappear without an
+    error of their own because libarchive defers directory descent LIFO, so the
+    directories listed first are still unvisited when it quits; their headers
+    are already written from the listing pass. Hence the backend switch.
+    """
+    candidates = BSDTAR_CANDIDATES if backend == "bsdtar" else GNUTAR_CANDIDATES
+    for candidate in candidates:
+        if _tar_flavor(candidate) == backend:
+            return candidate
+
+    click.echo(f"Error: no {backend} binary found (tried: {', '.join(candidates)})", err=True)
+    sys.exit(1)
 
 
 # Defaults
 DEFAULT_STORAGE_PATH = "/Volumes/Storage/Data"
 DEFAULT_MINISERVE_URL = "http://192.168.50.6:8080"
 
+# These globs are bsdtar-flavoured but behave identically under GNU tar, whose
+# exclude defaults (--wildcards-match-slash, unanchored) make `**` and `*`
+# equivalent, and every pattern here is anchored by a literal path component.
+# Checked 2026-10-10 across both backends: same files excluded, no
+# over-matching. GNU tar differs only in emitting an empty directory header for
+# an excluded dir where bsdtar prunes it — no file content divergence.
 EXCLUDE_PATTERNS: dict[str, list[str]] = {
     "runtime": [
         "**/.gnupg/S.*",
@@ -193,6 +216,8 @@ DEFAULT_EXCLUDE_CATEGORIES = [
 def create_backup(
     archive_path: Path,
     user: str,
+    tar_binary: str,
+    backend: str,
     no_excludes: bool = False,
     exclude_categories: list[str] | None = None,
 ) -> bool:
@@ -200,7 +225,7 @@ def create_backup(
     home_parent = Path.home().parent
 
     # Build tar command with exclusions
-    cmd = ["tar"]
+    cmd = [tar_binary]
     if not no_excludes:
         categories = (
             exclude_categories if exclude_categories else DEFAULT_EXCLUDE_CATEGORIES
@@ -208,7 +233,13 @@ def create_backup(
         for cat in categories:
             for pattern in EXCLUDE_PATTERNS[cat]:
                 cmd.extend(["--exclude", pattern])
-    cmd.extend(["--no-xattrs", "-cv", user])
+    cmd.append("--no-xattrs")
+    if backend == "gnutar":
+        # macOS always has files no user can read (SIP-protected Apple plists),
+        # and GNU tar exits 2 on those. Without this every run would look like
+        # a failure; with it, a non-zero exit again means something real.
+        cmd.append("--ignore-failed-read")
+    cmd.extend(["-cv", user])
 
     try:
         # Run tar and pipe to pigz (stderr=None lets tar -v output show on terminal)
@@ -234,19 +265,31 @@ def create_backup(
             click.echo("Backup compression failed", err=True)
             return False
 
-        # Exit 1 from bsdtar means the archive is TRUNCATED, not merely missing
-        # a file: bsdtar abandons the rest of the traversal on the first
-        # unreadable file (a SIP-protected Apple plist is enough), and because
-        # libarchive defers directory descent LIFO, the dirs listed first are
-        # the ones still unvisited. 2026-10-10 this silently cost 36% of the
-        # tree. GNU tar skips the file and finishes. Never treat exit 1 as
-        # "fine" without diffing the archive listing against the source.
+        # Exit codes mean different things per backend.
+        #
+        # bsdtar 1: it abandoned the traversal at the first unreadable file, so
+        # the archive is TRUNCATED, not merely missing that file. Fatal — this
+        # is the failure that cost 36% of a home on 2026-10-10 by being
+        # reported as a warning and then uploaded.
+        #
+        # gnutar 1: "file changed as we read it" / "File shrank by N bytes".
+        # Near-certain on a live home and not a truncation; unreadable files
+        # are already absorbed by --ignore-failed-read. Warn and continue.
         if tar_proc.returncode != 0:
-            if tar_proc.returncode == 1:
+            if backend == "gnutar" and tar_proc.returncode == 1:
                 click.echo(
-                    "Warning: tar completed with non-fatal errors (some files skipped)",
+                    "Warning: files changed while being read; the archive is a "
+                    "slightly inconsistent snapshot of a live home",
                     err=True,
                 )
+            elif backend == "bsdtar" and tar_proc.returncode == 1:
+                click.echo(
+                    "Backup creation failed: bsdtar exited 1, which means it "
+                    "stopped at the first unreadable file and the archive is "
+                    "truncated. Re-run with --tar-backend gnutar.",
+                    err=True,
+                )
+                return False
             else:
                 click.echo("Backup creation failed", err=True)
                 return False
@@ -324,6 +367,14 @@ def upload_miniserve(
     ),
 )
 @click.option(
+    "--tar-backend",
+    type=click.Choice(TAR_BACKENDS),
+    default=DEFAULT_TAR_BACKEND,
+    show_default=True,
+    help="tar implementation to use (bsdtar truncates the archive at the "
+    "first unreadable file on macOS)",
+)
+@click.option(
     "--no-excludes",
     is_flag=True,
     default=False,
@@ -370,6 +421,7 @@ def upload_miniserve(
     help=f"Custom miniserve URL (default: {DEFAULT_MINISERVE_URL})",
 )
 def main(
+    tar_backend,
     no_excludes,
     exclude_categories,
     skip_backup,
@@ -378,7 +430,7 @@ def main(
     backup_path,
     miniserve,
 ):
-    check_tar_on_darwin()
+    tar_binary = resolve_tar(tar_backend)
 
     # Get environment info
     user = os.environ.get("USER", os.getlogin())
@@ -418,7 +470,7 @@ def main(
                 )
                 sys.exit(1)
         if not create_backup(
-            archive_path, user, no_excludes, exclude_cats
+            archive_path, user, tar_binary, tar_backend, no_excludes, exclude_cats
         ):
             sys.exit(1)
 
