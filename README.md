@@ -15,3 +15,9 @@ packages/              In-tree package definitions and custom tool wrappers
 overlays/              Nixpkgs overlays
 secrets/               Encrypted secrets managed with sops-nix
 ```
+
+## Repository visibility
+
+```console
+gh repo edit ivankovnatsky/nix-config --visibility private --accept-visibility-change-consequences
+```
