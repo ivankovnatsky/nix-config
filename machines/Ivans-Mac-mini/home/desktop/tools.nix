@@ -15,7 +15,9 @@
       # Python packages via uv tool install
       uv.packages = {
         "osxphotos" = { };
-        "yt-dlp" = { };
+        "yt-dlp" = {
+          source = "yt-dlp[default,curl-cffi]";
+        };
         "mlx-whisper" = { };
       };
 
