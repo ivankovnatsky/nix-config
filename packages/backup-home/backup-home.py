@@ -63,7 +63,23 @@ def _read_secret(name: str) -> str | None:
 
 
 def check_tar_on_darwin() -> None:
-    """On Darwin, verify we're using native bsdtar, not GNU tar."""
+    """On Darwin, verify we're using native bsdtar, not GNU tar.
+
+    TODO: decide whether to move to GNU tar on macOS. 2026-10-10 on
+    Ivans-MacBook-Air, bsdtar 3.5.3 (libarchive 3.7.4) abandoned the traversal
+    at the first unreadable file — one SIP-protected CoreSpeech plist — and
+    exited 1 with only "non-fatal errors". Result: 514,839 entries / 19.5 GiB
+    against GNU tar 1.35's 702,355 / 66 GiB on the same home. Missing: all of
+    Pictures, Library/Messages, Mobile Documents, Keychains, .config, .gnupg.
+    Excluding the offending file just moves the abort to the next one.
+    Whole dirs vanish without an error of their own because libarchive defers
+    directory descent LIFO, so the dirs listed first are still unvisited when
+    it quits; their headers are already written from the listing pass.
+    If switching: GNU tar exits 2 on unreadable files, which macOS always has,
+    so pass --ignore-failed-read or branch the exit check per implementation,
+    and re-verify every EXCLUDE_PATTERNS glob — `**` is bsdtar semantics and
+    GNU tar treats it as plain `*`.
+    """
     if platform.system() != "Darwin":
         return
 
@@ -177,7 +193,6 @@ DEFAULT_EXCLUDE_CATEGORIES = [
 def create_backup(
     archive_path: Path,
     user: str,
-    ignore_tar_warnings: bool = True,
     no_excludes: bool = False,
     exclude_categories: list[str] | None = None,
 ) -> bool:
@@ -219,10 +234,15 @@ def create_backup(
             click.echo("Backup compression failed", err=True)
             return False
 
-        # bsdtar exit 1 = non-fatal warnings (permission denied, file changed)
-        # GNU tar exit 2 = permission denied on some files
+        # Exit 1 from bsdtar means the archive is TRUNCATED, not merely missing
+        # a file: bsdtar abandons the rest of the traversal on the first
+        # unreadable file (a SIP-protected Apple plist is enough), and because
+        # libarchive defers directory descent LIFO, the dirs listed first are
+        # the ones still unvisited. 2026-10-10 this silently cost 36% of the
+        # tree. GNU tar skips the file and finishes. Never treat exit 1 as
+        # "fine" without diffing the archive listing against the source.
         if tar_proc.returncode != 0:
-            if ignore_tar_warnings and tar_proc.returncode in (1, 2):
+            if tar_proc.returncode == 1:
                 click.echo(
                     "Warning: tar completed with non-fatal errors (some files skipped)",
                     err=True,
@@ -304,12 +324,6 @@ def upload_miniserve(
     ),
 )
 @click.option(
-    "--ignore-tar-warnings/--no-ignore-tar-warnings",
-    default=True,
-    show_default=True,
-    help="Continue on non-fatal tar errors (e.g. permission denied)",
-)
-@click.option(
     "--no-excludes",
     is_flag=True,
     default=False,
@@ -356,7 +370,6 @@ def upload_miniserve(
     help=f"Custom miniserve URL (default: {DEFAULT_MINISERVE_URL})",
 )
 def main(
-    ignore_tar_warnings,
     no_excludes,
     exclude_categories,
     skip_backup,
@@ -405,7 +418,7 @@ def main(
                 )
                 sys.exit(1)
         if not create_backup(
-            archive_path, user, ignore_tar_warnings, no_excludes, exclude_cats
+            archive_path, user, no_excludes, exclude_cats
         ):
             sys.exit(1)
 
