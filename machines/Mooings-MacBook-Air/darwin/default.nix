@@ -1,0 +1,35 @@
+{
+  imports = [
+    ../../../darwin/darwin.nix
+    ../../../darwin/default-browser.nix
+    ../../../darwin/flags.nix
+    ../../../darwin/fonts.nix
+    ../../../darwin/git.nix
+    # ../../../darwin/homebrew.nix
+    ../../../darwin/init.nix
+    ../../../darwin/nix.nix
+    ../../../darwin/no-dock-restart.nix
+    ../../../darwin/security.nix
+    ../../../darwin/shell.nix
+    ../../../darwin/sudo.nix
+    ../../../darwin/system.nix
+    ../../../darwin/users.nix
+    ../../../modules/darwin/launchd
+    ../../../modules/darwin/pam
+    ../../../modules/darwin/sudo
+    ../../../modules/flags
+    ../../../modules/inventory
+    ../../../system/documentation.nix
+    ../../../system/nix.nix
+    ../../.mooing/darwin/accessibility.nix
+    ../../.mooing/darwin/aws-sso.nix
+    ../../.mooing/darwin/dns.nix
+    ../../.mooing/darwin/fulldiskaccess.nix
+    ../../.mooing/darwin/git-identity.nix
+    ../../.mooing/darwin/homebrew.nix
+    ../../.mooing/darwin/login-items.nix
+    ../../.mooing/darwin/nextdns
+    ../../.mooing/darwin/rbw.nix
+    ./users.nix
+  ];
+}
