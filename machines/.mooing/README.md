@@ -6,15 +6,20 @@ modules and the sops file from here. `<host>` below is either name.
 Install claude code CLI:
 <https://code.claude.com/docs/en/quickstart#native-install-recommended>
 
-Install nix using determinate system:
+Log in to the Claude account (probably already logged in).
 
-(Probably a good idea to check for the latest release)
+Install nix using the Determinate Systems GUI installer (`.pkg`):
+
+<https://determinate.systems/install/>
 
 ```console
-curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix \
-  | sh -s -- install
-
 . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+```
+
+Log in to the Bitwarden account to fetch the GitHub token, then clone the repo:
+
+```console
+git clone https://x-access-token:<TOKEN>@github.com/ivankovnatsky/nix-config ~/Sources/github.com/ivankovnatsky/nix-config
 ```
 
 Install Developer tools, they still needed for brew to work normally, run any
@@ -71,6 +76,12 @@ GPG key (first host only; import it on the other host instead):
 ```console
 gpg --full-generate-key
 gpg --list-secret-keys --keyid-format long   # copy the fingerprint
+```
+
+Import on the other host:
+
+```console
+nix run nixpkgs#gnupg -- --import <key.asc>
 ```
 
 Host key:
@@ -149,6 +160,15 @@ git push
 `gh` stores it in the Keychain; git already uses `gh auth git-credential` for
 `https://github.com`.
 
+## GHE login
+
+`<gh.host>` is in sops (`gh.host`):
+
+```console
+gh auth login --hostname <gh.host> --git-protocol https --web
+ghorg clone fortress
+```
+
 ## aws-sso
 
 ```console
@@ -174,3 +194,14 @@ rbw login
    ```console
    make flake-update-homebrew
    ```
+
+## General
+
+- Login
+  - Bitwarden
+  - Teams
+  - WhatsApp
+  - Firefox
+    - Bitwarden extension
+    - Sync
+- See Notes config settings for other settings
