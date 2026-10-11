@@ -36,6 +36,7 @@
     ../../../home/packages-overlays.nix
     ../../../home/packages.nix
     ../../../home/parallel.nix
+    ../../../home/quit-mac-mouse-fix.nix
     ../../../home/ranger.nix
     ../../../home/rebuild-diff.nix
     ../../../home/safari.nix
