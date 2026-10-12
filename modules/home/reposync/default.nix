@@ -30,8 +30,28 @@ let
       };
 
       remoteUrl = mkOption {
-        type = types.str;
-        description = "URL template for the git remote (use @domain@ and @username@ for runtime substitution)";
+        type = types.nullOr types.str;
+        default = null;
+        description = ''
+          URL template for the git remote (use @domain@ and @username@ for
+          runtime substitution). `null` makes the repo local-only: it is
+          still created with `git init` and gets `identity` and `gitignore`
+          enforced, but no remote is configured and nothing is fetched,
+          pulled or pushed. Commits are yours to make by hand.
+        '';
+      };
+
+      gitignore = mkOption {
+        type = types.nullOr (types.listOf types.str);
+        default = null;
+        description = ''
+          Lines written to `<path>/.gitignore`, enforced on every run (the
+          file is rewritten whenever its content drifts). `[ "*" ]` ignores
+          everything, so nothing is tracked until it is force-added with
+          `git add -f <path>` — the point being a repo over a directory like
+          $HOME that is mostly not worth versioning. `null` leaves any
+          existing `.gitignore` alone.
+        '';
       };
 
       branch = mkOption {
