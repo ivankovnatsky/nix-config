@@ -28,6 +28,9 @@ git command for that.
 Grant Terminal Full Disk Access: System Settings → Privacy & Security → Full
 Disk Access → enable Terminal.
 
+Grant Terminal Accessibility: System Settings → Privacy & Security → Device
+Control and Data Access → enable Terminal.
+
 Check instructions here:
 
 <https://github.com/nix-darwin/nix-darwin>
@@ -204,7 +207,7 @@ rbw login
   - Firefox
     - Bitwarden extension
     - Sync
-  - pi: `/login`, authed Anthropic, changed model
+  - pi: `/login`, authed Anthropic
 - See Notes config settings for other settings
 
 ## TODO
