@@ -152,8 +152,30 @@ def aws_sso_account_names() -> dict[str, str]:
 
 
 @cache
+def aws_sso_login() -> bool:
+    """Run `aws-sso login` at most once per invocation; True on success.
+
+    Interactive (it opens a browser), so its output goes to stderr to keep
+    stdout eval-able.
+    """
+    if not shutil.which("aws-sso"):
+        return False
+    log("aws-sso session expired, running aws-sso login")
+    if subprocess.run(["aws-sso", "login"], stdout=sys.stderr).returncode != 0:
+        return False
+    # aws-sso list results may have been cached before the login.
+    aws_sso_account_names.cache_clear()
+    aws_sso_profiles.cache_clear()
+    return True
+
+
+@cache
 def account_id(profile: str) -> str | None:
     result = aws(profile, "sts", "get-caller-identity", "--query", "Account")
+    # aws-sso's credential_process says so when its token expired; log in and
+    # retry once instead of failing every profile.
+    if result.returncode != 0 and "aws-sso login" in result.stderr and aws_sso_login():
+        result = aws(profile, "sts", "get-caller-identity", "--query", "Account")
     account = result.stdout.strip()
     return account if result.returncode == 0 and account else None
 
