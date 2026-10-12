@@ -57,6 +57,7 @@
     hadolint
     kitty-copy
     ldns
+    mise
     pblock
     pulumi
     vals
