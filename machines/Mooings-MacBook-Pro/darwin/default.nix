@@ -27,6 +27,7 @@
     ../../.mooing/darwin/fulldiskaccess.nix
     ../../.mooing/darwin/git-identity.nix
     ../../.mooing/darwin/homebrew.nix
+    ../../.mooing/darwin/hotspot.nix
     ../../.mooing/darwin/login-items.nix
     ../../.mooing/darwin/nextdns
     ../../.mooing/darwin/rbw.nix
