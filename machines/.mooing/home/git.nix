@@ -1,18 +1,20 @@
-{ lib, osConfig, ... }:
 {
-  # Appended after home/git's include so these win. Both identities sign with
-  # the Mooing GPG key (5662DFA75DBE66B9), which carries both uids.
+  config,
+  lib,
+  osConfig,
+  ...
+}:
+{
+  # Mooing repos get this machine's sops identity, everything else falls back to
+  # the GitHub identity in home/git/config. The host is a secret, so the
+  # condition itself is rendered from sops; `includeIf` works inside an
+  # include just as it does at the top level.
+  sops.templates."git-mooing-identity".content = ''
+    [includeIf "gitdir:~/Sources/${config.sops.placeholder."gh/host"}/"]
+      path = ${osConfig.sops.templates."git-identity".path}
+  '';
+
   programs.git.includes = lib.mkAfter [
-    # Default: this machine's identity, rendered from sops (darwin/git-identity.nix)
-    { path = osConfig.sops.templates."git-identity".path; }
-    # Main GitHub identity for my own repos
-    {
-      condition = "gitdir:~/Sources/github.com/ivankovnatsky/";
-      contents.user = {
-        name = "Ivan Kovnatsky";
-        email = "75213+ivankovnatsky@users.noreply.github.com";
-        signingKey = "75213+ivankovnatsky@users.noreply.github.com";
-      };
-    }
+    { path = config.sops.templates."git-mooing-identity".path; }
   ];
 }
