@@ -7,7 +7,6 @@
     };
     global.brewfile = true;
     brews = [
-      "direnv"
       "displayplacer"
       "mpv"
       # Since nix places it's new installs under newly generated nix store
