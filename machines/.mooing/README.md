@@ -1,7 +1,7 @@
 # nix-darwin
 
-Shared by Mooings-MacBook-Pro and Mooings-MacBook-Air: both import their
-modules and the sops file from here. `<host>` below is either name.
+Shared by Mooings-MacBook-Pro and Mooings-MacBook-Air: both import their modules
+and the sops file from here. `<host>` below is either name.
 
 Install claude code CLI:
 <https://code.claude.com/docs/en/quickstart#native-install-recommended>
@@ -68,8 +68,8 @@ sudo mv /etc/zshenv /etc/zshenv.before-nix-darwin
 ## Secrets (sops)
 
 Own file, shared by both hosts. Each host key (age) decrypts for nix-darwin,
-each user SSH key (age) for home-manager (`home/sops.nix`), GPG key edits. Not
-a recipient of `secrets/default.yaml`.
+each user SSH key (age) for home-manager (`home/sops.nix`), GPG key edits. Not a
+recipient of `secrets/default.yaml`.
 
 GPG key (first host only; import it on the other host instead):
 
@@ -204,4 +204,9 @@ rbw login
   - Firefox
     - Bitwarden extension
     - Sync
+  - pi: `/login`, authed Anthropic, changed model
 - See Notes config settings for other settings
+
+## TODO
+
+- Consider moving some items to Obsidian notes
