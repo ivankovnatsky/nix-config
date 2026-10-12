@@ -82,11 +82,6 @@ in
 
       setopt extendedglob
       setopt IGNORE_EOF
-
-      # direnv hook (direnv installed via Homebrew)
-      if (( $+commands[direnv] )); then
-        eval "$(direnv hook zsh)"
-      fi
     '';
 
     envExtra = ''
