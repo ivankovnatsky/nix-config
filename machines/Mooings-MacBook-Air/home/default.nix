@@ -73,6 +73,7 @@
     ../../.mooing/home/nextdns
     ../../.mooing/home/nixvim.nix
     ../../.mooing/home/packages.nix
+    ../../.mooing/home/pi.nix
     ../../.mooing/home/rbw.nix
     ../../.mooing/home/flags.nix
     # FIXME: nix-config only for now; later consider Discord failure
