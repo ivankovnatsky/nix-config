@@ -94,6 +94,36 @@ def _configure_local_branch(path, branch, remote, name, webhook_url):
     return True
 
 
+def _ensure_gitignore(path, lines, name, webhook_url):
+    """Enforce the content of `<path>/.gitignore`. Rewritten whenever it
+    drifts, so the config stays the single source of truth — the common case
+    being `["*"]` over a directory like $HOME, where tracking is opt-in via
+    `git add -f`.
+
+    Returns True on success, False (with alert) on failure.
+    """
+    desired = "".join(f"{line}\n" for line in lines)
+    gitignore_path = os.path.join(path, ".gitignore")
+    try:
+        with open(gitignore_path) as f:
+            if f.read() == desired:
+                return True
+    except FileNotFoundError:
+        pass
+    except OSError as exc:
+        alert(webhook_url, f"`{name}`: could not read .gitignore — {exc}")
+        return False
+
+    try:
+        with open(gitignore_path, "w") as f:
+            f.write(desired)
+    except OSError as exc:
+        alert(webhook_url, f"`{name}`: could not write .gitignore — {exc}")
+        return False
+    click.echo(f"{name}: wrote .gitignore", err=True)
+    return True
+
+
 def _ensure_identity(path, identity, name, webhook_url):
     """Enforce repo-local committer identity. Repo-local config outranks
     every global/include rule, so commits made in this repo use the
@@ -127,11 +157,22 @@ def _ensure_identity(path, identity, name, webhook_url):
 def init_repo(repo, webhook_url=None):
     path = repo["path"]
     remote = repo["remote"]
-    remote_url = repo["remoteUrl"]
+    remote_url = repo.get("remoteUrl")
     branch = repo["branch"]
     prune = repo.get("prune", False)
+    gitignore = repo.get("gitignore")
     display = repo.get("name") or os.path.basename(path)
     name = f"{display} ({remote}/{branch})"
+
+    if not os.path.isdir(path) and remote_url is None:
+        # Local-only repo: there is nothing to clone, so the directory is
+        # ours to create before `git init` can run in it.
+        try:
+            os.makedirs(path, exist_ok=True)
+        except OSError as exc:
+            alert(webhook_url, f"`{name}`: could not create {path} — {exc}")
+            return False
+        click.echo(f"{name}: created directory {path}", err=True)
 
     if not os.path.isdir(path):
         parent = os.path.dirname(path.rstrip("/"))
@@ -180,6 +221,21 @@ def init_repo(repo, webhook_url=None):
             alert(webhook_url, f"`{name}`: git init failed")
             return False
 
+    if gitignore is not None and not _ensure_gitignore(
+        path, gitignore, name, webhook_url
+    ):
+        return False
+
+    identity = repo.get("identity") or {}
+    if identity and not _ensure_identity(path, identity, name, webhook_url):
+        return False
+
+    if remote_url is None:
+        # No remote to configure, fetch from, or track a branch against.
+        # HEAD stays unborn until the first commit, which is the user's call.
+        click.echo(f"{name}: init complete (local-only, no remote)", err=True)
+        return True
+
     # Ensure remote exists with correct URL
     result = run_git("remote", "get-url", remote, cwd=path, check=False)
     if result.returncode != 0:
@@ -190,10 +246,6 @@ def init_repo(repo, webhook_url=None):
         run_git("remote", "set-url", remote, remote_url, cwd=path)
     else:
         click.echo(f"{name}: remote {remote} OK", err=True)
-
-    identity = repo.get("identity") or {}
-    if identity and not _ensure_identity(path, identity, name, webhook_url):
-        return False
 
     # Fetch from remote
     fetch_args = ["fetch"] + (["--prune"] if prune else []) + [remote]
@@ -229,13 +281,28 @@ def needs_init(repo):
     """Check if a repo needs initialization."""
     path = repo["path"]
     remote = repo["remote"]
-    remote_url = repo["remoteUrl"]
+    remote_url = repo.get("remoteUrl")
     branch = repo["branch"]
+    gitignore = repo.get("gitignore")
 
     if not os.path.isdir(path):
         return True
     if not os.path.isdir(os.path.join(path, ".git")):
         return True
+
+    # Drifted or missing .gitignore is init's job to rewrite.
+    if gitignore is not None:
+        desired = "".join(f"{line}\n" for line in gitignore)
+        try:
+            with open(os.path.join(path, ".gitignore")) as f:
+                if f.read() != desired:
+                    return True
+        except OSError:
+            return True
+
+    # A local-only repo has no remote or tracking branch to verify.
+    if remote_url is None:
+        return False
 
     result = run_git("remote", "get-url", remote, cwd=path, check=False)
     if result.returncode != 0:
@@ -300,6 +367,7 @@ def _stage_local_changes(path, branch, name, webhook_url):
 def sync_repo(repo, webhook_url=None):
     path = repo["path"]
     remote = repo["remote"]
+    remote_url = repo.get("remoteUrl")
     branch = repo["branch"]
     sync_mode = repo.get("syncMode", "pull-push")
     prune = repo.get("prune", False)
@@ -342,6 +410,14 @@ def sync_repo(repo, webhook_url=None):
             return False
         if acted:
             actions.append("staged local changes")
+
+    if remote_url is None:
+        # Local-only: no fetch, pull or push exists for this repo. init_repo
+        # has already enforced identity and .gitignore, and committing is the
+        # user's call, so there is nothing left for a sync cycle to do.
+        summary = ", ".join(actions) if actions else "local-only, nothing to sync"
+        click.echo(f"{name}: OK ({summary})", err=True)
+        return ok
 
     # Fetch
     fetch_args = ["fetch"] + (["--prune"] if prune else []) + [remote]
@@ -495,6 +571,7 @@ def sync_repo(repo, webhook_url=None):
 def status_repo(repo):
     path = repo["path"]
     remote = repo["remote"]
+    remote_url = repo.get("remoteUrl")
     branch = repo["branch"]
     prune = repo.get("prune", False)
     display = repo.get("name") or os.path.basename(path)
@@ -502,6 +579,12 @@ def status_repo(repo):
 
     if not os.path.isdir(path) or not os.path.isdir(os.path.join(path, ".git")):
         click.echo(f"{name}: not a repo")
+        return
+
+    if remote_url is None:
+        head = run_git("rev-parse", "--verify", "HEAD", cwd=path, check=False)
+        state = "no commits yet" if head.returncode != 0 else "local-only"
+        click.echo(f"{name}: {state}")
         return
 
     # Fetch silently
