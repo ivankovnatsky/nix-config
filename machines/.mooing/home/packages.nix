@@ -48,6 +48,7 @@
     jira-custom
 
     # Misc
+    bun
     coreutils
     curlie
     defaultbrowser
