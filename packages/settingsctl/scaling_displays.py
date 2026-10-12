@@ -10,10 +10,11 @@ import sys
 from common import DISPLAYPLACER_PATH
 
 
+# model: (default res, scaled res, mode applied by `scaling --init`)
 SCALING_MODEL_RESOLUTIONS = {
-    "Mac14,2": ("1470x956", "1280x832"),  # MacBook Air 13" M2
-    "Mac15,7": ("1728x1117", "1496x967"),  # MacBook Pro 16" M3
-    "MacBookPro18,1": ("1728x1117", "1496x967"),  # MacBook Pro 16" M1 Pro/Max
+    "Mac14,2": ("1470x956", "1280x832", "default"),  # MacBook Air 13" M2
+    "Mac15,7": ("1728x1117", "1496x967", "scaled"),  # MacBook Pro 16" M3
+    "MacBookPro18,1": ("1728x1117", "1496x967", "scaled"),  # MacBook Pro 16" M1 Pro/Max
 }
 
 
@@ -29,6 +30,24 @@ def scaling_get_model_identifier() -> str:
         return result.stdout.strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
         return ""
+
+
+def scaling_get_init_mode() -> str:
+    """Mode `scaling --init` applies: the model's mapping entry, else scaled."""
+    entry = SCALING_MODEL_RESOLUTIONS.get(scaling_get_model_identifier())
+    return entry[2] if entry else "scaled"
+
+
+def scaling_known_modes_missing(display: dict) -> bool:
+    """True if the model is mapped but its resolutions aren't available."""
+    entry = SCALING_MODEL_RESOLUTIONS.get(scaling_get_model_identifier())
+    if not entry:
+        return False
+    default_res, scaled_res, _ = entry
+    return not (
+        scaling_find_mode_by_resolution(display, default_res)
+        and scaling_find_mode_by_resolution(display, scaled_res)
+    )
 
 
 def scaling_get_displayplacer_output() -> str:
@@ -132,7 +151,7 @@ def scaling_get_resolution_pair(display: dict) -> tuple[dict | None, dict | None
     """Get default (more space) and scaled (larger text) mode pair."""
     model = scaling_get_model_identifier()
     if model in SCALING_MODEL_RESOLUTIONS:
-        default_res, scaled_res = SCALING_MODEL_RESOLUTIONS[model]
+        default_res, scaled_res, _ = SCALING_MODEL_RESOLUTIONS[model]
         default_mode = scaling_find_mode_by_resolution(display, default_res)
         scaled_mode = scaling_find_mode_by_resolution(display, scaled_res)
         if default_mode and scaled_mode:

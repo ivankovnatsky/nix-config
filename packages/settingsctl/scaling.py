@@ -11,6 +11,8 @@ from dock import dock_toggle
 from scaling_displays import (
     scaling_get_builtin_display,
     scaling_get_current_mode_name,
+    scaling_get_init_mode,
+    scaling_known_modes_missing,
     scaling_get_resolution_pair,
     scaling_set_resolution,
 )
@@ -83,7 +85,7 @@ def register(cli):
     @click.option(
         "--init",
         is_flag=True,
-        help="Initialize to scaled mode (idempotent, for activation scripts)",
+        help="Initialize to the model's mode (idempotent, for activation scripts)",
     )
     @click.option(
         "--mode",
@@ -104,15 +106,30 @@ def register(cli):
             if not display:
                 print("Skipping scaling init (no built-in display)")
                 return
-            mode_name = scaling_get_current_mode_name(display)
-            if mode_name == "scaled":
-                print("Skipping scaling init (already at scaled)")
+            # Warn and exit 0: activation runs with `set -e`.
+            if scaling_known_modes_missing(display):
+                print(
+                    "Skipping scaling init (model resolutions not found)",
+                    file=sys.stderr,
+                )
                 return
-            result = scaling_set_mode("scaled")
+            init_mode = scaling_get_init_mode()
+            if init_mode not in ("default", "scaled"):
+                print(
+                    f"Skipping scaling init (invalid mode {init_mode!r})",
+                    file=sys.stderr,
+                )
+                return
+            mode_name = scaling_get_current_mode_name(display)
+            if mode_name == init_mode:
+                print(f"Skipping scaling init (already at {init_mode})")
+                return
+            result = scaling_set_mode(init_mode)
             if result == 0:
-                print("Initialized scaling to larger text")
-            if result != 0:
-                sys.exit(result)
+                label = "larger text" if init_mode == "scaled" else "more space"
+                print(f"Initialized scaling to {label}")
+            else:
+                print("Skipping scaling init (switch failed)", file=sys.stderr)
             return
 
         if status:
