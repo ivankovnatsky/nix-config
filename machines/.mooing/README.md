@@ -182,6 +182,15 @@ aws-sso setup profiles --force   # writes ~/.aws/config profiles
 For several accounts at once, turn on multi-session support in the AWS console
 (account menu → Turn on multi-session support).
 
+## k8s-context
+
+Needs the aws-sso profiles above. Writes one kubeconfig per EKS cluster to
+`~/.kube.<account>.<cluster>/config`:
+
+```console
+k8s-context generate           # --prune also removes configs for gone clusters
+```
+
 ## rbw
 
 ```console
