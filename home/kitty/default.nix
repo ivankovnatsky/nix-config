@@ -41,7 +41,7 @@ let
     listen_on unix:/tmp/kitty
     exe_search_path +/run/current-system/sw/bin
     exe_search_path +/etc/profiles/per-user/${config.home.username}/bin
-    adjust_line_height 115%
+    adjust_line_height 110%
     window_padding_width ${builtins.toString windowPaddingWidth}
     remember_window_size yes
     remember_window_position yes
