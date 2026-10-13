@@ -29,6 +29,7 @@
       "microsoft-teams"
     ];
     masApps = {
+      "TaskForge - Obsidian Tasks" = 6744716215;
     };
   };
 }
