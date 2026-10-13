@@ -24,6 +24,7 @@
     ../../../home/kitty
     ../../../home/lsd.nix
     ../../../home/mpv.nix
+    ../../../home/muxy
     # ../../../home/nix-registry.nix
     ../../../home/nixvim
     ../../../home/nixvim.nix
@@ -70,7 +71,6 @@
     ../../.mooing/home/gh.nix
     ../../.mooing/home/git.nix
     ../../.mooing/home/man.nix
-    ../../.mooing/home/muxy
     ../../.mooing/home/nextdns
     ../../.mooing/home/nixvim.nix
     ../../.mooing/home/packages.nix
