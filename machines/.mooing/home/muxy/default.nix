@@ -7,7 +7,8 @@ let
   ghosttyConf = pkgs.writeText "muxy-ghostty.conf" ''
     font-family = ${config.flags.fontGeneral}
     font-size = 13
-    adjust-cell-height = 0
+    # kitty: adjust_line_height 110%
+    adjust-cell-height = 10%
   '';
 in
 {
