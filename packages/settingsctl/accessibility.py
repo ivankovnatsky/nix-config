@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import sys
-from pathlib import Path
 
 import click
 
@@ -19,6 +18,7 @@ from accessibility_ui import (
     accessibility_toggle,
 )
 from common import is_macos
+from privacy_pane import parse_app_specs, resolve_app_path
 
 
 def register(cli):
@@ -29,7 +29,12 @@ def register(cli):
         type=click.Choice(["list", "add", "remove", "toggle", "open", "enable", "set"]),
     )
     @click.argument("app", required=False)
-    def accessibility(action, app):
+    @click.option(
+        "--add-missing",
+        is_flag=True,
+        help="With enable/set: add unlisted apps via + (needs you to authenticate).",
+    )
+    def accessibility(action, app, add_missing):
         """Manage accessibility permissions (macOS only)
 
         Actions:
@@ -40,6 +45,9 @@ def register(cli):
           enable "APP1,APP2,..."  Enable apps (idempotent, additive)
           set "APP1,APP2,..."     Declaratively sync to list; removes previously
                                   managed apps no longer in the list
+                                  APP may be NAME=/path; --add-missing adds
+                                  unlisted apps from that path (default: NAME.app
+                                  in /Applications, /System/Applications, ~/Applications)
           open                    Open the Accessibility pane in System Settings
         """
         if not is_macos():
@@ -53,16 +61,18 @@ def register(cli):
                     file=sys.stderr,
                 )
                 sys.exit(1)
-            apps = [a.strip() for a in app.split(",") if a.strip()]
-            accessibility_set(apps)
+            accessibility_set(parse_app_specs(app), add_missing)
             return
 
         if action == "enable":
             if not app:
                 print("Error: specify app list", file=sys.stderr)
                 sys.exit(1)
-            apps = [a.strip() for a in app.split(",") if a.strip()]
-            accessibility_enable(apps)
+            apps = parse_app_specs(app)
+            if not apps:
+                print("Error: specify app list", file=sys.stderr)
+                sys.exit(1)
+            accessibility_enable(apps, add_missing)
             return
 
         if action == "open":
@@ -86,11 +96,9 @@ def register(cli):
                     file=sys.stderr,
                 )
                 sys.exit(1)
-            app_path = app
-            if not app_path.startswith("/"):
-                app_path = f"/Applications/{app}.app"
-            if not Path(app_path).exists():
-                print(f"Error: {app_path} does not exist", file=sys.stderr)
+            app_path = resolve_app_path(app, app if app.startswith("/") else None)
+            if not app_path:
+                print(f"Error: no app found for {app}", file=sys.stderr)
                 sys.exit(1)
             if accessibility_add(app_path):
                 print(f"Added {app_path} to Accessibility")
