@@ -37,7 +37,7 @@ worktree_show_unread = true
 4eaf68a04ff347da8862c2fef7870fdb = true
 
 [clipboard]
-copy_on_select = false
+copy_on_select = true
 
 [composer]
 broadcast = false
