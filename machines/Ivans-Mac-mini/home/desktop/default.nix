@@ -22,6 +22,7 @@
     ../../../../home/kitty
     ../../../../home/lsd.nix
     ../../../../home/mpv.nix
+    ../../../../home/muxy
     ../../../../home/nextdns.nix
     ../../../../home/nix-registry.nix
     ../../../../home/nixvim
