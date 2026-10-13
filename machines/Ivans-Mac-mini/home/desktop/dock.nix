@@ -37,8 +37,8 @@ in
       { path = "/Applications/Chromium.app/"; }
       { path = "/Applications/Bitwarden.app/"; }
       { path = "/Applications/Obsidian.app/"; }
-      { path = "/Applications/WhatsApp.app/"; }
       { path = "/Applications/TaskForge.app/"; }
+      { path = "/Applications/WhatsApp.app/"; }
 
       {
         path = "${homePath}/Downloads/";
