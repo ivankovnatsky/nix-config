@@ -2,7 +2,11 @@
 
 import json
 import logging
+import re
 from pathlib import Path
+
+# Relative Nix path literals such as ./foo.nix or ../../.mooing/darwin/dns.nix
+NIX_PATH_RE = re.compile(r"(?<![\w/.-])(\.\.?/[\w./+-]*)")
 
 
 def load_watchman_ignores(config_path):
@@ -57,8 +61,45 @@ def get_machine_dirs(config_path):
     return set()
 
 
-def filter_files_for_machine(files, other_machines):
-    """Filter out files belonging to other machines."""
+def get_machine_imports(config_path, hostname):
+    """Return repo-relative files reachable from machines/<hostname>.
+
+    Follows relative path literals in .nix files, so files under another
+    machine directory (e.g. machines/.mooing) that this machine imports
+    still trigger a rebuild.
+    """
+    root = Path(config_path).resolve()
+    machine_dir = root / "machines" / hostname
+    if not machine_dir.is_dir():
+        return set()
+
+    seen = set()
+    queue = [p for p in machine_dir.rglob("*") if p.is_file()]
+    while queue:
+        path = queue.pop()
+        if path in seen:
+            continue
+        seen.add(path)
+        if path.suffix != ".nix":
+            continue
+        try:
+            text = path.read_text()
+        except (OSError, UnicodeDecodeError):
+            continue
+        for ref in NIX_PATH_RE.findall(text):
+            target = (path.parent / ref).resolve()
+            if not target.is_relative_to(root) or ".git" in target.parts:
+                continue
+            if target.is_dir():
+                queue.extend(p for p in target.rglob("*") if p.is_file())
+            elif target.is_file():
+                queue.append(target)
+
+    return {str(p.relative_to(root)) for p in seen}
+
+
+def filter_files_for_machine(files, other_machines, machine_imports=frozenset()):
+    """Filter out files belonging to other machines, unless this machine imports them."""
     if not other_machines:
         return files
 
@@ -66,7 +107,12 @@ def filter_files_for_machine(files, other_machines):
     skipped = []
     for f in files:
         parts = Path(f).parts
-        if len(parts) >= 2 and parts[0] == "machines" and parts[1] in other_machines:
+        if (
+            len(parts) >= 2
+            and parts[0] == "machines"
+            and parts[1] in other_machines
+            and f not in machine_imports
+        ):
             skipped.append(f)
         else:
             relevant.append(f)

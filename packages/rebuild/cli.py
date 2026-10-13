@@ -29,6 +29,7 @@ from util import DEBOUNCE_DELAY, LOOP_INTERVAL, format_duration
 from watchman import (
     filter_files_for_machine,
     get_machine_dirs,
+    get_machine_imports,
     load_watchman_ignores,
     setup_watchman_subscription,
 )
@@ -178,7 +179,9 @@ def cmd_watch(config_path, command, no_watch, interval):
 
         if files_to_rebuild:
             files_to_rebuild = filter_files_for_machine(
-                files_to_rebuild, other_machines
+                files_to_rebuild,
+                other_machines,
+                get_machine_imports(config_path, hostname),
             )
 
         if not files_to_rebuild and not loop_triggered:
