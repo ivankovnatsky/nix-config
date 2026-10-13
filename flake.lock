@@ -277,6 +277,22 @@
         "type": "github"
       }
     },
+    "muxy-homebrew-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791585210,
+        "narHash": "sha256-nowCQv7D0rbp81B5PWQ4mYt6jRLk5WYmvG+Ciy/p8uU=",
+        "owner": "muxy-app",
+        "repo": "homebrew-tap",
+        "rev": "6b81aa9031dae6b975cecd67c84d7257219beaca",
+        "type": "github"
+      },
+      "original": {
+        "owner": "muxy-app",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "nix-darwin-darwin-unstable": {
       "inputs": {
         "nixpkgs": [
@@ -557,6 +573,7 @@
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
         "keith-homebrew-tap": "keith-homebrew-tap",
+        "muxy-homebrew-tap": "muxy-homebrew-tap",
         "nix-darwin-darwin-unstable": "nix-darwin-darwin-unstable",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs-darwin-unstable": "nixpkgs-darwin-unstable",
