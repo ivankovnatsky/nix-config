@@ -4,6 +4,7 @@ Manage macOS Dock configuration.
 Compares current dock state with desired state and rebuilds if needed.
 """
 
+import os
 import sys
 import subprocess
 import json
@@ -13,14 +14,12 @@ import urllib.parse
 def normalize_path_to_uri(path: str) -> str:
     """
     Convert a filesystem path to a file:// URI.
-    - Adds trailing slash to .app bundles (whether it's there or not)
+    - Drops trailing slashes; Dock/dockutil are inconsistent about them
     - Properly URL-encodes special characters
     """
     path = path.strip()
 
-    # Always add trailing slash to .app bundles if not present
-    if path.endswith(".app") or path.endswith(".app/"):
-        path = path.rstrip("/") + "/"
+    path = path.rstrip("/")
 
     # Convert to file:// URI with proper encoding
     encoded = urllib.parse.quote(path, safe="/:")
@@ -144,7 +143,9 @@ def entries_to_uris(entries: list) -> str:
         if entry.get("type") == "spacer":
             uris.append("")
         else:
-            path = entry["path"]
+            # Dock stores resolved targets, e.g. /Applications/Safari.app ->
+            # /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app
+            path = os.path.realpath(entry["path"])
             # Normalize path to URI
             if path.endswith(".app") or path.endswith(".app/"):
                 path = path.rstrip("/") + "/"
