@@ -12,7 +12,7 @@ push = true
 
 [appearance]
 auto_expand_worktrees = false
-dark_theme = "Muxy"
+dark_theme = "Kitty Default"
 extension_sidebar = ""
 hidden_worktrees = []
 language = ""
