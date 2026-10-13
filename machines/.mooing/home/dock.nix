@@ -44,6 +44,7 @@ in
       { path = "/Applications/Firefox Developer Edition.app/"; }
       { path = "/Applications/Bitwarden.app/"; }
       { path = "/Applications/Obsidian.app/"; }
+      { path = "/Applications/TaskForge.app/"; }
       { path = "/Applications/WhatsApp.app/"; }
       { path = "/Applications/Microsoft Teams.app/"; }
       { path = "/Applications/coconutBattery.app/"; }
