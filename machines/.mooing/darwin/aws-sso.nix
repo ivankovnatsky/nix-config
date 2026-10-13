@@ -14,6 +14,8 @@
           StartUrl: https://${config.sops.placeholder."aws/ssoId"}.awsapps.com/start
       DefaultSSO: Default
       DefaultRegion: ${config.sops.placeholder."aws/region"}
+      # Console session minutes; aws-sso caps at 720 (12h). Permission set may cap lower.
+      ConsoleDuration: 720
     '';
   };
 }
