@@ -79,6 +79,11 @@
       flake = false;
     };
 
+    muxy-homebrew-tap = {
+      url = "github:muxy-app/homebrew-tap";
+      flake = false;
+    };
+
     nur-nixos-unstable = {
       url = "github:nix-community/NUR/main";
       inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";
