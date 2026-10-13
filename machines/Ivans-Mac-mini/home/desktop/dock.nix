@@ -13,6 +13,7 @@ in
     dock.username = config.home.username;
     dock.entries = [
       { path = "/System/Applications/Apps.app/"; }
+      { path = "/Applications/Safari.app/"; }
       { path = "/System/Applications/Messages.app/"; }
       { path = "/System/Applications/Mail.app/"; }
       { path = "/System/Applications/Photos.app/"; }
@@ -20,6 +21,9 @@ in
       { path = "/System/Applications/Contacts.app/"; }
       { path = "/System/Applications/Notes.app/"; }
       { path = "/System/Applications/Music.app/"; }
+      { path = "/System/Applications/Podcasts.app/"; }
+      { path = "/System/Applications/App Store.app/"; }
+      { path = "/System/Applications/iPhone Mirroring.app/"; }
       { path = "/System/Applications/System Settings.app/"; }
 
       {
