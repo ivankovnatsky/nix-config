@@ -266,6 +266,7 @@
               "keith/homebrew-formulae" = inputs.keith-homebrew-tap;
               "antoniorodr/homebrew-memo" = inputs.antoniorodr-homebrew-tap;
               "xwmx/homebrew-taps" = inputs.xwmx-homebrew-tap;
+              "muxy-app/homebrew-tap" = inputs.muxy-homebrew-tap;
             };
             mutableTaps = false;
             trust.taps = [
@@ -273,6 +274,7 @@
               "keith/formulae"
               "antoniorodr/memo"
               "xwmx/taps"
+              "muxy-app/tap"
             ];
           };
         }
