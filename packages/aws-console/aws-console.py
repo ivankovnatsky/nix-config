@@ -3,8 +3,9 @@
 """Open an AWS SSO console for a profile in the default browser.
 
 Reads ~/.aws/config for SSO profiles (anything whose credential_process line
-contains an iam::<acct>:role/<role> ARN) and ~/.aws-sso/config.yaml for the
-SSO portal start URL (AWS_SSO_START_URL env var overrides).
+contains an iam::<acct>:role/<role> ARN) and opens the console through
+`aws-sso console`, so the session length follows ConsoleDuration in
+~/.aws-sso/config.yaml.
 
 The console opens in --region, else DefaultRegion from ~/.aws-sso/config.yaml.
 Without either, AWS picks the region (the account's default Region setting or
@@ -15,11 +16,9 @@ when they leave exactly one match the picker is skipped (non-interactive use).
 """
 
 import configparser
-import os
 import re
 import subprocess
 import sys
-import urllib.parse
 from pathlib import Path
 
 import click
@@ -27,21 +26,7 @@ import click
 AWS_CONFIG = Path.home() / ".aws" / "config"
 AWS_SSO_CONFIG = Path.home() / ".aws-sso" / "config.yaml"
 ARN_RE = re.compile(r"arn:aws:iam::(\d+):role/(\S+)")
-START_URL_RE = re.compile(r"^\s*StartUrl:\s*(\S+)", re.MULTILINE)
 DEFAULT_REGION_RE = re.compile(r"^\s*DefaultRegion:\s*(\S+)", re.MULTILINE)
-
-
-def load_start_url() -> str:
-    env = os.environ.get("AWS_SSO_START_URL")
-    if env:
-        return env
-    if AWS_SSO_CONFIG.is_file():
-        m = START_URL_RE.search(AWS_SSO_CONFIG.read_text())
-        if m:
-            return m.group(1)
-    raise click.ClickException(
-        f"SSO start URL not found. Set AWS_SSO_START_URL or populate {AWS_SSO_CONFIG}"
-    )
 
 
 def load_region(region: str | None) -> str | None:
@@ -126,7 +111,6 @@ def main(
     account: str | None, role: str | None, region: str | None, print_url: bool
 ) -> None:
     """Open the AWS SSO console for a selected profile."""
-    start_url = load_start_url()
     entries = load_profiles()
     if not entries:
         raise click.ClickException(f"no SSO role profiles found in {AWS_CONFIG}")
@@ -141,19 +125,12 @@ def main(
     else:
         _, account_id, role_name = pick(candidates)
 
-    params = {"account_id": account_id, "role_name": role_name}
+    cmd = ["aws-sso", "console", "--account", account_id, "--role", role_name]
     console_region = load_region(region)
     if console_region:
-        params["destination"] = (
-            f"https://{console_region}.console.aws.amazon.com/console/home"
-            f"?region={console_region}"
-        )
-    qs = urllib.parse.urlencode(params)
-    url = f"{start_url.rstrip('/')}/#/console?{qs}"
-    if print_url:
-        click.echo(url)
-    else:
-        subprocess.run(["open", url], check=True)
+        cmd += ["--region", console_region]
+    cmd += ["--url-action", "print" if print_url else "open"]
+    subprocess.run(cmd, check=True)
 
 
 if __name__ == "__main__":
