@@ -41,11 +41,6 @@
       set -g extended-keys-format csi-u
       set -as terminal-features 'xterm*:extkeys'
 
-      # Check if running on macOS and in Terminal.app
-      if-shell "[ $(uname) = 'Darwin' ] && [ $TERM_PROGRAM = 'Apple_Terminal' ]" \
-        "set -g status off" \
-        "set -g status on"
-
       set -g status-right ""
       set -g status-left-length 40
 
