@@ -3,6 +3,8 @@
 import logging
 import os
 import platform
+import shlex
+import shutil
 import subprocess
 import sys
 import threading
@@ -314,14 +316,52 @@ def cmd_watch(config_path, command, no_watch, interval):
         cleanup_instance_file()
 
 
+def run_in_tmux(args):
+    """Run `rebuild <args>` in tmux window `rebuild` of session <hostname>."""
+    tmux = shutil.which("tmux")
+    if not tmux:
+        logging.error("tmux not found in PATH")
+        sys.exit(1)
+
+    # tmux session names can't contain "." or ":"
+    session = current_hostname().replace(".", "_").replace(":", "_")
+    target = f"={session}:rebuild"
+    command = shlex.join([shutil.which("rebuild") or "rebuild", *args])
+
+    def tmux_ok(*tmux_args):
+        return subprocess.run([tmux, *tmux_args], capture_output=True).returncode == 0
+
+    if not tmux_ok("has-session", "-t", f"={session}"):
+        subprocess.run(
+            [tmux, "new-session", "-d", "-s", session, "-n", "rebuild", command],
+            check=True,
+        )
+    elif tmux_ok("list-panes", "-t", target):
+        logging.info(f"Rebuild already running in tmux {session}:rebuild")
+    else:
+        subprocess.run(
+            [tmux, "new-window", "-d", "-t", f"={session}:", "-n", "rebuild", command],
+            check=True,
+        )
+
+    if os.environ.get("TMUX"):
+        subprocess.run([tmux, "switch-client", "-t", target], check=False)
+    else:
+        os.execvp(tmux, [tmux, "attach-session", "-t", target])
+
+
 class DefaultDispatch(click.Group):
     """Dispatch when no subcommand is given:
 
     - `rebuild`          -> `rebuild once`   (auto-detect path)
+    - `rebuild --tmux`   -> `rebuild once` in tmux
     - `rebuild --<flag>` -> handled by Click as usual (e.g. --help)
     """
 
     def parse_args(self, ctx, args):
+        if "--tmux" in args:
+            run_in_tmux([a for a in args if a != "--tmux"])
+            sys.exit(0)
         if not args:
             args = ["once"]
         return super().parse_args(ctx, args)
@@ -331,7 +371,12 @@ class DefaultDispatch(click.Group):
 
 
 @click.group(cls=DefaultDispatch)
-def cli():
+@click.option(
+    "--tmux",
+    is_flag=True,
+    help="Run in tmux: session <hostname>, window rebuild",
+)
+def cli(tmux):
     """Nix rebuild tool with once and watch modes."""
 
 
