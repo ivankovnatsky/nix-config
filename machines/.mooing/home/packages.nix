@@ -54,6 +54,7 @@
     defaultbrowser
     dockutil
     doggo
+    git-worktree-init
     hadolint
     kitty-copy
     ldns
