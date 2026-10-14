@@ -17,13 +17,10 @@ in
       { path = "/System/Applications/Messages.app/"; }
       { path = "/System/Applications/Mail.app/"; }
       { path = "/System/Applications/Photos.app/"; }
-      { path = "/System/Applications/FaceTime.app/"; }
-      { path = "/System/Applications/Phone.app/"; }
       { path = "/System/Applications/Calendar.app/"; }
       { path = "/System/Applications/Contacts.app/"; }
       # { path = "/System/Applications/Notes.app/"; }
       # { path = "/System/Applications/Music.app/"; }
-      { path = "/System/Applications/iPhone Mirroring.app/"; }
       { path = "/System/Applications/System Settings.app/"; }
 
       {
@@ -49,7 +46,6 @@ in
       { path = "/Applications/TaskForge.app/"; }
       { path = "/Applications/WhatsApp.app/"; }
       { path = "/Applications/Microsoft Teams.app/"; }
-      { path = "/Applications/coconutBattery.app/"; }
 
       {
         path = "${homePath}/Downloads/";
