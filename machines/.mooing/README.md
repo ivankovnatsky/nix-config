@@ -216,7 +216,7 @@ rbw login
   - Firefox
     - Bitwarden extension
     - Sync
-  - pi: `/login`, authed Anthropic
+  - pi:
 - See Notes config settings for other settings
 
 ## TODO
