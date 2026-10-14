@@ -49,7 +49,7 @@ end tell
 
 
 def appearance_open_settings_macos() -> None:
-    """Open Wallpaper settings and click 'Show on all Spaces' toggle."""
+    """Open Wallpaper settings and tick 'Show on all Spaces' if unticked."""
     script = """
 tell application "System Settings"
     activate
@@ -58,7 +58,8 @@ tell application "System Settings"
         tell process "System Settings"
             click menu item "Wallpaper" of menu "View" of menu bar 1
             delay 0.5
-            click checkbox "Show on all Spaces" of group 1 of scroll area 1 of group 1 of group 3 of splitter group 1 of group 1 of window 1
+            set allSpaces to checkbox "Show on all Spaces" of group 1 of scroll area 1 of group 1 of group 3 of splitter group 1 of group 1 of window 1
+            if value of allSpaces is 0 then click allSpaces
         end tell
     end tell
 end tell
