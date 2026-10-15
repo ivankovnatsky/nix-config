@@ -65,6 +65,7 @@
     # ../../../modules/home/unison
     ../../../modules/inventory
     ../../.mooing/home/aws-sso.nix
+    ../../.mooing/home/bitwarden.nix
     ../../.mooing/home/dock.nix
     ../../.mooing/home/firefox.nix
     ../../.mooing/home/ghorg.nix
