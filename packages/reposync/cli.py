@@ -10,7 +10,7 @@ from pathlib import Path
 import click
 
 from alerting import clear_alerts_for_repo, configure_alerts
-from config import get_discord_webhook, load_config
+from config import default_config_path, get_discord_webhook, load_config
 from repo import init_repo, needs_init, status_repo, sync_repo
 
 BOOT_DEBOUNCE_SECONDS = 2 * 60
@@ -22,13 +22,20 @@ def get_repo_full_name(repo):
     return f"{display} ({repo['remote']}/{repo['branch']})"
 
 
+config_file_option = click.option(
+    "--config-file",
+    default=default_config_path,
+    show_default="$XDG_CONFIG_HOME/reposync/config.json",
+)
+
+
 @click.group()
 def main():
     """Sync local git repos with remotes."""
 
 
 @main.command()
-@click.option("--config-file", required=True)
+@config_file_option
 def init(config_file):
     config = load_config(config_file)
     configure_alerts(webhook_file=config.get("discordWebhookFile"))
@@ -71,6 +78,8 @@ def get_system_uptime():
 
 
 def debounce_after_boot():
+    if not os.environ.get("REPOSYNC_TIMER"):
+        return  # run by hand, not by the timer
     uptime = get_system_uptime()
     if uptime is None or uptime >= BOOT_DEBOUNCE_SECONDS:
         return
@@ -84,7 +93,7 @@ def debounce_after_boot():
 
 
 @main.command()
-@click.option("--config-file", required=True)
+@config_file_option
 def sync(config_file):
     config = load_config(config_file)
     configure_alerts(webhook_file=config.get("discordWebhookFile"))
@@ -112,7 +121,7 @@ def sync(config_file):
 
 
 @main.command()
-@click.option("--config-file", required=True)
+@config_file_option
 def status(config_file):
     config = load_config(config_file)
     for repo in config.get("repositories", []):

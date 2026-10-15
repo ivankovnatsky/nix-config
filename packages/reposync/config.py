@@ -1,11 +1,39 @@
 """Configuration loading."""
 
 import json
+import os
+
+import click
+
+# Placeholders in the config and the config keys naming the file whose
+# content replaces them. Substituted at load time so secrets never land in
+# the nix store, yet the on-disk config is usable by hand.
+PLACEHOLDERS = {
+    "@domain@": "domainFile",
+    "@username@": "usernameFile",
+}
+
+
+def default_config_path():
+    base = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
+    return os.path.join(base, "reposync", "config.json")
 
 
 def load_config(config_file):
     with open(config_file) as f:
-        return json.load(f)
+        text = f.read()
+    config = json.loads(text)
+    for placeholder, key in PLACEHOLDERS.items():
+        secret_file = config.get(key)
+        if not secret_file or placeholder not in text:
+            continue
+        try:
+            with open(secret_file) as f:
+                value = f.read().strip()
+        except OSError as exc:
+            raise click.ClickException(f"cannot read {key} for {placeholder}: {exc}")
+        text = text.replace(placeholder, json.dumps(value)[1:-1])
+    return json.loads(text)
 
 
 def get_discord_webhook(config):

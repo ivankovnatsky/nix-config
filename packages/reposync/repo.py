@@ -5,7 +5,8 @@ import os
 import click
 
 from alerting import alert
-from git_ops import has_git_lock, run_git
+from bundle import CONFLICT, ERROR, MISSING, READY, bundle_state, bundle_tip, publish_bundle
+from git_ops import commit_count, has_git_lock, run_git
 
 
 def _configure_local_branch(path, branch, remote, name, webhook_url):
@@ -158,6 +159,7 @@ def init_repo(repo, webhook_url=None):
     path = repo["path"]
     remote = repo["remote"]
     remote_url = repo.get("remoteUrl")
+    bundle_file = repo.get("bundleFile")
     branch = repo["branch"]
     prune = repo.get("prune", False)
     gitignore = repo.get("gitignore")
@@ -165,8 +167,9 @@ def init_repo(repo, webhook_url=None):
     name = f"{display} ({remote}/{branch})"
 
     if not os.path.isdir(path) and remote_url is None:
-        # Local-only repo: there is nothing to clone, so the directory is
-        # ours to create before `git init` can run in it.
+        # Local-only or bundle repo: there is nothing to clone (the bundle
+        # may not exist yet), so the directory is ours to create before
+        # `git init` can run in it.
         try:
             os.makedirs(path, exist_ok=True)
         except OSError as exc:
@@ -216,7 +219,7 @@ def init_repo(repo, webhook_url=None):
     git_dir = os.path.join(path, ".git")
     if not os.path.isdir(git_dir):
         click.echo(f"{name}: initializing git repo at {path}", err=True)
-        result = run_git("init", cwd=path)
+        result = run_git("init", "-b", branch, cwd=path)
         if result.returncode != 0:
             alert(webhook_url, f"`{name}`: git init failed")
             return False
@@ -230,11 +233,14 @@ def init_repo(repo, webhook_url=None):
     if identity and not _ensure_identity(path, identity, name, webhook_url):
         return False
 
-    if remote_url is None:
+    if remote_url is None and bundle_file is None:
         # No remote to configure, fetch from, or track a branch against.
         # HEAD stays unborn until the first commit, which is the user's call.
         click.echo(f"{name}: init complete (local-only, no remote)", err=True)
         return True
+
+    # A bundle file is the remote: git fetches from it like any URL.
+    remote_url = remote_url or bundle_file
 
     # Ensure remote exists with correct URL
     result = run_git("remote", "get-url", remote, cwd=path, check=False)
@@ -246,6 +252,12 @@ def init_repo(repo, webhook_url=None):
         run_git("remote", "set-url", remote, remote_url, cwd=path)
     else:
         click.echo(f"{name}: remote {remote} OK", err=True)
+
+    if bundle_file is not None:
+        # Fetching and branch setup happen in sync_repo, which knows how to
+        # treat a missing or evicted bundle.
+        click.echo(f"{name}: init complete (bundle remote)", err=True)
+        return True
 
     # Fetch from remote
     fetch_args = ["fetch"] + (["--prune"] if prune else []) + [remote]
@@ -281,7 +293,7 @@ def needs_init(repo):
     """Check if a repo needs initialization."""
     path = repo["path"]
     remote = repo["remote"]
-    remote_url = repo.get("remoteUrl")
+    remote_url = repo.get("remoteUrl") or repo.get("bundleFile")
     branch = repo["branch"]
     gitignore = repo.get("gitignore")
 
@@ -368,6 +380,7 @@ def sync_repo(repo, webhook_url=None):
     path = repo["path"]
     remote = repo["remote"]
     remote_url = repo.get("remoteUrl")
+    bundle_file = repo.get("bundleFile")
     branch = repo["branch"]
     sync_mode = repo.get("syncMode", "pull-push")
     prune = repo.get("prune", False)
@@ -411,7 +424,7 @@ def sync_repo(repo, webhook_url=None):
         if acted:
             actions.append("staged local changes")
 
-    if remote_url is None:
+    if remote_url is None and bundle_file is None:
         # Local-only: no fetch, pull or push exists for this repo. init_repo
         # has already enforced identity and .gitignore, and committing is the
         # user's call, so there is nothing left for a sync cycle to do.
@@ -419,10 +432,65 @@ def sync_repo(repo, webhook_url=None):
         click.echo(f"{name}: OK ({summary})", err=True)
         return ok
 
+    fetch = True
+    if bundle_file is not None:
+        state = bundle_state(bundle_file, name, webhook_url)
+        if state in (CONFLICT, ERROR):
+            return False
+        if state == MISSING:
+            # Nobody has published yet. Write the bundle if there is a local
+            # branch to publish; otherwise wait for the other host.
+            local = run_git("rev-parse", "--verify", branch, cwd=path, check=False)
+            if local.returncode != 0:
+                click.echo(f"{name}: OK (no bundle and no local branch yet)", err=True)
+                return ok
+            if sync_mode == "pull-only":
+                click.echo(f"{name}: OK (no bundle yet, pull-only)", err=True)
+                return ok
+            # What the bundle last carried, if this host fetched it before
+            # it went missing: publish_bundle must not regress past it.
+            known = run_git(
+                "rev-parse", "--verify", f"{remote}/{branch}", cwd=path, check=False
+            )
+            pub_ok, action = publish_bundle(
+                path,
+                branch,
+                remote,
+                bundle_file,
+                local.stdout.strip(),
+                known.stdout.strip() if known.returncode == 0 else None,
+                name,
+                webhook_url,
+                missing=True,
+            )
+            if pub_ok:
+                if action:
+                    actions.append(action)
+                summary = (
+                    ", ".join(actions)
+                    if actions
+                    else "bundle missing, waiting for the host with the newest commits"
+                )
+                click.echo(f"{name}: OK ({summary})", err=True)
+            return pub_ok and ok
+        if state != READY:
+            click.echo(f"{name}: skip (bundle {state})", err=True)
+            return ok
+        # Fetching unpacks the whole bundle; skip it when the tip has not
+        # moved since the last fetch.
+        tip = bundle_tip(bundle_file, branch)
+        if tip is None:
+            alert(webhook_url, f"`{name}`: bundle unreadable or missing {branch}")
+            return False
+        known = run_git(
+            "rev-parse", "--verify", f"{remote}/{branch}", cwd=path, check=False
+        )
+        fetch = known.returncode != 0 or known.stdout.strip() != tip
+
     # Fetch
     fetch_args = ["fetch"] + (["--prune"] if prune else []) + [remote]
-    result = run_git(*fetch_args, cwd=path, check=False)
-    if result.returncode != 0:
+    result = run_git(*fetch_args, cwd=path, check=False) if fetch else None
+    if result is not None and result.returncode != 0:
         alert(webhook_url, f"`{name}`: fetch failed — {result.stderr.strip()}")
         return False
 
@@ -435,6 +503,17 @@ def sync_repo(repo, webhook_url=None):
     # Check if local branch exists
     result = run_git("rev-parse", "--verify", branch, cwd=path, check=False)
     local_exists = result.returncode == 0
+
+    # Upstream tracking, so a by-hand `git pull` works. init sets it only
+    # when the remote branch already existed; a bundle remote can appear
+    # later than the local branch.
+    if local_exists and remote_exists:
+        upstream = run_git(
+            "config", "--get", f"branch.{branch}.remote", cwd=path, check=False
+        )
+        if upstream.returncode != 0:
+            run_git("branch", "-u", f"{remote}/{branch}", branch, cwd=path, check=False)
+            actions.append("set upstream")
 
     # Pull (ff-only) — only if HEAD is on the target branch and this repo allows pulls.
     if sync_mode == "push-only":
@@ -451,17 +530,9 @@ def sync_repo(repo, webhook_url=None):
             # matters most for pull-only repos, where push is also skipped
             # and the repo can otherwise fall behind without any signal.
             behind_note = ""
-            behind = run_git(
-                "rev-list",
-                "--count",
-                f"{branch}..{remote}/{branch}",
-                cwd=path,
-                check=False,
-            )
-            if behind.returncode == 0:
-                n = behind.stdout.strip()
-                if n and n != "0":
-                    behind_note = f", behind {n} commit(s)"
+            n = commit_count(path, branch, f"{remote}/{branch}")
+            if n not in ("0", "?"):
+                behind_note = f", behind {n} commit(s)"
             click.echo(
                 f"{name}: skip pull (HEAD is on {current_branch!r}, not {branch!r}){behind_note}",
                 err=True,
@@ -476,11 +547,29 @@ def sync_repo(repo, webhook_url=None):
             target_sha = run_git(
                 "rev-parse", f"{remote}/{branch}", cwd=path, check=False
             ).stdout.strip()
-            result = run_git("merge", "--ff-only", target_sha, cwd=path, check=False)
+            # Only guard against clobbering when the merge could actually
+            # fast-forward; otherwise let git report the real reason.
+            # --no-overwrite-ignore: git protects tracked and untracked
+            # files on its own but would silently replace *ignored* ones,
+            # which over a `*`-ignored $HOME is every file not force-added.
+            result = run_git(
+                "merge",
+                "--ff-only",
+                "--no-overwrite-ignore",
+                target_sha,
+                cwd=path,
+                check=False,
+            )
             if result.returncode != 0:
+                reason = [
+                    line.strip()
+                    for line in result.stderr.splitlines()
+                    if line.strip() and not line.startswith(("hint:", "Please", "Aborting"))
+                ]
+                detail = "; ".join(reason[:8]) if reason else "not fast-forward"
                 alert(
                     webhook_url,
-                    f"`{name}`: pull failed (not fast-forward) — resolve manually",
+                    f"`{name}`: pull failed — {detail} — resolve manually",
                 )
                 ok = False
             else:
@@ -506,14 +595,7 @@ def sync_repo(repo, webhook_url=None):
                     )
                     ok = False
                 if local_before != local_after:
-                    count = run_git(
-                        "rev-list",
-                        "--count",
-                        f"{local_before}..{local_after}",
-                        cwd=path,
-                        check=False,
-                    )
-                    n = count.stdout.strip() if count.returncode == 0 else "?"
+                    n = commit_count(path, local_before, local_after)
                     actions.append(f"pulled {n} commit(s)")
 
     # Push — skip for pull-only repos.
@@ -528,8 +610,24 @@ def sync_repo(repo, webhook_url=None):
             if remote_exists
             else None
         )
-        result = run_git("push", remote, branch, cwd=path, check=False)
-        if result.returncode != 0:
+        if bundle_file is not None:
+            pub_ok, action = publish_bundle(
+                path,
+                branch,
+                remote,
+                bundle_file,
+                local_sha,
+                remote_sha,
+                name,
+                webhook_url,
+            )
+            if not pub_ok:
+                ok = False
+            elif action:
+                actions.append(action)
+        elif (
+            result := run_git("push", remote, branch, cwd=path, check=False)
+        ).returncode != 0:
             stderr = result.stderr.strip()
             if "non-fast-forward" in stderr or "rejected" in stderr:
                 alert(
@@ -540,14 +638,7 @@ def sync_repo(repo, webhook_url=None):
                 alert(webhook_url, f"`{name}`: push failed — {stderr}")
             ok = False
         elif remote_sha and local_sha != remote_sha:
-            count = run_git(
-                "rev-list",
-                "--count",
-                f"{remote_sha}..{local_sha}",
-                cwd=path,
-                check=False,
-            )
-            n = count.stdout.strip() if count.returncode == 0 else "?"
+            n = commit_count(path, remote_sha, local_sha)
             actions.append(f"pushed {n} commit(s)")
     elif not remote_exists:
         click.echo(f"{name}: skip (no local or remote branch yet)", err=True)
@@ -571,7 +662,7 @@ def sync_repo(repo, webhook_url=None):
 def status_repo(repo):
     path = repo["path"]
     remote = repo["remote"]
-    remote_url = repo.get("remoteUrl")
+    remote_url = repo.get("remoteUrl") or repo.get("bundleFile")
     branch = repo["branch"]
     prune = repo.get("prune", False)
     display = repo.get("name") or os.path.basename(path)
@@ -586,6 +677,13 @@ def status_repo(repo):
         state = "no commits yet" if head.returncode != 0 else "local-only"
         click.echo(f"{name}: {state}")
         return
+
+    bundle_file = repo.get("bundleFile")
+    if bundle_file is not None:
+        state = bundle_state(bundle_file, name, None, act=False)
+        if state != READY:
+            click.echo(f"{name}: bundle {state}")
+            return
 
     # Fetch silently
     fetch_args = ["fetch"] + (["--prune"] if prune else []) + [remote]

@@ -26,6 +26,12 @@ def run_git(*args, cwd=None, check=True, timeout=GIT_TIMEOUT):
     return result
 
 
+def commit_count(path, old, new):
+    """Number of commits in old..new as a string, "?" if git cannot tell."""
+    count = run_git("rev-list", "--count", f"{old}..{new}", cwd=path, check=False)
+    return count.stdout.strip() if count.returncode == 0 else "?"
+
+
 def has_git_lock(path):
     git_dir = os.path.join(path, ".git")
     for lock in ("index.lock", "HEAD.lock", "config.lock"):
