@@ -5,7 +5,15 @@ import os
 import click
 
 from alerting import alert
-from bundle import CONFLICT, ERROR, MISSING, READY, bundle_state, bundle_tip, publish_bundle
+from bundle import (
+    CONFLICT,
+    ERROR,
+    MISSING,
+    READY,
+    bundle_state,
+    bundle_tip,
+    publish_bundle,
+)
 from git_ops import commit_count, has_git_lock, run_git
 
 
@@ -564,7 +572,8 @@ def sync_repo(repo, webhook_url=None):
                 reason = [
                     line.strip()
                     for line in result.stderr.splitlines()
-                    if line.strip() and not line.startswith(("hint:", "Please", "Aborting"))
+                    if line.strip()
+                    and not line.startswith(("hint:", "Please", "Aborting"))
                 ]
                 detail = "; ".join(reason[:8]) if reason else "not fast-forward"
                 alert(
@@ -611,20 +620,23 @@ def sync_repo(repo, webhook_url=None):
             else None
         )
         if bundle_file is not None:
-            pub_ok, action = publish_bundle(
-                path,
-                branch,
-                remote,
-                bundle_file,
-                local_sha,
-                remote_sha,
-                name,
-                webhook_url,
-            )
-            if not pub_ok:
-                ok = False
-            elif action:
-                actions.append(action)
+            # A failed pull already alerted and means the bundle is ahead or
+            # diverged, so there is nothing to publish this cycle.
+            if ok:
+                pub_ok, action = publish_bundle(
+                    path,
+                    branch,
+                    remote,
+                    bundle_file,
+                    local_sha,
+                    remote_sha,
+                    name,
+                    webhook_url,
+                )
+                if not pub_ok:
+                    ok = False
+                elif action:
+                    actions.append(action)
         elif (
             result := run_git("push", remote, branch, cwd=path, check=False)
         ).returncode != 0:

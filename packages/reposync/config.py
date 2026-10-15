@@ -20,8 +20,11 @@ def default_config_path():
 
 
 def load_config(config_file):
-    with open(config_file) as f:
-        text = f.read()
+    try:
+        with open(config_file) as f:
+            text = f.read()
+    except OSError as exc:
+        raise click.ClickException(f"cannot read config: {exc}")
     config = json.loads(text)
     for placeholder, key in PLACEHOLDERS.items():
         secret_file = config.get(key)

@@ -29,6 +29,7 @@ MISSING = "missing"
 PLACEHOLDER = "placeholder"
 CONFLICT = "conflict"
 ERROR = "error"
+NODIR = "dir missing"
 
 
 def _conflict_copies(bundle_file):
@@ -45,7 +46,7 @@ def bundle_state(bundle_file, name, webhook_url, act=True):
     if copies:
         if act:
             alert(
-            webhook_url,
+                webhook_url,
                 f"`{name}`: conflict copies next to bundle, merge or delete them — "
                 + ", ".join(os.path.basename(c) for c in copies),
             )
@@ -54,6 +55,10 @@ def bundle_state(bundle_file, name, webhook_url, act=True):
     try:
         st = os.stat(bundle_file)
     except FileNotFoundError:
+        # The folder is never created here: on a host where the sync folder
+        # has not arrived yet, "no bundle" must not mean "publish mine".
+        if not os.path.isdir(os.path.dirname(bundle_file)):
+            return NODIR
         return MISSING
     except OSError as exc:
         if act:
@@ -91,7 +96,6 @@ def write_bundle(path, branch, bundle_file, name, webhook_url):
     cache_dir = os.path.join(cache_root, "reposync")
     try:
         os.makedirs(cache_dir, exist_ok=True)
-        os.makedirs(os.path.dirname(bundle_file), exist_ok=True)
         fd, tmp = tempfile.mkstemp(
             dir=cache_dir, prefix=f"{os.path.basename(bundle_file)}.", suffix=".tmp"
         )
@@ -179,13 +183,17 @@ def publish_bundle(
 
     # Mirror what `git push` does: advance the tracking ref, so the next
     # cycle sees the bundle tip as already known and skips the fetch.
-    run_git(
+    tracked = run_git(
         "update-ref",
         f"refs/remotes/{remote}/{branch}",
         local_sha,
         cwd=path,
         check=False,
     )
+    if tracked.returncode != 0:
+        click.echo(
+            f"{name}: tracking ref not updated — {tracked.stderr.strip()}", err=True
+        )
 
     if remote_sha is None:
         return True, "wrote bundle"
