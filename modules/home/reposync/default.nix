@@ -41,6 +41,18 @@ let
         '';
       };
 
+      bundleFile = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        description = ''
+          Git bundle used as the remote, for repos shared through a
+          file-sync folder (iCloud Drive). Requires `remoteUrl = null`.
+          Pull is ff-only and never overwrites files not in git; the bundle
+          is rewritten only when the local branch is ahead of it. On a
+          fresh host, check the branch out by hand once.
+        '';
+      };
+
       gitignore = mkOption {
         type = types.nullOr (types.listOf types.str);
         default = null;
@@ -130,10 +142,13 @@ let
     };
   };
 
-  configJsonTemplate = pkgs.writeText "reposync-config.json" (
+  # @domain@/@username@ stay as placeholders here; reposync reads
+  # domainFile/usernameFile and substitutes them at load time, so this file
+  # is also what a by-hand `reposync sync` picks up from ~/.config.
+  configJson = pkgs.writeText "reposync-config.json" (
     builtins.toJSON {
       inherit (cfg) repositories alertRepeatSeconds alertStateFile;
-      inherit (cfg) discordWebhookFile;
+      inherit (cfg) discordWebhookFile domainFile usernameFile;
     }
   );
 
@@ -147,26 +162,11 @@ let
       ]
     }:$PATH"
 
-    CONFIG="${configJsonTemplate}"
-
-    ${optionalString (cfg.domainFile != null || cfg.usernameFile != null) ''
-      CONFIG_DIR=$(mktemp -d)
-      trap 'rm -rf "$CONFIG_DIR"' EXIT
-      cp "$CONFIG" "$CONFIG_DIR/reposync-config.json"
-      ${optionalString (cfg.domainFile != null) ''
-        DOMAIN="$(cat ${cfg.domainFile})"
-        ${pkgs.gnused}/bin/sed -i "s|@domain@|$DOMAIN|g" "$CONFIG_DIR/reposync-config.json"
-      ''}
-      ${optionalString (cfg.usernameFile != null) ''
-        USERNAME="$(cat ${cfg.usernameFile})"
-        ${pkgs.gnused}/bin/sed -i "s|@username@|$USERNAME|g" "$CONFIG_DIR/reposync-config.json"
-      ''}
-      CONFIG="$CONFIG_DIR/reposync-config.json"
-    ''}
-
     echo "Running reposync..."
-    ${pkgs.reposync}/bin/reposync sync \
-      --config-file "$CONFIG" 2>&1 || echo "Warning: reposync failed with exit code $?"
+    # Marks a timer run: reposync then waits out the first minutes after
+    # boot. By-hand runs start at once.
+    REPOSYNC_TIMER=1 ${pkgs.reposync}/bin/reposync sync \
+      --config-file "${configJson}" 2>&1 || echo "Warning: reposync failed with exit code $?"
 
     echo "Reposync completed"
   '';
@@ -228,6 +228,14 @@ in
   };
 
   config = mkIf cfg.enable {
+    assertions = map (repo: {
+      assertion = repo.bundleFile == null || repo.remoteUrl == null;
+      message = "local.services.reposync: ${repo.path} sets both bundleFile and remoteUrl; a repo has one remote.";
+    }) cfg.repositories;
+
+    # Default config for running `reposync` by hand.
+    xdg.configFile."reposync/config.json".source = configJson;
+
     local.launchd.services.reposync = mkIf pkgs.stdenv.isDarwin {
       enable = true;
       keepAlive = false;
