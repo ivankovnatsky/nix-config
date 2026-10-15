@@ -29,8 +29,6 @@
     ];
   };
 
-  networking.interfaces.enp11s0.wakeOnLan.enable = true;
-
   # Don't let NetworkManager bring up the roaming USB-eth dongle on a3.
   # When it joins 192.168.50.0/24 alongside enp11s0 and wlp12s0, replies leave
   # via the lowest-metric default route (the dongle) and break return paths
