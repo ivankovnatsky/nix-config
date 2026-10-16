@@ -16,6 +16,7 @@ PANE_GROUP = (
     "of group 1 of window 1"
 )
 PANE_OUTLINE = f"outline 1 of scroll area 1 of {PANE_GROUP}"
+PANE_READY_POLLS = 60  # x 0.5s
 
 # On current macOS the file picker runs in its own process, not as a sheet.
 OPEN_PANEL_PROCESS = "com.apple.appkit.xpc.openAndSavePanelService"
@@ -65,14 +66,22 @@ def run_in_pane(pane_url: str, body: str, timeout: int = 30) -> str | None:
 
     Returns osascript stdout, or None if the script failed or timed out.
     """
+    # The app list is populated asynchronously after the pane opens; a fixed
+    # delay is not enough under load (e.g. during nix-darwin activation), so
+    # wait for the outline to exist before touching it.
     script = f"""
 tell application "System Settings" to quit
 delay 0.5
 do shell script "open '{pane_url}'"
-delay 3
 tell application "System Events"
     tell process "System Settings"
         set frontmost to true
+        repeat {PANE_READY_POLLS} times
+            if exists ({PANE_OUTLINE}) then exit repeat
+            delay 0.5
+        end repeat
+        if not (exists ({PANE_OUTLINE})) then error "app list did not appear"
+        delay 0.5
 {body}
     end tell
 end tell
@@ -97,14 +106,16 @@ end tell
 
 
 def _for_each_checkbox(inner: str) -> str:
-    """AppleScript looping over every app checkbox `el` (and its row `r`)."""
+    """AppleScript looping over every app checkbox `el` (and its row `r`).
+
+    Each row holds one UI element wrapping the app's checkbox; `entire contents`
+    of a row cannot be iterated on macOS 27 (-1700), so address it directly.
+    """
     return f"""
         set theOutline to {PANE_OUTLINE}
         repeat with r in (every row of theOutline)
-            repeat with el in (entire contents of r)
-                if class of el is checkbox then
+            repeat with el in (every checkbox of UI element 1 of r)
 {inner}
-                end if
             end repeat
         end repeat"""
 
