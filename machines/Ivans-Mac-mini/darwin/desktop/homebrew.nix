@@ -68,7 +68,6 @@
     ];
     casks = [
       "losslessswitcher"
-      "ungoogled-chromium"
       "firefox@developer-edition"
       "mullvad-vpn"
       "bitwarden"
