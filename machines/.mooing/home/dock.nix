@@ -47,6 +47,7 @@ in
       { path = "/Applications/TaskForge.app/"; }
       { path = "/Applications/WhatsApp.app/"; }
       { path = "/Applications/Microsoft Teams.app/"; }
+      { path = "/Applications/Microsoft Word.app/"; }
       { path = "/Applications/Microsoft Excel.app/"; }
 
       {
