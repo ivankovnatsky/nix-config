@@ -9,6 +9,7 @@
     ./notifications.nix
     ./power.nix
     ./reposync.nix
+    ./stash
     ./syncthing-mgmt.nix
   ];
 }
