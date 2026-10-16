@@ -30,6 +30,7 @@
       "microsoft-teams"
     ];
     masApps = {
+      "Microsoft Excel" = 462058435;
       "TaskForge - Obsidian Tasks" = 6744716215;
     };
   };
