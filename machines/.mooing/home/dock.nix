@@ -21,6 +21,7 @@ in
       { path = "/System/Applications/Contacts.app/"; }
       # { path = "/System/Applications/Notes.app/"; }
       # { path = "/System/Applications/Music.app/"; }
+      { path = "/System/Applications/App Store.app/"; }
       { path = "/System/Applications/System Settings.app/"; }
 
       {
