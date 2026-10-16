@@ -3,7 +3,7 @@
 # mini is the always-on host, so it runs both the serve reporter (the only
 # process holding Anker cloud creds) and its own check against localhost.
 # a3 runs a check against mini over the LAN (machines/a3/nixos/server/anker-monitor.nix).
-# ARMED: mini threshold 25 is 5% below a3's 30 so a3 (the big draw) sheds first
+# ARMED: mini threshold 25 is below a3's 27 so a3 (the big draw) sheds first
 # while mini's serve is still up; mini is the last to go.
 # Shutdown uses turnoff (osascript System Events) -- no sudo/root, works for the
 # logged-in GUI user. NOTE: the launchd agent needs Automation (TCC) permission
@@ -13,7 +13,7 @@ let
   checkCmd = pkgs.writeShellScript "anker-monitor-check" ''
     exec ${pkgs.anker-monitor}/bin/anker-monitor check \
       --url http://127.0.0.1:8787/soc \
-      --threshold 25 --debounce 1 --interval 900 \
+      --threshold 25 --debounce 1 --interval 30 \
       --shutdown --shutdown-cmd ${pkgs.turnoff}/bin/turnoff \
       --webhook-file ${config.sops.secrets.anker-discord-webhook.path}
   '';

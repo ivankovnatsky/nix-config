@@ -1,15 +1,14 @@
 { config, pkgs, ... }:
 
 let
-  # ARMED: threshold 30, debounce 1, every 15m. 5% above mini's 25 so a3 (the
-  # big draw) gets at least one poll in the window before mini shuts serve down
-  # (a 2% gap could be skipped between two 15m polls). Runs as root so
+  # ARMED: threshold 27, debounce 1, every 30s. Above mini's 25 so a3 (the big
+  # draw) sheds first while mini's serve is still reachable. Runs as root so
   # `systemctl poweroff` needs no polkit/sudo grant (a user service is denied --
   # polkit requires an active seat session, which a lingering user manager lacks).
   checkCmd = pkgs.writeShellScript "anker-monitor-check-a3" ''
     exec ${pkgs.anker-monitor}/bin/anker-monitor check \
       --url http://${config.inventory.miniIp}:8787/soc \
-      --threshold 30 --debounce 1 --interval 900 \
+      --threshold 27 --debounce 1 --interval 30 \
       --shutdown --shutdown-cmd '${config.systemd.package}/bin/systemctl poweroff' \
       --webhook-file ${config.sops.secrets.anker-discord-webhook.path}
   '';
