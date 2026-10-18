@@ -6,7 +6,7 @@
 # means moving its entry between groups.
 #
 # Probes to miniIp route over loopback; probes to a3Ip cross the LAN and
-# pass the macOS Local Network privacy gate (Kuma's Node process did not).
+# pass the macOS Local Network privacy gate without a manual grant.
 
 let
   inherit (config.inventory) miniIp a3Ip;
