@@ -6,17 +6,24 @@ let
   # anker-solix-api is not published to PyPI or nixpkgs; build it from source.
   anker-solix-api = py.pkgs.buildPythonPackage {
     pname = "anker-solix-api";
-    version = "3.7.0";
+    version = "3.9.0";
     pyproject = true;
 
     src = pkgs.fetchFromGitHub {
       owner = "thomluther";
       repo = "anker-solix-api";
-      rev = "2008c4e4fd3a19a512dc5dc35e66e2d8e326402f";
-      hash = "sha256-vvxqLjN/2kFre5JpHM3j/UxjrIjpcqN6ZESM8fHht1M=";
+      rev = "c2f87696f49151d8ead790b744bc6970e6258c2c";
+      hash = "sha256-Ay9c75ApmLtYuwEYVF+IU4zLmL3t+tY+XcjMTpa1ZJE=";
     };
 
     build-system = [ py.pkgs.poetry-core ];
+
+    # Upstream pins newer minimums than nixpkgs ships; the API used here works
+    # with the nixpkgs versions.
+    pythonRelaxDeps = [
+      "aiohttp"
+      "cryptography"
+    ];
 
     # Upstream pyproject.toml ships no [build-system] table, so pip falls back to
     # setuptools; declare the poetry-core backend it actually uses.
