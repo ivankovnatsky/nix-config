@@ -51,6 +51,8 @@ in
     command = ''
       ${pkgs.anker-monitor}/bin/anker-monitor serve \
         --host 0.0.0.0 --port 8787 --max-age 300 \
+        --notify-step 10 --notify-on discharge \
+        --webhook-file ${config.sops.secrets.anker-discord-webhook.path} \
         --secrets-file ${config.sops.templates."anker-secrets".path}
     '';
   };
