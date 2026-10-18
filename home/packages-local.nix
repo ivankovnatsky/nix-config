@@ -46,6 +46,5 @@
     tmux-attach
     torrent-dl
     turnoff
-    uptime-kuma-mgmt
   ];
 }
