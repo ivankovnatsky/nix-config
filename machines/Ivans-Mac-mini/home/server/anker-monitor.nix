@@ -41,8 +41,9 @@ in
     key = "discord/webhooks/notifications";
   };
 
-  # Reporter: reads C1000 SOC over Anker cloud MQTT, exposes GET /soc on the LAN
-  # (0.0.0.0 so a3's check can poll it).
+  # Reporter: reads SOC of every Anker device on the account over cloud MQTT and
+  # exposes GET /soc on the LAN (0.0.0.0 so a3's check can poll it). The --pn
+  # default (C1000 Gen 2) is the primary the checks shut down on.
   local.launchd.services.anker-monitor-serve = {
     enable = true;
     runAtLoad = true;
