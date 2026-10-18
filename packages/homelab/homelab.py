@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Manage homelab machines (power on/off, Wake-on-LAN, FileVault unlock)."""
 
+import json
 import os
 import socket
 import subprocess
 import sys
 import time
+import urllib.request
 
 import click
 
@@ -25,6 +27,7 @@ MACHINES = {
 MINI_IP = MACHINES["mini"]["ip"]
 MINI_USER = MACHINES["mini"]["user"]
 A3_IP = MACHINES["a3"]["ip"]
+GATUS_PORT = 8086
 A3_MAC = MACHINES["a3"]["mac"]
 
 RETRY_INTERVAL = 2  # seconds between retries
@@ -107,8 +110,8 @@ def ssh_run(
 SERVICES_TO_CHECK = [
     ("DNS", f"dig @{MINI_IP} google.com +short +timeout=2"),
     (
-        "Uptime Kuma",
-        f"curl -s -o /dev/null -w '%{{http_code}}' --connect-timeout 2 http://{MINI_IP}:3001",
+        "Gatus",
+        f"curl -s -o /dev/null -w '%{{http_code}}' --connect-timeout 2 http://{MINI_IP}:{GATUS_PORT}",
     ),
 ]
 
@@ -124,14 +127,28 @@ def read_tty(prompt: str) -> str:
         return input(prompt).strip()
 
 
+def print_gatus_status() -> None:
+    """Print the latest result of every Gatus endpoint on mini."""
+    url = f"http://{MINI_IP}:{GATUS_PORT}/api/v1/endpoints/statuses"
+    try:
+        with urllib.request.urlopen(url, timeout=5) as resp:
+            endpoints = json.load(resp)
+    except (OSError, ValueError) as exc:
+        click.echo(f"  (gatus unreachable: {exc})")
+        return
+    for ep in sorted(endpoints, key=lambda e: (e["group"], e["name"])):
+        results = ep.get("results") or []
+        state = "UP" if results and results[-1]["success"] else "DOWN"
+        click.echo(f"  {state:<4} {ep['group']}/{ep['name']}")
+
+
 def check_service(name: str, command: str) -> bool:
     """Check if a service is responding."""
     result = subprocess.run(command, shell=True, capture_output=True, text=True)
     if name == "DNS":
         return result.returncode == 0 and result.stdout.strip() != ""
-    elif name == "Uptime Kuma":
-        code = result.stdout.strip()
-        return code in ("200", "302")
+    elif name == "Gatus":
+        return result.stdout.strip() == "200"
     return result.returncode == 0
 
 
@@ -257,13 +274,7 @@ def power_on_mini() -> int:
     wait_for_services()
 
     click.echo("\nMonitor status:")
-    try:
-        subprocess.run(
-            ["uptime-kuma-mgmt", "list", "--base-url", f"http://{MINI_IP}:3001"],
-            check=False,
-        )
-    except FileNotFoundError:
-        click.echo("  (uptime-kuma-mgmt not available)")
+    print_gatus_status()
     return 0
 
 

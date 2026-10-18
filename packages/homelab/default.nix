@@ -11,7 +11,6 @@ pkgs.writeShellScriptBin "homelab" ''
   PATH="${
     pkgs.lib.makeBinPath [
       pkgs.dns
-      pkgs.uptime-kuma-mgmt
     ]
   }:$PATH"
   exec ${python}/bin/python ${src}/homelab.py "$@"
