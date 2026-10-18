@@ -28,6 +28,7 @@ in
       idle_timeout: 10000
       listen_addresses:
         - 127.0.0.1@5453
+        - ${config.inventory.a3Ip}@5453
       upstream_recursive_servers:
         - address_data: ${config.sops.placeholder.nextdns-server-a3-1}
           tls_auth_name: ${config.sops.placeholder.nextdns-endpoint-a3}
@@ -68,7 +69,10 @@ in
     enable = true;
     resolveLocalQueries = false;
     settings = {
-      listen-address = "127.0.0.1";
+      listen-address = [
+        "127.0.0.1"
+        config.inventory.a3Ip
+      ];
       bind-interfaces = true;
 
       no-resolv = true;
@@ -100,4 +104,11 @@ in
       "stubby.service"
     ];
   };
+
+  # LAN-reachable so Gatus on mini can probe dnsmasq and stubby.
+  networking.firewall.allowedTCPPorts = [
+    53
+    5453
+  ];
+  networking.firewall.allowedUDPPorts = [ 53 ];
 }
