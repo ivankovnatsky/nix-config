@@ -77,7 +77,8 @@ in
 {
   services.rabbitmq = {
     enable = true;
-    listenAddress = "127.0.0.1";
+    # LAN-reachable so Gatus on mini can probe the port.
+    listenAddress = "0.0.0.0";
     port = 5672;
     managementPlugin.enable = true;
   };
@@ -101,8 +102,10 @@ in
       "controller.listener.names" = [ "CONTROLLER" ];
       "listener.security.protocol.map" = "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT";
       "inter.broker.listener.name" = "PLAINTEXT";
+      # Broker listener is LAN-reachable so Gatus on mini can probe the port;
+      # advertised listeners stay loopback for the local clients.
       "listeners" = [
-        "PLAINTEXT://127.0.0.1:9092"
+        "PLAINTEXT://0.0.0.0:9092"
         "CONTROLLER://127.0.0.1:9093"
       ];
       "advertised.listeners" = [
@@ -125,7 +128,11 @@ in
   systemd.services.apache-kafka.serviceConfig.Restart = "on-failure";
   systemd.services.apache-kafka.serviceConfig.RestartSec = 10;
 
-  networking.firewall.allowedTCPPorts = [ 8083 ];
+  networking.firewall.allowedTCPPorts = [
+    8083
+    5672
+    9092
+  ];
 
   users.users.podservice = {
     isSystemUser = true;
