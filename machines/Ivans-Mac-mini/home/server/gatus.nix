@@ -58,6 +58,8 @@ let
   a3Dns = mkDns "a3" [ ];
 
   settings = {
+    # TODO: decide whether the dashboard needs auth (security.basic/oidc);
+    # it is open on :8086 and via Caddy, unlike Kuma which had a login.
     web = {
       address = config.inventory.machineBindAddress;
       inherit port;
