@@ -1,0 +1,159 @@
+{ config, pkgs, ... }:
+
+# Gatus health dashboard for the homelab.
+# Groups: `mini` for services hosted here, `a3` for services still on a3,
+# `local-domain` for the external-domain probe; moving a service to mini
+# means moving its entry between groups.
+#
+# Probes to miniIp route over loopback; probes to a3Ip cross the LAN and
+# pass the macOS Local Network privacy gate (Kuma's Node process did not).
+
+let
+  inherit (config.inventory) miniIp a3Ip;
+  dataDir = "${config.flags.externalStoragePath}/.gatus";
+  port = 8086;
+
+  mkHttp = group: alerts: name: url: {
+    inherit
+      name
+      url
+      group
+      alerts
+      ;
+    interval = "60s";
+    conditions = [ "[STATUS] == 200" ];
+  };
+
+  mkTcp = group: alerts: name: hostPort: {
+    inherit name group alerts;
+    url = "tcp://${hostPort}";
+    interval = "60s";
+    conditions = [ "[CONNECTED] == true" ];
+  };
+
+  mkDns = group: alerts: name: server: {
+    inherit
+      name
+      group
+      alerts
+      ;
+    url = server;
+    dns = {
+      query-name = "example.com";
+      query-type = "A";
+    };
+    interval = "60s";
+    conditions = [ "[DNS_RCODE] == NOERROR" ];
+  };
+
+  discord = [ { type = "discord"; } ];
+
+  miniHttp = mkHttp "mini" discord;
+  miniTcp = mkTcp "mini" discord;
+  miniDns = mkDns "mini" discord;
+
+  # a3 is powered off deliberately for migration steps, so no alerts there.
+  a3Http = mkHttp "a3" [ ];
+  a3Tcp = mkTcp "a3" [ ];
+  a3Dns = mkDns "a3" [ ];
+
+  settings = {
+    web = {
+      address = config.inventory.machineBindAddress;
+      inherit port;
+    };
+
+    storage = {
+      type = "sqlite";
+      path = "${dataDir}/data.db";
+      caching = true;
+    };
+
+    ui = {
+      title = "mini | Gatus";
+      header = "mini";
+      dashboard-heading = "mini";
+      dashboard-subheading = "Homelab services, grouped by host";
+      default-sort-by = "group";
+    };
+
+    alerting.discord = {
+      webhook-url = config.sops.placeholder.discord-webhook-gatus;
+      default-alert = {
+        enabled = true;
+        failure-threshold = 3;
+        success-threshold = 2;
+        send-on-resolved = true;
+      };
+    };
+
+    endpoints = [
+      {
+        name = "external-domain";
+        group = "local-domain";
+        url = "https://forgejo.${config.sops.placeholder.external-domain}";
+        interval = "60s";
+        conditions = [
+          "[STATUS] == 200"
+          "[CERTIFICATE_EXPIRATION] > 72h"
+        ];
+        alerts = discord;
+      }
+
+      # ---- mini-hosted ----
+      (miniTcp "caddy-http" "${miniIp}:80")
+      (miniTcp "caddy-https" "${miniIp}:443")
+      (miniDns "dnsmasq" miniIp)
+      (miniTcp "stubby" "${miniIp}:5453")
+      (miniTcp "ssh" "${miniIp}:22")
+      (miniHttp "forgejo" "http://${miniIp}:3300")
+      (miniTcp "forgejo-ssh" "${miniIp}:2222")
+      (miniHttp "syncthing" "http://${miniIp}:8384")
+      (miniHttp "stash" "http://${miniIp}:9999")
+      (miniHttp "anker-monitor" "http://${miniIp}:8787/soc")
+      (miniTcp "beszel-agent" "${miniIp}:45876")
+
+      # ---- a3-hosted ----
+      (a3Tcp "beszel-agent" "${a3Ip}:45876")
+      (a3Http "beszel-hub" "http://${a3Ip}:8090")
+      (a3Tcp "caddy-http" "${a3Ip}:80")
+      (a3Tcp "caddy-https" "${a3Ip}:443")
+      (a3Dns "dnsmasq" a3Ip)
+      (a3Tcp "stubby" "${a3Ip}:5453")
+      (a3Http "immich" "http://${a3Ip}:2283")
+      (a3Http "jellyfin" "http://${a3Ip}:8096")
+      (a3Http "lidarr" "http://${a3Ip}:8686")
+      (a3Http "navidrome" "http://${a3Ip}:4533")
+      (a3Http "ollama" "http://${a3Ip}:11434")
+      (a3Http "open-webui" "http://${a3Ip}:8091")
+      (a3Http "prowlarr" "http://${a3Ip}:9696")
+      (a3Http "radarr" "http://${a3Ip}:7878")
+      (a3Http "sonarr" "http://${a3Ip}:8989")
+      (a3Tcp "rabbitmq" "${a3Ip}:5672")
+      (a3Tcp "kafka" "${a3Ip}:9092")
+      (a3Http "podservice" "http://${a3Ip}:8083")
+      (a3Http "syncthing" "http://${a3Ip}:8384")
+      ((a3Http "miniserve" "http://${a3Ip}:8080") // { conditions = [ "[STATUS] == 401" ]; })
+      ((a3Http "transmission" "http://${a3Ip}:9091") // { conditions = [ "[STATUS] == 401" ]; })
+    ];
+  };
+in
+{
+  sops.secrets.discord-webhook-gatus = {
+    key = "discord/webhooks/monitoringKuma";
+  };
+
+  # JSON is valid YAML; rendered by sops-nix so secrets stay out of the store.
+  sops.templates."gatus-config.yaml".content = builtins.toJSON settings;
+
+  local.launchd.services.gatus = {
+    enable = true;
+    waitForPath = config.flags.externalStoragePath;
+    waitForSecrets = true;
+    inherit dataDir;
+    environment = {
+      GATUS_CONFIG_PATH = config.sops.templates."gatus-config.yaml".path;
+    };
+    command = "${pkgs.gatus}/bin/gatus";
+  };
+}
