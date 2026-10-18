@@ -18,6 +18,7 @@ in
   # stick across boots.
   sops.templates."stubby.yml" = {
     mode = "0444";
+    restartUnits = [ "stubby.service" ];
     content = ''
       resolution_type: GETDNS_RESOLUTION_STUB
       dns_transport_list:
@@ -38,6 +39,7 @@ in
 
   sops.templates."dnsmasq.conf" = {
     owner = "dnsmasq";
+    restartUnits = [ "dnsmasq.service" ];
     content = ''
       domain=${config.sops.placeholder.external-domain}
       local=/${config.sops.placeholder.external-domain}/
