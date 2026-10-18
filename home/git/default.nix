@@ -11,7 +11,7 @@ let
     # Git credential helper for Forgejo
     # Reads domain and username from sops and returns credentials if host matches
     DOMAIN_FILE="${config.sops.secrets.external-domain.path}"
-    TOKEN_FILE="${config.sops.secrets.forgejo-token-a3.path}"
+    TOKEN_FILE="${config.sops.secrets.forgejo-token.path}"
     USERNAME_FILE="${config.sops.secrets.forgejo-user-name.path}"
 
     if [ ! -f "$TOKEN_FILE" ] || [ ! -f "$DOMAIN_FILE" ] || [ ! -f "$USERNAME_FILE" ]; then
