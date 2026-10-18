@@ -4,7 +4,6 @@
     ./beszel.nix
     ./configuration.nix
     ./dns.nix
-    ./forgejo.nix
     ./http.nix
     ./immich.nix
     ./media

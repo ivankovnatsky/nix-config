@@ -79,19 +79,6 @@ in
         description = "dnsmasq DNS resolver (a3)";
       }
       {
-        name = "forgejo-a3";
-        url = "http://127.0.0.1:3000";
-        interval = 60;
-        description = "Forgejo git server (a3)";
-      }
-      {
-        name = "forgejo-ssh-a3";
-        type = "tcp";
-        url = "127.0.0.1:2222";
-        interval = 60;
-        description = "Forgejo SSH git access (a3)";
-      }
-      {
         name = "miniserve-a3";
         url = "http://127.0.0.1:8080";
         interval = 60;
@@ -223,6 +210,19 @@ in
         url = "${miniIp}:443";
         interval = 60;
         description = "Caddy HTTPS reverse proxy (mini)";
+      }
+      {
+        name = "forgejo-mini";
+        url = "http://${miniIp}:3300";
+        interval = 60;
+        description = "Forgejo git server (mini)";
+      }
+      {
+        name = "forgejo-ssh-mini";
+        type = "tcp";
+        url = "${miniIp}:2222";
+        interval = 60;
+        description = "Forgejo SSH git access (mini)";
       }
       {
         name = "dnsmasq-mini";
