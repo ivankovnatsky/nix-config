@@ -5,7 +5,8 @@ Architecture (read-only against Anker):
 
     anker-monitor serve   -- one process, one Anker cloud login. Reads the C1000
                              battery SOC over Anker's cloud MQTT stream and exposes
-                             it as GET /soc on the LAN.
+                             it as GET /soc on the LAN. Optionally posts a Discord
+                             note each time SOC crosses a --notify-step boundary.
     anker-monitor check   -- runs on each protected host. Polls the /soc endpoint;
                              when SOC stays at/below the threshold it shuts the host
                              down cleanly (before the C1000's own ~15% AC cutoff).
@@ -133,8 +134,11 @@ def _marker(st):
     return st.get("msg_timestamp") or st.get("utc_timestamp") or st.get("last_update")
 
 
-async def _serve(host, port, pn, sn, max_age, creds):
+async def _serve(
+    host, port, pn, sn, max_age, creds, webhook_file, notify_step, notify_on
+):
     user, password, country = creds
+    webhook = _read_webhook(webhook_file)
     async with ClientSession() as websession:
         api = AnkerSolixApi(user, password, country, websession, LOG)
         serial, device, poller = await _connect(api, pn, sn)
@@ -143,13 +147,33 @@ async def _serve(host, port, pn, sn, max_age, creds):
         # Sampled by a background task (not lazily on request) so age reflects when
         # MQTT data actually arrived, even if no client polls for a long time.
         seen = {"marker": None, "at": 0.0}
+        # Last SOC bucket (soc // notify_step) we announced; None until first reading
+        # so a restart never re-posts the current level.
+        bucket = {"last": None}
+
+        def step_notify(soc_num):
+            if not notify_step or soc_num is None:
+                return
+            cur = int(soc_num) // notify_step
+            prev = bucket["last"]
+            bucket["last"] = cur
+            if prev is None or cur == prev:
+                return
+            trend = "discharging" if cur < prev else "charging"
+            if notify_on == "discharge" and trend != "discharging":
+                return
+            if notify_on == "charge" and trend != "charging":
+                return
+            _notify(webhook, f"battery {int(soc_num)}% ({trend})")
 
         async def sampler():
             while True:
-                marker = _marker(device.get_status())
+                st = device.get_status()
+                marker = _marker(st)
                 if marker is not None and marker != seen["marker"]:
                     seen["marker"] = marker
                     seen["at"] = asyncio.get_running_loop().time()
+                    step_notify(_to_num(st.get("battery_soc")))
                 await asyncio.sleep(5)
 
         async def soc(_request):
@@ -303,12 +327,46 @@ def cli(verbose):
     show_default=True,
     help="Report soc as null once the MQTT stream stalls this many seconds.",
 )
+@click.option(
+    "--webhook-file",
+    type=click.Path(exists=True),
+    default=None,
+    help="File with a Discord webhook URL; used for --notify-step posts.",
+)
+@click.option(
+    "--notify-step",
+    type=int,
+    default=10,
+    show_default=True,
+    help="Post to Discord each time SOC crosses a multiple of this percent (0 = off).",
+)
+@click.option(
+    "--notify-on",
+    type=click.Choice(["both", "discharge", "charge"]),
+    default="both",
+    show_default=True,
+    help="Which direction of --notify-step crossings to post.",
+)
 @cred_options
-def serve(host, port, pn, sn, max_age, secrets_file):
+def serve(
+    host, port, pn, sn, max_age, webhook_file, notify_step, notify_on, secrets_file
+):
     """Read C1000 SOC over Anker cloud MQTT and expose GET /soc."""
     creds = _creds(secrets_file)
     try:
-        asyncio.run(_serve(host, port, pn, sn, max_age, creds))
+        asyncio.run(
+            _serve(
+                host,
+                port,
+                pn,
+                sn,
+                max_age,
+                creds,
+                webhook_file,
+                notify_step,
+                notify_on,
+            )
+        )
     except KeyboardInterrupt:
         pass
 
