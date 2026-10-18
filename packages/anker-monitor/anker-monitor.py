@@ -145,6 +145,26 @@ def _soc(st):
     return _to_num(soc if soc is not None else st.get("main_battery_soc"))
 
 
+def _ac_in_w(st):
+    """AC charge power; models name the key differently."""
+    return _to_num(st.get("ac_input_power", st.get("ac_input_power_total")))
+
+
+def _charging(st):
+    """True while any charge source is active, from whichever keys the model publishes.
+
+    A1761 reports charging_status (0 off, 1 solar, 2 AC, 3 both); A1763 only the
+    per-source input switches.
+    """
+    status = _to_num(st.get("charging_status"))
+    if status is not None:
+        return status > 0
+    switches = [st.get(k) for k in ("ac_input_power_switch", "dc_input_power_switch")]
+    if any(v is not None for v in switches):
+        return any(bool(_to_num(v)) for v in switches)
+    return (_ac_in_w(st) or 0) > 0
+
+
 def _exp_soc(st):
     """SOC of each attached expansion pack (exp_<n>_soc), in pack order."""
     packs = sorted(
@@ -227,6 +247,8 @@ async def _serve(
                 "ac_on": bool(
                     st.get("ac_output_power_switch", st.get("ac_output_status"))
                 ),
+                "ac_in_w": _ac_in_w(st),
+                "charging": _charging(st),
                 "sn": serial,
                 "name": d["name"],
                 "primary": serial == primary,
