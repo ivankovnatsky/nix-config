@@ -5,9 +5,12 @@ Architecture (read-only against Anker):
 
     anker-monitor serve   -- one process, one Anker cloud login. Reads the C1000
                              battery SOC over Anker's cloud MQTT stream and exposes
-                             it as GET /soc on the LAN. Optionally posts a Discord
-                             note each time SOC crosses a --notify-step boundary.
-    anker-monitor check   -- runs on each protected host. Polls the /soc endpoint;
+                             it on the LAN: GET /soc lists every MQTT-capable device
+                             on the account (the --pn/--sn one flagged "primary"),
+                             /soc/<sn> returns one. Optionally posts a Discord note
+                             each time a device's SOC crosses a --notify-step boundary.
+    anker-monitor check   -- runs on each protected host. Polls /soc and reads the
+                             primary entry (or a bare object from an older serve);
                              when SOC stays at/below the threshold it shuts the host
                              down cleanly (before the C1000's own ~15% AC cutoff).
 
@@ -134,6 +137,12 @@ def _marker(st):
     return st.get("msg_timestamp") or st.get("utc_timestamp") or st.get("last_update")
 
 
+def _soc(st):
+    # Some models publish only main_battery_soc (no battery_soc).
+    soc = st.get("battery_soc")
+    return _to_num(soc if soc is not None else st.get("main_battery_soc"))
+
+
 async def _serve(
     host, port, pn, sn, max_age, creds, webhook_file, notify_step, notify_on
 ):
@@ -141,22 +150,34 @@ async def _serve(
     webhook = _read_webhook(webhook_file)
     async with ClientSession() as websession:
         api = AnkerSolixApi(user, password, country, websession, LOG)
-        serial, device, poller = await _connect(api, pn, sn)
+        found, poller = await _connect(api, pn, sn, all_devices=True)
+        primary = found[0][0]
 
-        # Track when the device's data last changed, to detect a stalled stream.
-        # Sampled by a background task (not lazily on request) so age reflects when
-        # MQTT data actually arrived, even if no client polls for a long time.
-        seen = {"marker": None, "at": 0.0}
-        # Last SOC bucket (soc // notify_step) we announced; None until first reading
-        # so a restart never re-posts the current level.
-        bucket = {"last": None}
+        # Per-device tracking. "marker"/"at" record when the device's data last
+        # changed, to detect a stalled stream. Sampled by a background task (not
+        # lazily on request) so age reflects when MQTT data actually arrived, even if
+        # no client polls for a long time. "bucket" is the last SOC bucket
+        # (soc // notify_step) announced; None until first reading so a restart never
+        # re-posts the current level.
+        devs = {
+            serial: {
+                "device": device,
+                "name": api.devices[serial].get("name")
+                or api.devices[serial].get("alias")
+                or serial,
+                "marker": None,
+                "at": 0.0,
+                "bucket": None,
+            }
+            for serial, device in found
+        }
 
-        def step_notify(soc_num):
+        def step_notify(d, soc_num):
             if not notify_step or soc_num is None:
                 return
             cur = int(soc_num) // notify_step
-            prev = bucket["last"]
-            bucket["last"] = cur
+            prev = d["bucket"]
+            d["bucket"] = cur
             if prev is None or cur == prev:
                 return
             trend = "discharging" if cur < prev else "charging"
@@ -164,45 +185,59 @@ async def _serve(
                 return
             if notify_on == "charge" and trend != "charging":
                 return
-            _notify(webhook, f"battery {int(soc_num)}% ({trend})")
+            _notify(webhook, f"{d['name']} battery {int(soc_num)}% ({trend})")
 
         async def sampler():
             while True:
-                st = device.get_status()
-                marker = _marker(st)
-                if marker is not None and marker != seen["marker"]:
-                    seen["marker"] = marker
-                    seen["at"] = asyncio.get_running_loop().time()
-                    step_notify(_to_num(st.get("battery_soc")))
+                for d in devs.values():
+                    st = d["device"].get_status()
+                    marker = _marker(st)
+                    if marker is not None and marker != d["marker"]:
+                        d["marker"] = marker
+                        d["at"] = asyncio.get_running_loop().time()
+                        step_notify(d, _soc(st))
                 await asyncio.sleep(5)
 
-        async def soc(_request):
-            st = device.get_status()
+        def reading(serial):
+            d = devs[serial]
+            st = d["device"].get_status()
             now = asyncio.get_running_loop().time()
-            age = now - seen["at"] if seen["marker"] is not None else None
-            soc_num = _to_num(st.get("battery_soc"))
+            age = now - d["at"] if d["marker"] is not None else None
+            soc_num = _soc(st)
             stale = age is None or age > max_age
-            return web.json_response(
-                {
-                    # null when stale so the checker treats it as unavailable, not a reading
-                    "soc": None if stale or soc_num is None else int(soc_num),
-                    "ac_w": _to_num(st.get("ac_output_power")),
-                    "ac_on": bool(st.get("ac_output_power_switch")),
-                    "sn": serial,
-                    "age": None if age is None else round(age, 1),
-                    "stale": stale,
-                    "ts": st.get("last_update") or st.get("utc_timestamp"),
-                }
-            )
+            return {
+                # null when stale so the checker treats it as unavailable, not a reading
+                "soc": None if stale or soc_num is None else int(soc_num),
+                "ac_w": _to_num(st.get("ac_output_power")),
+                "ac_on": bool(st.get("ac_output_power_switch")),
+                "sn": serial,
+                "name": d["name"],
+                "primary": serial == primary,
+                "age": None if age is None else round(age, 1),
+                "stale": stale,
+                "ts": st.get("last_update") or st.get("utc_timestamp"),
+            }
+
+        async def soc_all(_request):
+            return web.json_response([reading(s) for s in devs])
+
+        async def soc_by_sn(request):
+            serial = request.match_info["sn"]
+            if serial not in devs:
+                raise web.HTTPNotFound(text=f"unknown device {serial}")
+            return web.json_response(reading(serial))
 
         sampler_task = asyncio.create_task(sampler())
         app = web.Application()
-        app.router.add_get("/soc", soc)
+        app.router.add_get("/soc", soc_all)
+        app.router.add_get("/soc/{sn}", soc_by_sn)
         app.router.add_get("/healthz", lambda _r: web.Response(text="ok"))
         runner = web.AppRunner(app)
         await runner.setup()
         await web.TCPSite(runner, host, port).start()
-        LOG.warning("serving SOC for %s on http://%s:%s/soc", serial, host, port)
+        LOG.warning(
+            "serving SOC for %s on http://%s:%s/soc", ", ".join(devs), host, port
+        )
 
         try:
             # Tie lifecycle to the poller: if it stops or errors, exit so the service
@@ -213,6 +248,16 @@ async def _serve(
             poller.cancel()
             api.stopMqttSession()
             await runner.cleanup()
+
+
+def _primary_reading(data):
+    """Pick the primary entry from a /soc list; a bare object is used as-is."""
+    if isinstance(data, list):
+        entry = next((d for d in data if d.get("primary")), None)
+        if entry is None:
+            raise ValueError("no primary entry in /soc list")
+        return entry
+    return data
 
 
 async def _check(
@@ -232,7 +277,7 @@ async def _check(
                 async with s.get(url) as resp:
                     resp.raise_for_status()
                     data = await resp.json()
-                raw = data.get("soc")
+                raw = _primary_reading(data).get("soc")
                 soc = _to_num(raw)
             except Exception as err:  # noqa: BLE001 - unreachable endpoint must not shut down
                 soc, unreachable, err_detail = None, True, str(err)
@@ -351,7 +396,7 @@ def cli(verbose):
 def serve(
     host, port, pn, sn, max_age, webhook_file, notify_step, notify_on, secrets_file
 ):
-    """Read C1000 SOC over Anker cloud MQTT and expose GET /soc."""
+    """Read SOC of all account devices over Anker cloud MQTT and expose GET /soc."""
     creds = _creds(secrets_file)
     try:
         asyncio.run(
@@ -410,8 +455,12 @@ def check(url, threshold, debounce, interval, shutdown, shutdown_cmd, webhook_fi
         pass
 
 
-async def _connect(api, pn, sn):
-    """Discover the device and start a subscribed, auto-triggered MQTT session."""
+async def _connect(api, pn, sn, all_devices=False):
+    """Discover the primary device (and, with all_devices, every other MQTT-capable
+    device on the account) and start one subscribed, auto-triggered MQTT session.
+
+    Returns ([(serial, device), ...] primary first, poller task).
+    """
     await api.get_bind_devices()
     serial = _match_device(api, pn, sn)
     if not serial:
@@ -419,21 +468,36 @@ async def _connect(api, pn, sn):
             f"no device matching pn={pn} sn={sn or '*'} on this account"
         )
     device = SolixMqttDeviceFactory(api, serial).create_device()
+    if device is None:
+        raise click.ClickException(f"device {serial} (pn={pn}) has no MQTT support")
+    found = [(serial, device)]
+    if all_devices:
+        for other in api.devices:
+            if other == serial:
+                continue
+            dev = None
+            if api.devices[other].get("mqtt_supported"):
+                dev = SolixMqttDeviceFactory(api, other).create_device()
+            if dev is None:
+                LOG.warning("skipping %s: no MQTT support", other)
+                continue
+            found.append((other, dev))
     session = await api.startMqttSession()
     if session is None:
         raise click.ClickException("failed to start Anker MQTT session")
-    topics = {f"{session.get_topic_prefix(api.devices[serial])}#"}
+    serials = {serial for serial, _ in found}
+    topics = {f"{session.get_topic_prefix(api.devices[s])}#" for s in serials}
     poller = asyncio.create_task(
-        session.message_poller(topics, {serial}, timeout=TRIGGER_TIMEOUT)
+        session.message_poller(topics, serials, timeout=TRIGGER_TIMEOUT)
     )
-    return serial, device, poller
+    return found, poller
 
 
 async def _await_status(device, wait):
     """Poll the MQTT cache until battery_soc is populated or timeout."""
     st = device.get_status()
     for _ in range(max(1, wait // 5)):
-        if st.get("battery_soc") is not None:
+        if _soc(st) is not None:
             return st
         await asyncio.sleep(5)
         st = device.get_status()
@@ -462,7 +526,8 @@ def status(pn, sn, wait, as_json, secrets_file):
         user, password, country = creds
         async with ClientSession() as websession:
             api = AnkerSolixApi(user, password, country, websession, LOG)
-            _serial, device, poller = await _connect(api, pn, sn)
+            found, poller = await _connect(api, pn, sn)
+            device = found[0][1]
             try:
                 st = await _await_status(device, wait)
                 if not st:
