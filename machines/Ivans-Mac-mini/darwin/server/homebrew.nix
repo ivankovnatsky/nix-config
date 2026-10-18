@@ -8,6 +8,7 @@
     global.brewfile = true;
     brews = [
       "ffmpeg"
+      "forgejo"
       "make"
       "tmux"
       "git"
