@@ -138,7 +138,12 @@ def print_gatus_status() -> None:
         return
     for ep in sorted(endpoints, key=lambda e: (e["group"], e["name"])):
         results = ep.get("results") or []
-        state = "UP" if results and results[-1]["success"] else "DOWN"
+        if not results:
+            state = "WAIT"
+        elif results[-1]["success"]:
+            state = "UP"
+        else:
+            state = "DOWN"
         click.echo(f"  {state:<4} {ep['group']}/{ep['name']}")
 
 
