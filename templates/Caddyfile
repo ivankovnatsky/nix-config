@@ -88,9 +88,9 @@
 		header_up Host {host}
 	}
 
-	# Uptime Kuma synthetic monitoring
-	@kuma host kuma.@externalDomain@
-	reverse_proxy @kuma @a3Ip@:3001
+	# Gatus health dashboard on mini
+	@gatus host gatus.@externalDomain@
+	reverse_proxy @gatus @machineIp@:8086
 
 	@syncthing host syncthing.@externalDomain@
 	reverse_proxy @syncthing @a3Ip@:8384
