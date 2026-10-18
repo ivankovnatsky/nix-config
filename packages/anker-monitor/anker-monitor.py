@@ -29,6 +29,7 @@ import asyncio
 import json
 import logging
 import os
+import re
 import subprocess
 
 import click
@@ -138,9 +139,20 @@ def _marker(st):
 
 
 def _soc(st):
-    # Some models publish only main_battery_soc (no battery_soc).
+    # Combined SOC across main unit and expansion packs. Some models publish
+    # only main_battery_soc (no battery_soc).
     soc = st.get("battery_soc")
     return _to_num(soc if soc is not None else st.get("main_battery_soc"))
+
+
+def _exp_soc(st):
+    """SOC of each attached expansion pack (exp_<n>_soc), in pack order."""
+    packs = sorted(
+        (int(m.group(1)), _to_num(v))
+        for k, v in st.items()
+        if (m := re.fullmatch(r"exp_(\d+)_soc", k))
+    )
+    return [None if v is None else int(v) for _, v in packs]
 
 
 async def _serve(
@@ -204,18 +216,25 @@ async def _serve(
             now = asyncio.get_running_loop().time()
             age = now - d["at"] if d["marker"] is not None else None
             soc_num = _soc(st)
+            main_num = _to_num(st.get("main_battery_soc"))
             stale = age is None or age > max_age
             return {
                 # null when stale so the checker treats it as unavailable, not a reading
                 "soc": None if stale or soc_num is None else int(soc_num),
+                "main_soc": None if stale or main_num is None else int(main_num),
+                "exp_soc": [] if stale else _exp_soc(st),
                 "ac_w": _to_num(st.get("ac_output_power")),
-                "ac_on": bool(st.get("ac_output_power_switch")),
+                "ac_on": bool(
+                    st.get("ac_output_power_switch", st.get("ac_output_status"))
+                ),
                 "sn": serial,
                 "name": d["name"],
                 "primary": serial == primary,
                 "age": None if age is None else round(age, 1),
                 "stale": stale,
                 "ts": st.get("last_update") or st.get("utc_timestamp"),
+                # everything the library mapped from the stream, unfiltered
+                "status": st,
             }
 
         async def soc_all(_request):
