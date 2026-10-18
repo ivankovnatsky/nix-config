@@ -48,7 +48,6 @@
     ../../../../modules/home/nextdns-mgmt
     ../../../../modules/home/settings-daemon
     ../../../../modules/home/tools
-    ../../../../modules/home/uptime-kuma-mgmt
     ../../../../modules/inventory
     ./btop.nix
     ./chromium.nix

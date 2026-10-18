@@ -25,6 +25,5 @@
     ./sudo.nix
     ./syncthing-mgmt.nix
     ./tailscale.nix
-    ./uptime-kuma.nix
   ];
 }

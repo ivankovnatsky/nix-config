@@ -9,7 +9,7 @@
     enable = true;
     baseUrl = "http://127.0.0.1:8096";
     apiKeyFile = config.sops.secrets.jellyfin-api-key.path;
-    # Bind to all interfaces: mgmt/Kuma probe use loopback while LAN clients
+    # Bind to all interfaces: mgmt uses loopback while LAN clients
     # and Caddy reach the server on a3Ip. Setting this to a single IP would
     # cause Jellyfin to stop listening on 127.0.0.1 after the first sync.
     bindAddress = "0.0.0.0";

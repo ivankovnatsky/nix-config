@@ -10,6 +10,5 @@
     ./notifications.nix
     ./reposync.nix
     ./syncthing.nix
-    ./uptime-kuma.nix
   ];
 }
