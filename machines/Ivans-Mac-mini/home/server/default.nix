@@ -7,6 +7,7 @@
     ../../../../modules/home/unison
     ./anker-monitor.nix
     ./forgejo
+    ./gatus.nix
     ./notifications.nix
     ./power.nix
     ./reposync.nix
