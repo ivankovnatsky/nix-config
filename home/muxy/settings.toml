@@ -1,6 +1,3 @@
-# Options: https://github.com/muxy-app/muxy/blob/5fed660e506e842bce6e5a47ed90ddc12811ffe3/crates/muxy-app-core/src/settings/appearance.rs
-# Settings docs: https://github.com/muxy-app/muxy/blob/main/docs/user-guide/settings.md
-
 commands = []
 
 [ai.commit]
@@ -26,7 +23,6 @@ sidebar_expanded = true
 sidebar_vibrancy = true
 sidebar_vibrancy_level = 50
 status_bar_visible = true
-# Sidebar filter: false = All Projects, true = Focus Current Project
 tab_focused_focus = false
 tab_focused_project_order = "manual"
 tips_visible = true
