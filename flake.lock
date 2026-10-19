@@ -589,6 +589,7 @@
         "pomdtr-homebrew-tap": "pomdtr-homebrew-tap",
         "sops-nix-darwin-unstable": "sops-nix-darwin-unstable",
         "sops-nix-nixos-unstable": "sops-nix-nixos-unstable",
+        "thdxg-homebrew-tap": "thdxg-homebrew-tap",
         "tools": "tools",
         "username": "username",
         "xwmx-homebrew-tap": "xwmx-homebrew-tap",
@@ -709,6 +710,22 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "thdxg-homebrew-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792202285,
+        "narHash": "sha256-9GWoJodcA64hEWXtzK3ZEKQB9GUZ9pKtNODoIdV0Sv4=",
+        "owner": "thdxg",
+        "repo": "homebrew-tap",
+        "rev": "9d5eabda3c4b228537065314c4b530bc4f5f9ba3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "thdxg",
+        "repo": "homebrew-tap",
         "type": "github"
       }
     },
