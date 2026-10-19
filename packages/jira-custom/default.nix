@@ -4,6 +4,7 @@ let
   python = pkgs.python3.withPackages (ps: [
     ps.jira
     ps.click
+    ps.markdown-it-py
     ps.rich
   ]);
 in

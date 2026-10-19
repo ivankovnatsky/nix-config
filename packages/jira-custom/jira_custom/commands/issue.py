@@ -1,9 +1,17 @@
 """Issue commands for jira-custom."""
 
 import os
+import tempfile
 import webbrowser
 import click
 
+from ..adf import (
+    adf_to_markdown,
+    find_unsupported,
+    get_description_adf,
+    markdown_to_adf,
+    set_description_adf,
+)
 from ..client import get_jira_client
 from ..editor import edit_in_editor
 from ..utils import ISSUE_KEY, parse_labels, move_issue_type, parse_jira_url
@@ -28,15 +36,22 @@ def issue_create_fn(
         "summary": summary,
         "issuetype": {"name": issue_type},
     }
-    if description:
-        fields["description"] = description
     if parent:
         fields["parent"] = {"key": parent}
     if assignee:
         fields["assignee"] = {"name": assignee}
     if labels:
         fields["labels"] = list(labels)
+    # API v2 takes wiki markup; set markdown descriptions through v3 as ADF.
+    # Convert first so a bad description fails before the issue exists.
+    doc = markdown_to_adf(description) if description else None
     issue = jira.create_issue(fields=fields)
+    if doc:
+        try:
+            set_description_adf(jira, issue.key, doc)
+        except click.ClickException:
+            click.echo(issue.key)
+            raise
     click.echo(issue.key)
 
 
@@ -67,8 +82,6 @@ def issue_update_fn(
 
     if summary:
         fields["summary"] = summary
-    if description:
-        fields["description"] = description
     if assignee:
         fields["assignee"] = {"name": assignee}
 
@@ -82,13 +95,18 @@ def issue_update_fn(
                 label_ops.append({"remove": label})
         update["labels"] = label_ops
 
-    if not fields and not update:
+    if not fields and not update and not description:
         raise click.ClickException("No fields to update")
+
+    doc = markdown_to_adf(description) if description else None
 
     if update:
         issue.update(fields=fields, update=update)
-    else:
+    elif fields:
         issue.update(fields=fields)
+
+    if doc:
+        set_description_adf(jira, issue_key, doc)
 
     click.echo(f"Updated {issue_key}", err=True)
 
@@ -96,12 +114,19 @@ def issue_update_fn(
 def issue_edit_fn(issue_key, field="description"):
     """Edit an issue field in $EDITOR"""
     jira = get_jira_client()
-    issue = jira.issue(issue_key)
 
     if field == "description":
-        original = issue.fields.description or ""
+        doc = get_description_adf(jira, issue_key)
+        unsupported = find_unsupported(doc)
+        if unsupported:
+            # Saving markdown back would drop these; edit in the web UI instead
+            raise click.ClickException(
+                f"Description has content markdown can't hold "
+                f"({', '.join(unsupported)}); edit it in the web UI"
+            )
+        original = adf_to_markdown(doc)
     elif field == "summary":
-        original = issue.fields.summary or ""
+        original = jira.issue(issue_key).fields.summary or ""
     else:
         raise click.ClickException(f"Unsupported field: {field}")
 
@@ -111,7 +136,18 @@ def issue_edit_fn(issue_key, field="description"):
         click.echo("No changes made", err=True)
         return
 
-    issue.update(fields={field: new_text})
+    if field == "description":
+        try:
+            set_description_adf(jira, issue_key, markdown_to_adf(new_text))
+        except click.ClickException as e:
+            # Don't lose the editor session; keep the text for a retry
+            with tempfile.NamedTemporaryFile(
+                mode="w", prefix=f"jira-{issue_key}-", suffix=".md", delete=False
+            ) as f:
+                f.write(new_text)
+            raise click.ClickException(f"{e.message}\nYour edit is saved in {f.name}")
+    else:
+        jira.issue(issue_key).update(fields={field: new_text})
     click.echo(f"Updated {field} of {issue_key}", err=True)
 
 
@@ -171,8 +207,13 @@ def issue_view_fn(issue_key):
     click.echo("-" * 60)
     click.echo("Description:")
     click.echo()
-    if fields.description:
-        click.echo(fields.description)
+    try:
+        description = adf_to_markdown(get_description_adf(jira, issue_key))
+    except click.ClickException as e:
+        click.echo(f"  (Markdown unavailable: {e.message}; showing wiki markup)")
+        description = fields.description
+    if description:
+        click.echo(description, nl=False)
     else:
         click.echo("  (No description)")
 
