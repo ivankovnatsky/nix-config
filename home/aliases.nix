@@ -32,7 +32,8 @@ if config.flags.purpose == "home" then
 else
   commonShellAliases
   // {
-    p = "${pkgs.pulumi}/bin/pulumi";
+    # We use pulumi in mise CLI.
+    p = "pulumi";
     k = "${pkgs.kubectl}/bin/kubectl";
     argocd = "${pkgs.argocd}/bin/argocd --grpc-web";
   }
