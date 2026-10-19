@@ -24,8 +24,14 @@
         "https://claude.ai/install.sh" = "bash";
       };
 
-      # No MCP servers for this host currently; add here if needed later
-      mcp.servers = { };
+      # Authenticate with /mcp in a Claude Code session after install.
+      mcp.servers = {
+        atlassian = {
+          scope = "user";
+          transport = "http";
+          url = "https://mcp.atlassian.com/v2/mcp";
+        };
+      };
     };
   };
 }
