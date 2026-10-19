@@ -59,7 +59,6 @@
     kitty-copy
     ldns
     pblock
-    pulumi
     vals
     yazi
     yq
