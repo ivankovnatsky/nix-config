@@ -24,6 +24,7 @@
       "hammerspoon"
       "whatsapp"
       "kitty@nightly"
+      "thdxg/tap/macterm"
       "muxy-app/tap/muxy"
       "mac-mouse-fix"
       "obsidian"
