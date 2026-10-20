@@ -30,6 +30,7 @@
     ../../../../home/nixvim/plugins/gpg-nvim
     ../../../../home/npm.nix
     ../../../../home/nushell.nix
+    ../../../../home/opentofu.nix
     ../../../../home/packages-local.nix
     ../../../../home/packages-overlays.nix
     ../../../../home/parallel.nix
