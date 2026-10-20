@@ -9,6 +9,7 @@
     ./forgejo
     ./gatus.nix
     ./notifications.nix
+    ./podservice.nix
     ./power.nix
     ./reposync.nix
     ./stash
