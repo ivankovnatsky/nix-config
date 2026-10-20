@@ -21,6 +21,7 @@ let
     stc = "${pkgs.stc-cli}/bin/stc -homedir ${syncthingHomeDir}";
     codex = "codex --sandbox danger-full-access";
     agy = "agy --dangerously-skip-permissions";
+    c = "claude";
   };
 
 in
