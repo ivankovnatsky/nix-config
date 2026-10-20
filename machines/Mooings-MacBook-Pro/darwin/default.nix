@@ -1,5 +1,6 @@
 {
   imports = [
+    ../../../darwin/battery.nix
     ../../../darwin/darwin.nix
     ../../../darwin/default-browser.nix
     ../../../darwin/flags.nix
