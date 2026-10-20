@@ -45,6 +45,7 @@ let
     "curlShell"
     "gitRepos"
     "files"
+    "skills"
     "brew"
     "flatpak"
   ];
