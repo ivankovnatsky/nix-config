@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   system = {
@@ -40,6 +40,10 @@
         EnableTiledWindowMargins = true;
       };
       CustomUserPreferences = {
+        # No nix-darwin option for the Tahoe Weather menu bar item; 2 = shown
+        "~${config.system.primaryUser}/Library/Preferences/ByHost/com.apple.controlcenter" = {
+          Weather = 2;
+        };
         "NSGlobalDomain" = {
           # Auto-switch icon style based on appearance mode
           AppleIconAppearanceTheme = "RegularAutomatic";
