@@ -3,7 +3,7 @@
 let
   muxyDir = "${config.home.homeDirectory}/Library/Application Support/Muxy 2";
 
-  # Terminal font, same as kitty (home/kitty) and macterm (home/macterm).
+  # Terminal font, same as kitty (home/kitty).
   # Muxy 2.2+ reads terminal.toml; its old ghostty.conf is only imported once.
   # @FONT@ is the only templated value; the rest is what Muxy wrote.
   terminalToml = pkgs.writeText "muxy-terminal.toml" (
