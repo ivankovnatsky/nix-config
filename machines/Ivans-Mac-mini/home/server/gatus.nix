@@ -114,6 +114,8 @@ let
       (miniHttp "stash" "http://${miniIp}:9999")
       (miniHttp "anker-monitor" "http://${miniIp}:8787/soc")
       (miniTcp "beszel-agent" "${miniIp}:45876")
+      (miniHttp "podservice" "http://${miniIp}:8083")
+      (miniTcp "rabbitmq" "127.0.0.1:5672")
 
       # ---- a3-hosted ----
       (a3Tcp "beszel-agent" "${a3Ip}:45876")
@@ -131,9 +133,6 @@ let
       (a3Http "prowlarr" "http://${a3Ip}:9696")
       (a3Http "radarr" "http://${a3Ip}:7878")
       (a3Http "sonarr" "http://${a3Ip}:8989")
-      (a3Tcp "rabbitmq" "${a3Ip}:5672")
-      (a3Tcp "kafka" "${a3Ip}:9092")
-      (a3Http "podservice" "http://${a3Ip}:8083")
       (a3Http "syncthing" "http://${a3Ip}:8384")
       ((a3Http "miniserve" "http://${a3Ip}:8080") // { conditions = [ "[STATUS] == 401" ]; })
       ((a3Http "transmission" "http://${a3Ip}:9091") // { conditions = [ "[STATUS] == 401" ]; })
