@@ -84,11 +84,6 @@
       flake = false;
     };
 
-    thdxg-homebrew-tap = {
-      url = "github:thdxg/homebrew-tap";
-      flake = false;
-    };
-
     nur-nixos-unstable = {
       url = "github:nix-community/NUR/main";
       inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";
