@@ -78,6 +78,7 @@
     ../../.mooing/home/packages.nix
     ../../.mooing/home/pi.nix
     ../../.mooing/home/rbw.nix
+    ../../.mooing/home/skills.nix
     ../../.mooing/home/flags.nix
     # FIXME: nix-config only for now; later consider Discord failure
     # notifications and Forgejo repos (home, notes) via sops.
