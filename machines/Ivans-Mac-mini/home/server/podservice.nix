@@ -31,9 +31,9 @@ let
         base_url = "https://podservice.@EXTERNAL_DOMAIN@";
       };
       podcast = {
-        title = "Mini: My YouTube Podcast";
+        title = "My YouTube Podcast";
         description = "YouTube videos converted to podcast episodes";
-        author = "Ivan Kovnatsky";
+        author = "Podservice";
         language = "en-us";
         category = "Technology";
       };
@@ -42,6 +42,16 @@ let
         audio_dir = audioDir;
         metadata_dir = metadataDir;
         thumbnails_dir = thumbnailsDir;
+        s3 = {
+          enabled = true;
+          endpoint_url = "@S3_ENDPOINT_URL@";
+          bucket = "@S3_BUCKET@";
+          region = "auto";
+          public_base_url = "https://@S3_PUBLIC_HOST@";
+          prefix = "@S3_PREFIX@";
+          access_key_id_file = config.sops.secrets.podservice-s3-access-key-id.path;
+          secret_access_key_file = config.sops.secrets.podservice-s3-secret-access-key.path;
+        };
       };
       rabbitmq = {
         host = "127.0.0.1";
@@ -65,6 +75,15 @@ let
   );
 in
 {
+  sops.secrets = {
+    podservice-s3-endpoint-url.key = "podservice/s3/endpointUrl";
+    podservice-s3-bucket.key = "podservice/s3/bucket";
+    podservice-s3-public-host.key = "podservice/s3/publicHost";
+    podservice-s3-prefix.key = "podservice/s3/prefix";
+    podservice-s3-access-key-id.key = "podservice/s3/accessKeyId";
+    podservice-s3-secret-access-key.key = "podservice/s3/secretAccessKey";
+  };
+
   local.launchd.services.rabbitmq = {
     enable = true;
     waitForPath = storagePath;
@@ -97,8 +116,16 @@ in
     ];
     preStart = ''
       EXTERNAL_DOMAIN=$(cat ${config.sops.secrets.external-domain.path})
+      S3_ENDPOINT_URL=$(cat ${config.sops.secrets.podservice-s3-endpoint-url.path})
+      S3_BUCKET=$(cat ${config.sops.secrets.podservice-s3-bucket.path})
+      S3_PUBLIC_HOST=$(cat ${config.sops.secrets.podservice-s3-public-host.path})
+      S3_PREFIX=$(cat ${config.sops.secrets.podservice-s3-prefix.path})
       ${pkgs.gnused}/bin/sed \
         -e "s|@EXTERNAL_DOMAIN@|$EXTERNAL_DOMAIN|g" \
+        -e "s|@S3_ENDPOINT_URL@|$S3_ENDPOINT_URL|g" \
+        -e "s|@S3_BUCKET@|$S3_BUCKET|g" \
+        -e "s|@S3_PUBLIC_HOST@|$S3_PUBLIC_HOST|g" \
+        -e "s|@S3_PREFIX@|$S3_PREFIX|g" \
         ${configFile} > ${dataDir}/config.yaml
     '';
     command = "${pkgs.podservice}/bin/podservice serve --config=${dataDir}/config.yaml";
