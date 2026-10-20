@@ -23,15 +23,6 @@
       curlShell = {
         "https://claude.ai/install.sh" = "bash";
       };
-
-      # Authenticate with /mcp in a Claude Code session after install.
-      mcp.servers = {
-        atlassian = {
-          scope = "user";
-          transport = "http";
-          url = "https://mcp.atlassian.com/v2/mcp";
-        };
-      };
     };
   };
 }
