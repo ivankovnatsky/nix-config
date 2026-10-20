@@ -11,7 +11,8 @@ import click
 
 from alerting import clear_alerts_for_repo, configure_alerts
 from config import default_config_path, get_discord_webhook, load_config
-from repo import init_repo, needs_init, status_repo, sync_repo
+from git_ops import run_git
+from repo import init_repo, needs_init, push_repo, status_repo, sync_repo
 
 BOOT_DEBOUNCE_SECONDS = 2 * 60
 
@@ -127,3 +128,28 @@ def status(config_file):
     for repo in config.get("repositories", []):
         status_repo(repo)
     sys.exit(0)
+
+
+@main.command()
+@config_file_option
+@click.argument("path", default=".", type=click.Path(exists=True, file_okay=False))
+def push(config_file, path):
+    """Force the remote to match the local branch of the repo at PATH.
+
+    Use after rewinding or rewriting the branch on purpose; `sync` would
+    pull the dropped commits back.
+    """
+    config = load_config(config_file)
+    configure_alerts(webhook_file=config.get("discordWebhookFile"))
+    webhook_url = get_discord_webhook(config)
+    toplevel = run_git("rev-parse", "--show-toplevel", cwd=path, check=False)
+    if toplevel.returncode != 0:
+        raise click.ClickException(f"{os.path.abspath(path)} is not in a git repo")
+    target = os.path.realpath(toplevel.stdout.strip())
+    for repo in config.get("repositories", []):
+        if os.path.realpath(repo["path"]) == target:
+            if not push_repo(repo, webhook_url):
+                sys.exit(1)
+            clear_alerts_for_repo(get_repo_full_name(repo))
+            sys.exit(0)
+    raise click.ClickException(f"{target} is not a reposync repo")

@@ -733,3 +733,109 @@ def status_repo(repo):
         click.echo(f"{name}: ahead {a}")
     elif b > 0:
         click.echo(f"{name}: behind {b}")
+
+
+def _in_reflog(path, branch, sha):
+    """True if `branch` once pointed at `sha` on this host."""
+    reflog = run_git("reflog", "show", "--format=%H", branch, cwd=path, check=False)
+    return reflog.returncode == 0 and sha in reflog.stdout.split()
+
+
+def push_repo(repo, webhook_url=None):
+    """Force the remote to the local branch, for when local was rewound or
+    rewritten on purpose and sync would otherwise pull the dropped commits
+    back. Refuses unless the remote tip is one this host's branch once had,
+    so commits published by another host are never dropped. Other hosts
+    still holding the dropped commits push them back on their next sync
+    unless they are reset too. Returns True on success."""
+    path = repo["path"]
+    remote = repo["remote"]
+    remote_url = repo.get("remoteUrl")
+    bundle_file = repo.get("bundleFile")
+    branch = repo["branch"]
+    display = repo.get("name") or os.path.basename(path)
+    name = f"{display} ({remote}/{branch})"
+
+    if remote_url is None and bundle_file is None:
+        click.echo(f"{name}: local-only, nothing to push", err=True)
+        return False
+    if repo.get("syncMode", "pull-push") == "pull-only":
+        click.echo(f"{name}: pull-only, not pushing", err=True)
+        return False
+    if has_git_lock(path):
+        click.echo(f"{name}: git lock file exists, retry later", err=True)
+        return False
+
+    local = run_git("rev-parse", "--verify", branch, cwd=path, check=False)
+    if local.returncode != 0:
+        click.echo(f"{name}: no local branch {branch}", err=True)
+        return False
+    local_sha = local.stdout.strip()
+
+    # The remote tip as it is now, not as last fetched: the sync timer
+    # fetches in the background, so the tracking ref may hold commits
+    # this host never had.
+    missing = False
+    if bundle_file is not None:
+        state = bundle_state(bundle_file, name, webhook_url)
+        if state == MISSING:
+            # Check against the tip last fetched, so a bundle that briefly
+            # vanished is not replaced by an older one.
+            missing = True
+            known = run_git(
+                "rev-parse", "--verify", f"{remote}/{branch}", cwd=path, check=False
+            )
+            remote_sha = known.stdout.strip() if known.returncode == 0 else None
+        elif state != READY:
+            click.echo(f"{name}: bundle {state}, retry later", err=True)
+            return False
+        else:
+            remote_sha = bundle_tip(bundle_file, branch)
+            if remote_sha is None:
+                click.echo(f"{name}: bundle unreadable or missing {branch}", err=True)
+                return False
+    else:
+        result = run_git(
+            "ls-remote", "--heads", remote, f"refs/heads/{branch}", cwd=path, check=False
+        )
+        if result.returncode != 0:
+            click.echo(f"{name}: ls-remote failed — {result.stderr.strip()}", err=True)
+            return False
+        remote_sha = result.stdout.split()[0] if result.stdout.strip() else None
+
+    if remote_sha == local_sha and not missing:
+        click.echo(f"{name}: OK (already at {local_sha[:8]})", err=True)
+        return True
+    if remote_sha is not None and not _in_reflog(path, branch, remote_sha):
+        click.echo(
+            f"{name}: remote tip {remote_sha[:8]} was never local here, "
+            "pull it first or resolve manually",
+            err=True,
+        )
+        return False
+
+    if bundle_file is not None:
+        pub_ok, _ = publish_bundle(
+            path,
+            branch,
+            remote,
+            bundle_file,
+            local_sha,
+            remote_sha,
+            name,
+            webhook_url,
+            missing=missing,
+            force=True,
+        )
+        if not pub_ok:
+            return False
+    else:
+        lease = f"--force-with-lease={branch}:{remote_sha or ''}"
+        result = run_git("push", lease, remote, branch, cwd=path, check=False)
+        if result.returncode != 0:
+            click.echo(f"{name}: push failed — {result.stderr.strip()}", err=True)
+            return False
+
+    old = remote_sha[:8] if remote_sha else "nothing"
+    click.echo(f"{name}: OK (forced {old} -> {local_sha[:8]})", err=True)
+    return True

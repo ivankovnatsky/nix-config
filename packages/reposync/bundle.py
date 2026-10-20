@@ -142,16 +142,18 @@ def publish_bundle(
     name,
     webhook_url,
     missing=False,
+    force=False,
 ):
-    """The push step for a bundle remote. `remote_sha` is the bundle tip as
-    last fetched (None when never fetched). `missing` means the file is gone
-    from disk and must be rewritten even when nothing new is to publish.
+    """The push step for a bundle remote. `remote_sha` is the bundle tip
+    (None when unknown). `missing` means the file is gone from disk and must
+    be rewritten even when nothing new is to publish. `force` publishes even
+    when local is behind or diverged from the bundle.
 
     Returns (ok, action) where action describes what happened, or None.
     """
     if remote_sha == local_sha and not missing:
         return True, None
-    if remote_sha is not None and remote_sha != local_sha:
+    if not force and remote_sha is not None and remote_sha != local_sha:
         is_ancestor = run_git(
             "merge-base", "--is-ancestor", remote_sha, local_sha, cwd=path, check=False
         )
@@ -199,4 +201,6 @@ def publish_bundle(
         return True, "wrote bundle"
     if remote_sha == local_sha:
         return True, "rewrote missing bundle"
+    if force:
+        return True, "forced bundle"
     return True, f"wrote bundle ({commit_count(path, remote_sha, local_sha)} commit(s))"
