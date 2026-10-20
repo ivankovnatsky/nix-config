@@ -28,5 +28,6 @@
   "statusLine": {
     "command": "@HOME@/.local/bin/claude-statusline",
     "type": "command"
-  }
+  },
+  "tui": "default"
 }
