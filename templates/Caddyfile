@@ -109,7 +109,7 @@
 	}
 
 	@podservice host podservice.@externalDomain@
-	reverse_proxy @podservice @a3Ip@:8083 {
+	reverse_proxy @podservice @machineIp@:8083 {
 		header_up X-Real-IP {remote_host}
 		header_up Host {host}
 	}
