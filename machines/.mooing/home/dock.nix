@@ -38,7 +38,6 @@ in
 
       # Brew casks
       { path = "/Applications/kitty.app/"; }
-      { path = "/Applications/Macterm.app/"; }
       { path = "/Applications/Muxy.app/"; }
       { path = "/Applications/Firefox Developer Edition.app/"; }
       { path = "/Applications/Bitwarden.app/"; }

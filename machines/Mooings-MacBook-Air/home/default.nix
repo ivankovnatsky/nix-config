@@ -24,7 +24,6 @@
     ../../../home/kitty
     ../../../home/lsd.nix
     ../../../home/mpv.nix
-    ../../../home/macterm
     ../../../home/muxy
     # ../../../home/nix-registry.nix
     ../../../home/nixvim
