@@ -30,6 +30,7 @@ in
   sops.secrets.nextdns-endpoint-mini.key = "nextDNS/Mini/dotHostname";
   sops.secrets.nextdns-server-mini-1.key = "nextDNS/Mini/IPs/0";
   sops.secrets.nextdns-server-mini-2.key = "nextDNS/Mini/IPs/1";
+  sops.secrets.podservice-s3-public-host.key = "podservice/s3/publicHost";
 
   sops.templates."stubby.yml".content = ''
     resolution_type: GETDNS_RESOLUTION_STUB
@@ -55,6 +56,8 @@ in
     address=/${config.sops.placeholder.external-domain}/${config.inventory.miniIp}
     address=/${config.sops.placeholder.external-domain}/${config.inventory.a3Ip}
     mx-host=${config.sops.placeholder.external-domain},${config.sops.placeholder.external-domain},10
+    # Public R2 feed host: resolve upstream instead of the homelab wildcard.
+    server=/${config.sops.placeholder.podservice-s3-public-host}/1.1.1.1
   '';
 
   local.services.stubby = {
