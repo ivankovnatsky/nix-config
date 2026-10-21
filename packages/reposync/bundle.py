@@ -55,10 +55,15 @@ def bundle_state(bundle_file, name, webhook_url, act=True):
     try:
         st = os.stat(bundle_file)
     except FileNotFoundError:
-        # The folder is never created here: on a host where the sync folder
-        # has not arrived yet, "no bundle" must not mean "publish mine".
-        if not os.path.isdir(os.path.dirname(bundle_file)):
-            return NODIR
+        bundle_dir = os.path.dirname(bundle_file)
+        if not os.path.isdir(bundle_dir):
+            if not act:
+                return NODIR
+            try:
+                os.makedirs(bundle_dir, exist_ok=True)
+            except OSError as exc:
+                alert(webhook_url, f"`{name}`: could not create {bundle_dir} — {exc}")
+                return ERROR
         return MISSING
     except OSError as exc:
         if act:
