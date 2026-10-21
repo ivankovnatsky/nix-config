@@ -16,8 +16,10 @@
   '';
 
   # "When the shell exits": Close if the shell exited cleanly (1), and
-  # Use Option as Meta. Not scriptable and nested in the profile, so edit
-  # an export and import it back. Skipped while Terminal.app has no prefs yet.
+  # "Use Option as Meta": Both Option keys (1). Not scriptable and nested
+  # in the profile, so edit an export and import it back. A running
+  # Terminal.app keeps its old values until relaunched. Skipped while
+  # Terminal.app has no prefs yet.
   home.activation.terminalAppShellExit = lib.hm.dag.entryAfter [ "terminalAppFont" ] ''
     if profile=$(/usr/bin/defaults read com.apple.Terminal "Default Window Settings" 2>/dev/null); then
       key=":Window Settings:$profile"
@@ -26,7 +28,7 @@
       /usr/libexec/PlistBuddy -c "Delete '$key:shellExitAction'" "$plist" 2>/dev/null || true
       /usr/libexec/PlistBuddy -c "Add '$key:shellExitAction' integer 1" "$plist"
       /usr/libexec/PlistBuddy -c "Delete '$key:useOptionAsMetaKey'" "$plist" 2>/dev/null || true
-      /usr/libexec/PlistBuddy -c "Add '$key:useOptionAsMetaKey' bool true" "$plist"
+      /usr/libexec/PlistBuddy -c "Add '$key:useOptionAsMetaKey' integer 1" "$plist"
       run /usr/bin/defaults import com.apple.Terminal "$plist"
       rm -f "$plist"
     fi
