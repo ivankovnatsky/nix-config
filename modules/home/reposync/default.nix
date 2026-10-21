@@ -23,6 +23,18 @@ let
         description = "Absolute path to the local git repository";
       };
 
+      gitDir = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        description = ''
+          Git dir kept outside `path`, which is then only the work tree:
+          no `.git` is written there. For a work tree inside a file-sync
+          folder (iCloud Drive) that must not hold a `.git`. By hand, run
+          `git --git-dir <gitDir>`; core.worktree is enforced. Requires
+          `remoteUrl = null` (use `bundleFile` to share it).
+        '';
+      };
+
       remote = mkOption {
         type = types.str;
         default = "origin";
@@ -57,7 +69,8 @@ let
         type = types.nullOr (types.listOf types.str);
         default = null;
         description = ''
-          Lines written to `<path>/.gitignore`, enforced on every run (the
+          Lines written to `<path>/.gitignore` (`<gitDir>/info/exclude`
+          when `gitDir` is set), enforced on every run (the
           file is rewritten whenever its content drifts). `[ "*" ]` ignores
           everything, so nothing is tracked until it is force-added with
           `git add -f <path>` — the point being a repo over a directory like
@@ -228,10 +241,17 @@ in
   };
 
   config = mkIf cfg.enable {
-    assertions = map (repo: {
-      assertion = repo.bundleFile == null || repo.remoteUrl == null;
-      message = "local.services.reposync: ${repo.path} sets both bundleFile and remoteUrl; a repo has one remote.";
-    }) cfg.repositories;
+    assertions = concatMap (repo: [
+      {
+        assertion = repo.bundleFile == null || repo.remoteUrl == null;
+        message = "local.services.reposync: ${repo.path} sets both bundleFile and remoteUrl; a repo has one remote.";
+      }
+      {
+        # Cloning would put .git inside the work tree.
+        assertion = repo.gitDir == null || repo.remoteUrl == null;
+        message = "local.services.reposync: ${repo.path} sets gitDir with remoteUrl; gitDir repos are local-only or bundle-backed.";
+      }
+    ]) cfg.repositories;
 
     # Default config for running `reposync` by hand.
     xdg.configFile."reposync/config.json".source = configJson;
