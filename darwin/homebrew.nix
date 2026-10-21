@@ -24,14 +24,8 @@
       "coconutbattery"
       "hammerspoon"
       "whatsapp"
-      {
-        name = "kitty@nightly";
-        greedy = true;
-      }
-      {
-        name = "obsidian";
-        greedy = true;
-      }
+      "kitty"
+      "obsidian"
     ];
     masApps = {
     };
