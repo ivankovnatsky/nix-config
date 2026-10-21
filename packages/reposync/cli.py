@@ -130,6 +130,23 @@ def status(config_file):
     sys.exit(0)
 
 
+def _gitdir_repo_at(path, repos):
+    """The gitDir repo whose work tree holds `path`, if any. Such a work
+    tree has no .git for git to discover, and discovery would land in an
+    enclosing repo, so walk up by hand. samefile copes with symlinks and
+    case-insensitive paths; a .git on the way up is a nearer repo."""
+    candidates = [r for r in repos if r.get("gitDir") and os.path.isdir(r["path"])]
+    d = os.path.abspath(path)
+    while True:
+        for repo in candidates:
+            if os.path.samefile(d, repo["path"]):
+                return repo
+        parent = os.path.dirname(d)
+        if os.path.exists(os.path.join(d, ".git")) or parent == d:
+            return None
+        d = parent
+
+
 @main.command()
 @config_file_option
 @click.argument("path", default=".", type=click.Path(exists=True, file_okay=False))
@@ -142,14 +159,17 @@ def push(config_file, path):
     config = load_config(config_file)
     configure_alerts(webhook_file=config.get("discordWebhookFile"))
     webhook_url = get_discord_webhook(config)
-    toplevel = run_git("rev-parse", "--show-toplevel", cwd=path, check=False)
-    if toplevel.returncode != 0:
-        raise click.ClickException(f"{os.path.abspath(path)} is not in a git repo")
-    target = os.path.realpath(toplevel.stdout.strip())
-    for repo in config.get("repositories", []):
-        if os.path.realpath(repo["path"]) == target:
-            if not push_repo(repo, webhook_url):
-                sys.exit(1)
-            clear_alerts_for_repo(get_repo_full_name(repo))
-            sys.exit(0)
-    raise click.ClickException(f"{target} is not a reposync repo")
+    repos = config.get("repositories", [])
+    repo = _gitdir_repo_at(path, repos)
+    if repo is None:
+        toplevel = run_git("rev-parse", "--show-toplevel", cwd=path, check=False)
+        if toplevel.returncode != 0:
+            raise click.ClickException(f"{os.path.abspath(path)} is not in a git repo")
+        target = os.path.realpath(toplevel.stdout.strip())
+        repo = next((r for r in repos if os.path.realpath(r["path"]) == target), None)
+        if repo is None:
+            raise click.ClickException(f"{target} is not a reposync repo")
+    if not push_repo(repo, webhook_url):
+        sys.exit(1)
+    clear_alerts_for_repo(get_repo_full_name(repo))
+    sys.exit(0)

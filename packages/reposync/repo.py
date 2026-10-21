@@ -14,7 +14,7 @@ from bundle import (
     bundle_tip,
     publish_bundle,
 )
-from git_ops import commit_count, has_git_lock, run_git
+from git_ops import commit_count, git_dir_of, has_git_lock, run_git
 
 
 def _configure_local_branch(path, branch, remote, name, webhook_url):
@@ -103,8 +103,16 @@ def _configure_local_branch(path, branch, remote, name, webhook_url):
     return True
 
 
-def _ensure_gitignore(path, lines, name, webhook_url):
-    """Enforce the content of `<path>/.gitignore`. Rewritten whenever it
+def _ignore_file(repo):
+    """`<path>/.gitignore`, or `<gitDir>/info/exclude` for a gitDir repo,
+    whose work tree must stay free of git files."""
+    if repo.get("gitDir"):
+        return os.path.join(repo["gitDir"], "info", "exclude")
+    return os.path.join(repo["path"], ".gitignore")
+
+
+def _ensure_gitignore(gitignore_path, lines, name, webhook_url):
+    """Enforce the content of the repo's ignore file. Rewritten whenever it
     drifts, so the config stays the single source of truth — the common case
     being `["*"]` over a directory like $HOME, where tracking is opt-in via
     `git add -f`.
@@ -112,7 +120,6 @@ def _ensure_gitignore(path, lines, name, webhook_url):
     Returns True on success, False (with alert) on failure.
     """
     desired = "".join(f"{line}\n" for line in lines)
-    gitignore_path = os.path.join(path, ".gitignore")
     try:
         with open(gitignore_path) as f:
             if f.read() == desired:
@@ -120,16 +127,17 @@ def _ensure_gitignore(path, lines, name, webhook_url):
     except FileNotFoundError:
         pass
     except OSError as exc:
-        alert(webhook_url, f"`{name}`: could not read .gitignore — {exc}")
+        alert(webhook_url, f"`{name}`: could not read {gitignore_path} — {exc}")
         return False
 
     try:
+        os.makedirs(os.path.dirname(gitignore_path), exist_ok=True)
         with open(gitignore_path, "w") as f:
             f.write(desired)
     except OSError as exc:
-        alert(webhook_url, f"`{name}`: could not write .gitignore — {exc}")
+        alert(webhook_url, f"`{name}`: could not write {gitignore_path} — {exc}")
         return False
-    click.echo(f"{name}: wrote .gitignore", err=True)
+    click.echo(f"{name}: wrote {gitignore_path}", err=True)
     return True
 
 
@@ -163,6 +171,33 @@ def _ensure_identity(path, identity, name, webhook_url):
     return True
 
 
+def _worktree_ok(path):
+    current = run_git(
+        "config", "--local", "--get", "core.worktree", cwd=path, check=False
+    )
+    return current.returncode == 0 and current.stdout.strip() == path
+
+
+def _ensure_worktree(path, name, webhook_url):
+    """Enforce core.worktree for a repo with an outside `gitDir`, so plain
+    `git --git-dir <gitDir>` by hand finds the work tree. reposync itself
+    always passes GIT_WORK_TREE and does not depend on it.
+
+    Returns True on success, False (with alert) on failure.
+    """
+    if _worktree_ok(path):
+        return True
+    result = run_git("config", "--local", "core.worktree", path, cwd=path, check=False)
+    if result.returncode != 0:
+        alert(
+            webhook_url,
+            f"`{name}`: failed to set core.worktree — {result.stderr.strip()}",
+        )
+        return False
+    click.echo(f"{name}: set core.worktree", err=True)
+    return True
+
+
 def init_repo(repo, webhook_url=None):
     path = repo["path"]
     remote = repo["remote"]
@@ -173,6 +208,12 @@ def init_repo(repo, webhook_url=None):
     gitignore = repo.get("gitignore")
     display = repo.get("name") or os.path.basename(path)
     name = f"{display} ({remote}/{branch})"
+
+    if not os.path.isdir(path) and repo.get("gitDir"):
+        # A gitDir work tree sits in a file-sync folder that delivers it;
+        # creating it first could leave iCloud a rival empty copy.
+        click.echo(f"{name}: skip (work tree {path} not there yet)", err=True)
+        return False
 
     if not os.path.isdir(path) and remote_url is None:
         # Local-only or bundle repo: there is nothing to clone (the bundle
@@ -224,16 +265,28 @@ def init_repo(repo, webhook_url=None):
                 )
                 return False
 
-    git_dir = os.path.join(path, ".git")
+    git_dir = git_dir_of(path)
     if not os.path.isdir(git_dir):
+        if repo.get("gitDir"):
+            # The git dir lives outside the work tree; its parent is ours to
+            # create, and `git init` (run with GIT_DIR/GIT_WORK_TREE set)
+            # records the work tree as core.worktree.
+            try:
+                os.makedirs(os.path.dirname(git_dir.rstrip("/")), exist_ok=True)
+            except OSError as exc:
+                alert(webhook_url, f"`{name}`: could not create {git_dir} — {exc}")
+                return False
         click.echo(f"{name}: initializing git repo at {path}", err=True)
         result = run_git("init", "-b", branch, cwd=path)
         if result.returncode != 0:
             alert(webhook_url, f"`{name}`: git init failed")
             return False
 
+    if repo.get("gitDir") and not _ensure_worktree(path, name, webhook_url):
+        return False
+
     if gitignore is not None and not _ensure_gitignore(
-        path, gitignore, name, webhook_url
+        _ignore_file(repo), gitignore, name, webhook_url
     ):
         return False
 
@@ -307,14 +360,16 @@ def needs_init(repo):
 
     if not os.path.isdir(path):
         return True
-    if not os.path.isdir(os.path.join(path, ".git")):
+    if not os.path.isdir(git_dir_of(path)):
+        return True
+    if repo.get("gitDir") and not _worktree_ok(path):
         return True
 
     # Drifted or missing .gitignore is init's job to rewrite.
     if gitignore is not None:
         desired = "".join(f"{line}\n" for line in gitignore)
         try:
-            with open(os.path.join(path, ".gitignore")) as f:
+            with open(_ignore_file(repo)) as f:
                 if f.read() != desired:
                     return True
         except OSError:
@@ -405,7 +460,7 @@ def sync_repo(repo, webhook_url=None):
         )
         return False
 
-    if not os.path.isdir(os.path.join(path, ".git")):
+    if not os.path.isdir(git_dir_of(path)):
         alert(
             webhook_url,
             f"`{name}`: cannot sync — {path} is not a git repo (init did not configure it)",
@@ -680,7 +735,7 @@ def status_repo(repo):
     display = repo.get("name") or os.path.basename(path)
     name = f"{display} ({remote}/{branch})"
 
-    if not os.path.isdir(path) or not os.path.isdir(os.path.join(path, ".git")):
+    if not os.path.isdir(path) or not os.path.isdir(git_dir_of(path)):
         click.echo(f"{name}: not a repo")
         return
 
@@ -796,7 +851,12 @@ def push_repo(repo, webhook_url=None):
                 return False
     else:
         result = run_git(
-            "ls-remote", "--heads", remote, f"refs/heads/{branch}", cwd=path, check=False
+            "ls-remote",
+            "--heads",
+            remote,
+            f"refs/heads/{branch}",
+            cwd=path,
+            check=False,
         )
         if result.returncode != 0:
             click.echo(f"{name}: ls-remote failed — {result.stderr.strip()}", err=True)

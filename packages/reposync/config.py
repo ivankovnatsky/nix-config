@@ -5,6 +5,8 @@ import os
 
 import click
 
+from git_ops import register_git_dir
+
 # Placeholders in the config and the config keys naming the file whose
 # content replaces them. Substituted at load time so secrets never land in
 # the nix store, yet the on-disk config is usable by hand.
@@ -36,7 +38,11 @@ def load_config(config_file):
         except OSError as exc:
             raise click.ClickException(f"cannot read {key} for {placeholder}: {exc}")
         text = text.replace(placeholder, json.dumps(value)[1:-1])
-    return json.loads(text)
+    config = json.loads(text)
+    for repo in config.get("repositories", []):
+        if repo.get("gitDir"):
+            register_git_dir(repo["path"], repo["gitDir"])
+    return config
 
 
 def get_discord_webhook(config):
