@@ -3,6 +3,9 @@
     enable = true;
     onActivation = {
       autoUpdate = false;
+      # Cleanup runs after install, so swapping a cask for one it conflicts
+      # with (e.g. kitty@nightly -> kitty) fails the rebuild. Run
+      # `brew uninstall --cask <old>` by hand first.
       cleanup = "zap";
     };
     global.brewfile = true;
@@ -24,7 +27,7 @@
       "hammerspoon"
       "whatsapp"
       "signal"
-      "kitty@nightly"
+      "kitty"
       # Macterm (thdxg/tap) was tried and dropped: cleaner than Muxy, but
       # doesn't restore sessions after an app restart. Muxy for now.
       "muxy-app/tap/muxy"
