@@ -44,6 +44,7 @@ in
       { path = "/Applications/Obsidian.app/"; }
       { path = "/Applications/TaskForge.app/"; }
       { path = "/Applications/WhatsApp.app/"; }
+      { path = "/Applications/Signal.app/"; }
       { path = "/Applications/Microsoft Teams.app/"; }
       { path = "/Applications/Microsoft Excel.app/"; }
       { path = "/Applications/Microsoft Word.app/"; }
