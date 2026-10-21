@@ -15,6 +15,20 @@
         bundleFile = "${config.home.homeDirectory}/Library/Mobile Documents/com~apple~CloudDocs/Data/GitSync/home/home.bundle";
         gitignore = [ "*" ];
       }
+      {
+        # Obsidian vault on iCloud Drive; the git dir stays outside it.
+        # iCloud delivers the files before the bundle delivers the commits,
+        # so autoStage lets the ff-only pull through; review with
+        # `git diff HEAD`.
+        name = "notes";
+        path = "${config.home.homeDirectory}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes";
+        gitDir = "${config.home.homeDirectory}/Sources/local/notes.git";
+        remote = "icloud";
+        bundleFile = "${config.home.homeDirectory}/Library/Mobile Documents/com~apple~CloudDocs/Data/GitSync/notes/notes.bundle";
+        autoStage = true;
+        # Into <gitDir>/info/exclude; the vault's own .gitignore covers the rest.
+        gitignore = [ ".stfolder" ];
+      }
     ];
   };
 }
