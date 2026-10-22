@@ -2,7 +2,7 @@
 
 {
   # Agent stores the hub's SSH public key it expects inbound connections from
-  # (hub runs on a3). beszel-agent reads it from the file pointed to by
+  # (hub runs on mini). beszel-agent reads it from the file pointed to by
   # KEY_FILE, so pass the sops secret path directly.
   sops.secrets.beszel-hub-public-key = {
     key = "beszel/hubPublicKey";
