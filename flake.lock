@@ -534,11 +534,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792521646,
-        "narHash": "sha256-2o9THi6V05SUWap+TaSLpeZa8gyNfwrYU+taa/p96f4=",
+        "lastModified": 1792696524,
+        "narHash": "sha256-AJnGVmMTcuo99ykzzd2ZN6cJaGScrpCi00NiXnWAc/I=",
         "owner": "ivankovnatsky",
         "repo": "podservice",
-        "rev": "de94126433c1bf1a14bf98ad7d4b10f1a60480a7",
+        "rev": "2c0781e41cbc3228017fbe614add1451263a33b3",
         "type": "github"
       },
       "original": {
