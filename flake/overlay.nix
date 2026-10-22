@@ -63,6 +63,22 @@ let
 
   # 5. In-place overrides of upstream nixpkgs derivations
   extraOverrides = {
+    # Pure-Go internal link with -buildid= leaves no LC_UUID; macOS Local
+    # Network privacy then can't match the binary and silently blocks LAN
+    # connections (beszel-hub → a3 agent). -B sets a fixed UUID. The GPU
+    # capability tests depend on the build host's GPU tools and fail on mini.
+    beszel =
+      if prev.stdenv.hostPlatform.isDarwin then
+        prev.beszel.overrideAttrs (o: {
+          doCheck = false;
+          ldflags = o.ldflags ++ [
+            "-B"
+            "0x${builtins.hashString "md5" "${o.pname}-${o.version}"}"
+          ];
+        })
+      else
+        prev.beszel;
+
     # kvazaar tests get killed by the macOS sandbox/OOM during ffmpeg pipe
     # tests on aarch64-darwin, breaking ffmpeg-full → pydub → markitdown.
     kvazaar = prev.kvazaar.overrideAttrs (_: {
