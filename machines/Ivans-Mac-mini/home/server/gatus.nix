@@ -141,7 +141,7 @@ let
 in
 {
   sops.secrets.discord-webhook-gatus = {
-    key = "discord/webhooks/monitoringKuma";
+    key = "discord/webhooks/notifications";
   };
 
   # JSON is valid YAML; rendered by sops-nix so secrets stay out of the store.
