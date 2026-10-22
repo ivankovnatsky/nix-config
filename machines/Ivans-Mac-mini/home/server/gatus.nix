@@ -114,12 +114,12 @@ let
       (miniHttp "stash" "http://${miniIp}:9999")
       (miniHttp "anker-monitor" "http://${miniIp}:8787/soc")
       (miniTcp "beszel-agent" "${miniIp}:45876")
+      (miniHttp "beszel-hub" "http://${miniIp}:8090")
       (miniHttp "podservice" "http://${miniIp}:8083")
       (miniTcp "rabbitmq" "127.0.0.1:5672")
 
       # ---- a3-hosted ----
       (a3Tcp "beszel-agent" "${a3Ip}:45876")
-      (a3Http "beszel-hub" "http://${a3Ip}:8090")
       (a3Tcp "caddy-http" "${a3Ip}:80")
       (a3Tcp "caddy-https" "${a3Ip}:443")
       (a3Dns "dnsmasq" a3Ip)
