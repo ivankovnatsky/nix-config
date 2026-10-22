@@ -132,6 +132,7 @@ with lib;
       terminal = mkOption {
         type = types.enum [
           "kitty"
+          "Muxy"
           "Terminal"
         ];
         description = "Default terminal application";
