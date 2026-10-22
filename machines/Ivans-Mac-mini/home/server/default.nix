@@ -1,11 +1,13 @@
 {
   imports = [
     ../../../../darwin/unison.nix
+    ../../../../modules/home/beszel-mgmt
     ../../../../modules/home/launchd
     ../../../../modules/home/notifications
     ../../../../modules/home/tools
     ../../../../modules/home/unison
     ./anker-monitor.nix
+    ./beszel.nix
     ./forgejo
     ./gatus.nix
     ./notifications.nix
