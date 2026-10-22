@@ -123,6 +123,7 @@ in
       enable = true;
       keepAlive = false;
       runAtLoad = true;
+      waitForSecrets = true;
       command = "${syncScript}";
     };
 
