@@ -1,5 +1,7 @@
 { config, ... }:
 {
+  home.sessionVariables.HF_HOME = "${config.flags.externalStoragePath}/.cache/huggingface";
+
   local.tools = {
     enable = true;
     toolsPrefix = config.flags.homeWorkPath;
