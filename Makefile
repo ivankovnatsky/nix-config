@@ -25,7 +25,6 @@
 	debug \
 	rebuild \
 	rebuild-watch \
-	rebuild-watch-loop \
 	rebuild-loop \
 	\
 	build \
@@ -165,14 +164,10 @@ rebuild-darwin-auth: addall
 rebuild:
 	@$(REBUILD) $(CURDIR)
 
-# Watch for file changes and rebuild automatically
+# Watch for file changes, plus periodic loop rebuild with sudo refresh
 rebuild-watch:
 	@$(REBUILD) watch $(CURDIR)
 
-# Watch + periodic loop rebuild with sudo refresh
-rebuild-watch-loop:
-	@$(REBUILD) watch --loop $(CURDIR)
-
 # Loop rebuild with sudo refresh (timer only, no file watching)
 rebuild-loop:
-	@$(REBUILD) watch --loop --no-watch $(CURDIR)
+	@$(REBUILD) watch --no-watch $(CURDIR)
