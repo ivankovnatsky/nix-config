@@ -4,6 +4,7 @@
   imports = [
     # Unison ~/Notes bridge off for now; nixvim.nix points at the iCloud vault.
     # ../../../darwin/unison.nix
+    ../../../home/amethyst
     ../../../home/atuin.nix
     ../../../home/bat.nix
     ../../../home/brctl.nix
