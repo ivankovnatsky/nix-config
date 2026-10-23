@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ lib, ... }:
 
 let
   configFile = ./amethyst.yml;
@@ -38,7 +38,18 @@ in
     CURRENT_HASH=$(/usr/bin/shasum -a 256 ${configFile} | /usr/bin/cut -d' ' -f1)
     STORED_HASH=$(/bin/cat "$HASH_FILE" 2>/dev/null || echo "")
     if [ "$CURRENT_HASH" != "$STORED_HASH" ]; then
-      ${pkgs.settingsctl}/bin/settings windows restart Amethyst
+      # Terminate via NSRunningApplication: `settings windows restart` sends a
+      # Cmd+Q keystroke, which can land on another app or the system.
+      /usr/bin/osascript -l JavaScript \
+        -e 'ObjC.import("AppKit")' \
+        -e 'var apps = $.NSRunningApplication.runningApplicationsWithBundleIdentifier("com.amethyst.Amethyst")' \
+        -e 'for (var i = 0; i < apps.count; i++) apps.objectAtIndex(i).terminate' \
+        >/dev/null || true
+      for _ in 1 2 3 4 5 6 7 8 9 10; do
+        /usr/bin/pgrep -xq Amethyst || break
+        /bin/sleep 0.5
+      done
+      /usr/bin/open -b com.amethyst.Amethyst || true
       echo "$CURRENT_HASH" > "$HASH_FILE"
     fi
   '';
