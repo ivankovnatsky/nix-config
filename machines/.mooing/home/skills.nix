@@ -8,7 +8,8 @@ let
 in
 {
   # Agent Skills, copied by tools into the shared ~/.agents/skills
-  # (Codex, Gemini CLI) and ~/.claude/skills (Claude Code).
+  # (Codex, pi) and linked one by one into ~/.claude/skills (Claude Code
+  # doesn't read ~/.agents/skills).
   # https://github.com/pulumi/agent-skills, https://github.com/grafana/gcx,
   # https://github.com/openclaw/Peekaboo
   local.tools.settings.skills = {
@@ -30,10 +31,8 @@ in
         subdir = "skills";
       };
     };
-    targets = [
-      "${homePath}/.agents/skills"
-      "${homePath}/.claude/skills"
-    ];
+    targets = [ "${homePath}/.agents/skills" ];
+    linkTargets = [ "${homePath}/.claude/skills" ];
     enable = [
       "pulumi/*"
       "pulumi-maintenance/pulumi-upgrade-provider"
