@@ -12,6 +12,7 @@ let
 
   commonVarsFiles = {
     externalDomain = config.sops.secrets.external-domain.path;
+    podServicePublicHost = config.sops.secrets.podservice-s3-public-host.path;
   };
 
   commonProfile = {
@@ -23,6 +24,7 @@ let
 in
 {
   sops.secrets = {
+    podservice-s3-public-host.key = "podservice/s3/publicHost";
     nextdns-api-key = {
       key = "nextDNS/common/apiKey";
     };
