@@ -15,19 +15,6 @@ Max chars: {max_chars}"""
 
 AI_BACKENDS = [
     {
-        "name": "agy",
-        "cmd": [
-            "agy",
-            "-p",
-            "{prompt}",
-            "--dangerously-skip-permissions",
-            "--output-format",
-            "json",
-        ],
-        "parse": "json",
-        "json_key": "response",
-    },
-    {
         "name": "claude",
         "cmd": [
             "claude",
@@ -53,6 +40,19 @@ AI_BACKENDS = [
             "{prompt}",
         ],
         "parse": "codex",
+    },
+    {
+        "name": "agy",
+        "cmd": [
+            "agy",
+            "-p",
+            "{prompt}",
+            "--dangerously-skip-permissions",
+            "--output-format",
+            "json",
+        ],
+        "parse": "json",
+        "json_key": "response",
     },
 ]
 

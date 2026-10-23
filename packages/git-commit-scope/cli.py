@@ -261,7 +261,7 @@ Features:
 @click.option(
     "--ai-shorten/--no-ai-shorten",
     default=True,
-    help="use AI to shorten subject if too long (tries claude, codex, gemini)",
+    help="use AI to shorten subject if too long (tries claude, codex, agy)",
 )
 def main(args, subject, body, ai_shorten):
     """Auto-generate git commit subject scope from changed file paths."""
