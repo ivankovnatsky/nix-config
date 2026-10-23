@@ -70,8 +70,9 @@
     ../../.mooing/home/bitwarden.nix
     ../../.mooing/home/dock.nix
     ../../.mooing/home/firefox.nix
-    ../../.mooing/home/ghorg.nix
+    ../../.mooing/home/flags.nix
     ../../.mooing/home/gh.nix
+    ../../.mooing/home/ghorg.nix
     ../../.mooing/home/git.nix
     ../../.mooing/home/man.nix
     ../../.mooing/home/nextdns
@@ -79,12 +80,11 @@
     ../../.mooing/home/packages.nix
     ../../.mooing/home/pi.nix
     ../../.mooing/home/rbw.nix
-    ../../.mooing/home/skills.nix
-    ../../.mooing/home/flags.nix
+    ../../.mooing/home/reposync.nix
     # FIXME: nix-config only for now; later consider Discord failure
     # notifications and Forgejo repos (home, notes) via sops.
-    ../../.mooing/home/reposync.nix
     ../../.mooing/home/settings-daemon.nix
+    ../../.mooing/home/skills.nix
     ../../.mooing/home/sops.nix
   ];
 }
