@@ -47,4 +47,12 @@ in
       mode = "0600";
     }
   ];
+
+  # Shared global agent instructions, edited in place in ~/.codex.
+  local.tools.settings.links = [
+    {
+      source = "${homePath}/.codex/AGENTS.md";
+      target = "${homePath}/.pi/agent/AGENTS.md";
+    }
+  ];
 }
