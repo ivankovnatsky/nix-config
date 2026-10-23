@@ -14,6 +14,8 @@ let
     lastChangelogVersion = "1.1.0";
     defaultProvider = "anthropic";
     defaultModel = "claude-opus-5-5";
+    # Leave scrollback and mouse to the terminal instead of fullscreen.
+    tuiMode = "regular";
   };
 
   piSettingsJson = (pkgs.formats.json { }).generate "pi-settings.json" piSettings;
