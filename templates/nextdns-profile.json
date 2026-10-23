@@ -196,6 +196,10 @@
       {
         "name": "@externalDomain@",
         "content": "@a3Ip@"
+      },
+      {
+        "name": "@podServicePublicHost@",
+        "content": "@podServicePublicHost@"
       }
     ],
     "allowlist": [
