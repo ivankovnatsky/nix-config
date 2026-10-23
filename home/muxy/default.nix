@@ -7,7 +7,9 @@ let
   # Muxy 2.2+ reads terminal.toml; its old ghostty.conf is only imported once.
   # @FONT@ is the only templated value; the rest is what Muxy wrote.
   terminalToml = pkgs.writeText "muxy-terminal.toml" (
-    builtins.replaceStrings [ "@FONT@" ] [ config.flags.fontGeneral ] (builtins.readFile ./terminal.toml)
+    builtins.replaceStrings [ "@FONT@" ] [ config.flags.fontGeneral ] (
+      builtins.readFile ./terminal.toml
+    )
   );
 in
 {
