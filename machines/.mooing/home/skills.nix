@@ -4,11 +4,13 @@ let
   homePath = config.home.homeDirectory;
   pulumiSkills = "https://github.com/pulumi/agent-skills";
   gcxSkills = "https://github.com/grafana/gcx";
+  peekabooSkills = "https://github.com/openclaw/Peekaboo";
 in
 {
   # Agent Skills, copied by tools into the shared ~/.agents/skills
   # (Codex, Gemini CLI) and ~/.claude/skills (Claude Code).
-  # https://github.com/pulumi/agent-skills, https://github.com/grafana/gcx
+  # https://github.com/pulumi/agent-skills, https://github.com/grafana/gcx,
+  # https://github.com/openclaw/Peekaboo
   local.tools.settings.skills = {
     sources = {
       pulumi = {
@@ -23,6 +25,10 @@ in
         url = gcxSkills;
         subdir = "claude-plugin/skills";
       };
+      peekaboo = {
+        url = peekabooSkills;
+        subdir = "skills";
+      };
     };
     targets = [
       "${homePath}/.agents/skills"
@@ -32,6 +38,7 @@ in
       "pulumi/*"
       "pulumi-maintenance/pulumi-upgrade-provider"
       "gcx/gcx"
+      "peekaboo/peekaboo"
     ];
   };
 }
