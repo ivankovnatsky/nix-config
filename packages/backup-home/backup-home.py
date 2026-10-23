@@ -112,7 +112,9 @@ def resolve_tar(backend: str) -> str:
         if _tar_flavor(candidate) == backend:
             return candidate
 
-    click.echo(f"Error: no {backend} binary found (tried: {', '.join(candidates)})", err=True)
+    click.echo(
+        f"Error: no {backend} binary found (tried: {', '.join(candidates)})", err=True
+    )
     sys.exit(1)
 
 
