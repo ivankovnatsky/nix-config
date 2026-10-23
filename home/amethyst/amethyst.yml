@@ -16,8 +16,8 @@
 # layouts - Ordered list of layouts to use by layout key (default tall, wide, fullscreen, and column).
 layouts:
   # - tall
-  - tall-right
   - fullscreen
+  - tall-right
   # - tall-right
   # - wide
   # - middle-wide
