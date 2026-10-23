@@ -25,6 +25,7 @@
       "firefox@developer-edition"
       "bitwarden"
       "coconutbattery"
+      "amethyst"
       "hammerspoon"
       "whatsapp"
       "signal"
