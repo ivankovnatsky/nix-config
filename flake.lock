@@ -502,6 +502,22 @@
         "type": "github"
       }
     },
+    "openclaw-homebrew-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792577883,
+        "narHash": "sha256-42uajiZmXtiqtFSxAJH8puaLG5GO6wNj88tyOdw4oag=",
+        "owner": "openclaw",
+        "repo": "homebrew-tap",
+        "rev": "df4166929af00460b24aa7adbfd295594c1915aa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "openclaw",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "plasma-manager-nixos-unstable": {
       "inputs": {
         "home-manager": [
@@ -584,6 +600,7 @@
         "nixvim-nixos-unstable": "nixvim-nixos-unstable",
         "nur-darwin-unstable": "nur-darwin-unstable",
         "nur-nixos-unstable": "nur-nixos-unstable",
+        "openclaw-homebrew-tap": "openclaw-homebrew-tap",
         "plasma-manager-nixos-unstable": "plasma-manager-nixos-unstable",
         "podservice": "podservice",
         "pomdtr-homebrew-tap": "pomdtr-homebrew-tap",

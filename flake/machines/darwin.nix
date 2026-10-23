@@ -92,6 +92,7 @@
               "antoniorodr/homebrew-memo" = inputs.antoniorodr-homebrew-tap;
               "xwmx/homebrew-taps" = inputs.xwmx-homebrew-tap;
               "muxy-app/homebrew-tap" = inputs.muxy-homebrew-tap;
+              "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
             };
             mutableTaps = false;
             # Third-party taps above are pinned via flake inputs (mutableTaps
@@ -103,6 +104,7 @@
               "antoniorodr/memo"
               "xwmx/taps"
               "muxy-app/tap"
+              "openclaw/tap"
             ];
           };
         }
@@ -198,6 +200,7 @@
               "antoniorodr/homebrew-memo" = inputs.antoniorodr-homebrew-tap;
               "xwmx/homebrew-taps" = inputs.xwmx-homebrew-tap;
               "muxy-app/homebrew-tap" = inputs.muxy-homebrew-tap;
+              "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
             };
             mutableTaps = false;
             trust.taps = [
@@ -206,6 +209,7 @@
               "antoniorodr/memo"
               "xwmx/taps"
               "muxy-app/tap"
+              "openclaw/tap"
             ];
           };
         }
@@ -267,6 +271,7 @@
               "antoniorodr/homebrew-memo" = inputs.antoniorodr-homebrew-tap;
               "xwmx/homebrew-taps" = inputs.xwmx-homebrew-tap;
               "muxy-app/homebrew-tap" = inputs.muxy-homebrew-tap;
+              "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
             };
             mutableTaps = false;
             trust.taps = [
@@ -275,6 +280,7 @@
               "antoniorodr/memo"
               "xwmx/taps"
               "muxy-app/tap"
+              "openclaw/tap"
             ];
           };
         }

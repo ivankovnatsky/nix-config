@@ -84,6 +84,11 @@
       flake = false;
     };
 
+    openclaw-homebrew-tap = {
+      url = "github:openclaw/homebrew-tap";
+      flake = false;
+    };
+
     nur-nixos-unstable = {
       url = "github:nix-community/NUR/main";
       inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";
