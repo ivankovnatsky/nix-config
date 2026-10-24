@@ -10,8 +10,7 @@ let
   musicDir = "/storage/data/music";
 in
 {
-  # ivan owns the tree so rclone can set mtimes; setgid `media` lets lidarr
-  # write imports. `Z` recursively chowns the existing tree (still owned by
+  # ivan owns the tree so rclone can set mtimes. `Z` recursively chowns the existing tree (still owned by
   # navidrome from the launchd-era migration); mode `-` leaves modes intact.
   systemd.tmpfiles.rules = [
     "d ${musicDir} 2775 ivan media -"

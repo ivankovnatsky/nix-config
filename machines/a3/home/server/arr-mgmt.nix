@@ -16,9 +16,6 @@ in
   sops.secrets.arr-prowlarr-api-key = {
     key = "arr/prowlarr/apiKey";
   };
-  sops.secrets.arr-lidarr-api-key = {
-    key = "arr/lidarr/apiKey";
-  };
   sops.secrets.arr-transmission-username = {
     key = "transmission/username";
   };
@@ -34,28 +31,6 @@ in
 
   local.services.arr-mgmt = {
     enable = true;
-
-    lidarr = {
-      enable = true;
-      baseUrl = "http://127.0.0.1:8686";
-      apiKeyFile = config.sops.secrets.arr-lidarr-api-key.path;
-      bindAddress = "*";
-      downloadClients = [
-        {
-          name = "Transmission";
-          host = "127.0.0.1";
-          port = 9091;
-          useSsl = false;
-          urlBase = "/transmission/";
-          usernameFile = config.sops.secrets.arr-transmission-username.path;
-          passwordFile = config.sops.secrets.arr-transmission-password.path;
-          category = "lidarr";
-        }
-      ];
-      rootFolders = [
-        "/storage/data/music"
-      ];
-    };
 
     radarr = {
       enable = true;
@@ -129,20 +104,6 @@ in
         }
       ];
       applications = [
-        {
-          name = "Lidarr";
-          baseUrl = "http://127.0.0.1:8686";
-          apiKeyFile = config.sops.secrets.arr-lidarr-api-key.path;
-          prowlarrUrl = "http://127.0.0.1:9696";
-          syncLevel = "fullSync";
-          syncCategories = [
-            3000 # Audio
-            3010 # Audio/MP3
-            3020 # Audio/Video
-            3030 # Audio/Audiobook
-            3040 # Audio/Lossless
-          ];
-        }
         {
           name = "Radarr";
           baseUrl = "http://127.0.0.1:7878";

@@ -126,7 +126,6 @@ let
       (a3Tcp "stubby" "${a3Ip}:5453")
       (a3Http "immich" "http://${a3Ip}:2283")
       (a3Http "jellyfin" "http://${a3Ip}:8096")
-      (a3Http "lidarr" "http://${a3Ip}:8686")
       (a3Http "navidrome" "http://${a3Ip}:4533")
       (a3Http "ollama" "http://${a3Ip}:11434")
       (a3Http "open-webui" "http://${a3Ip}:8091")

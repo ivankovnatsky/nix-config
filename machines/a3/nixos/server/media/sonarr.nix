@@ -21,7 +21,7 @@ in
 
   systemd.services.sonarr = {
     # Default UMask=0022 blocks group write; cross-arr handoff needs 0002
-    # so radarr/lidarr (also in `media`) can rewrite/delete files sonarr
+    # so radarr (also in `media`) can rewrite/delete files sonarr
     # imports from the shared downloads dir.
     serviceConfig.UMask = lib.mkForce "0002";
     # Service won't start until /storage is mounted. tmpfiles ordering

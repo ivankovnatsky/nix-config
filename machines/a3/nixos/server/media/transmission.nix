@@ -5,7 +5,7 @@
 #   * NixOS upstream `services.transmission` (systemd) instead of launchd.
 #   * Storage rooted at /storage/data (LUKS-backed ext4) instead of
 #     /Volumes/Storage/Data.
-#   * Shared `media` group so sonarr/radarr/lidarr can read/write downloads.
+#   * Shared `media` group so sonarr/radarr can read/write downloads.
 #   * Credentials are rendered into a sops template (already the pattern on a3,
 #     see machines/a3/nixos/server/beszel.nix). Upstream's prestart merges that
 #     JSON onto settings.json via `jq --slurp add`.
