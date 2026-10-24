@@ -66,6 +66,7 @@
     ./packages-darwin.nix
     ./packages-local.nix
     ./packages.nix
+    ./pi.nix
     ./settings-daemon.nix
     ./sops.nix
     ./tmux.nix
