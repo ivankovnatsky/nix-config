@@ -1,6 +1,7 @@
 let
   pinnedPaths = [
     "Library/Mobile Documents/iCloud~md~obsidian"
+    "Library/Mobile Documents/com~apple~CloudDocs/Data/Infra"
   ];
   pathArgs = builtins.concatStringsSep " " (map (p: ''"$HOME/${p}"'') pinnedPaths);
 in
