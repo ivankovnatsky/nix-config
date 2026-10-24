@@ -275,6 +275,13 @@ def _sync_applications(client: ProwlarrClient, desired_apps: list, dry_run: bool
     current_apps = {app["name"]: app for app in client.list_applications()}
     desired_apps_map = {app["name"]: app for app in desired_apps}
 
+    # Delete applications not in desired config
+    for name, current in current_apps.items():
+        if name not in desired_apps_map:
+            click.echo(f"  DELETE: {name} (not in config)", err=True)
+            if not dry_run:
+                client.delete_application(current["id"])
+
     for name, desired in desired_apps_map.items():
         if name in current_apps:
             current = current_apps[name]
