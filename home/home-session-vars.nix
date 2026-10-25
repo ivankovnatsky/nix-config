@@ -5,5 +5,6 @@
     EDITOR = config.flags.editor;
     VISUAL = config.flags.editor;
     LESS = "-R";
+    AUTOSSH_PORT = "0";
   };
 }
