@@ -193,7 +193,7 @@
                   "applications:org.kde.krdc.desktop"
                   "applications:steam.desktop"
                   "applications:velocidrone.desktop"
-                  "applications:obsidian.desktop"
+                  "applications:md.obsidian.Obsidian.desktop"
                   "applications:com.bitwarden.desktop.desktop"
                   "applications:systemsettings.desktop"
                 ];
