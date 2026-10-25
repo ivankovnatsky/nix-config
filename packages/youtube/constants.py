@@ -31,3 +31,34 @@ DELETE_COST = 50
 
 # mostPopular stops paging after 200 results.
 CHART_LIMIT = 200
+
+# Category IDs are stable across regions; Google has no static table, only the API.
+CATEGORY_DOCS_URL = "https://developers.google.com/youtube/v3/docs/videoCategories/list"
+CATEGORIES = {
+    "film": "1",
+    "autos": "2",
+    "music": "10",
+    "pets": "15",
+    "sports": "17",
+    "travel": "19",
+    "gaming": "20",
+    "people": "22",
+    "comedy": "23",
+    "entertainment": "24",
+    "news": "25",
+    "howto": "26",
+    "education": "27",
+    "science": "28",
+    "nonprofits": "29",
+}
+CATEGORY_ALIASES = {
+    "blogs": "people",
+    "politics": "news",
+    "style": "howto",
+    "tech": "science",
+    "animation": "film",
+    "vehicles": "autos",
+    "animals": "pets",
+    "activism": "nonprofits",
+}
+CATEGORY_NAMES = {v: k for k, v in CATEGORIES.items()}

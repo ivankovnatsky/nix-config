@@ -18,6 +18,9 @@ from commands import (
     cmd_video,
 )
 from constants import (
+    CATEGORIES,
+    CATEGORY_ALIASES,
+    CATEGORY_DOCS_URL,
     CHART_LIMIT,
     DEFAULT_API_KEY_PATH,
     DEFAULT_CLIENT_SECRET_PATH,
@@ -61,6 +64,22 @@ _region = click.option(
     callback=lambda ctx, param, value: value.upper() if value else value,
     help="ISO 3166-1 alpha-2 region code",
 )
+
+
+def _resolve_category(ctx, param, value):
+    """Map a category name, alias or numeric ID to its numeric ID."""
+    if not value:
+        return value
+    key = value.strip().lower()
+    if key.isdigit():
+        return key
+    key = CATEGORY_ALIASES.get(key, key)
+    if key in CATEGORIES:
+        return CATEGORIES[key]
+    raise click.BadParameter(
+        f"unknown category {value!r}; use one of {', '.join(CATEGORIES)} "
+        f"or a numeric ID ({CATEGORY_DOCS_URL})"
+    )
 
 
 @click.group(context_settings={"help_option_names": ["-h", "--help"]})
@@ -121,7 +140,10 @@ def auth_status(creds):
 @main.command("trending")
 @_region
 @click.option(
-    "--category", default=None, help="Video category ID (see `youtube categories`)"
+    "--category",
+    default=None,
+    callback=_resolve_category,
+    help=f"Category name or ID: {', '.join(CATEGORIES)} (see `youtube categories`)",
 )
 @click.option(
     "--limit",
@@ -151,7 +173,11 @@ def trending(creds, region, category, limit, save_dir, output_format):
 @_output_format("table", "json")
 @click.pass_obj
 def categories(creds, region, lang, output_format):
-    """List video category IDs available in a region."""
+    """List video category IDs and the names `--category` accepts.
+
+    IDs come from videoCategories.list:
+    https://developers.google.com/youtube/v3/docs/videoCategories/list
+    """
     cmd_categories(creds, region, lang, output_format)
 
 

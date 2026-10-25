@@ -7,7 +7,13 @@ import os
 import click
 from auth import consent_flow, read_secret_file
 from client import QuotaExceeded
-from constants import DAILY_QUOTA, DELETE_COST, READ_SCOPE, WRITE_SCOPE
+from constants import (
+    CATEGORY_NAMES,
+    DAILY_QUOTA,
+    DELETE_COST,
+    READ_SCOPE,
+    WRITE_SCOPE,
+)
 from display import (
     cell,
     count,
@@ -79,7 +85,8 @@ def cmd_trending(creds, region, category, limit, save_dir, output_format):
         raise click.ClickException(f"no popular videos returned for {region}")
 
     today = dt.date.today().isoformat()
-    scope = f"category {category}" if category else "all categories"
+    name = CATEGORY_NAMES.get(category, category)
+    scope = f"category {name}" if category else "all categories"
     heading = f"YouTube trending — {region}"
     summary = f"Fetched {today} — top **{len(rows)}** videos, {scope}."
     print_videos(rows, output_format, heading, summary)
@@ -87,7 +94,7 @@ def cmd_trending(creds, region, category, limit, save_dir, output_format):
     if save_dir:
         target = os.path.join(os.path.expanduser(save_dir), region)
         os.makedirs(target, exist_ok=True)
-        stem = os.path.join(target, f"{today}-{category}" if category else today)
+        stem = os.path.join(target, f"{today}-{name}" if category else today)
         _write(f"{stem}.md", video_markdown(rows, heading, summary))
         _write(f"{stem}.json", json.dumps(rows, indent=2, ensure_ascii=False) + "\n")
         click.echo(f"Saved {stem}.md and {stem}.json", err=True)
@@ -102,15 +109,20 @@ def cmd_categories(creds, region, lang, output_format):
     except QuotaExceeded:
         raise _quota_exhausted()
     rows = [
-        {"id": item["id"], "title": item["snippet"]["title"]}
+        {
+            "id": item["id"],
+            "name": CATEGORY_NAMES.get(item["id"], ""),
+            "title": item["snippet"]["title"],
+        }
         for item in items.get("items", [])
         if item["snippet"].get("assignable")
     ]
     if output_format == "json":
         print_json(rows)
         return
+    click.echo(f"{'ID':>3}  {'NAME':<14}  TITLE")
     for row in rows:
-        click.echo(f"{row['id']:>3}  {row['title']}")
+        click.echo(f"{row['id']:>3}  {row['name']:<14}  {row['title']}")
 
 
 def cmd_search(creds, query, kind, region, order, limit, output_format):
