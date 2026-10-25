@@ -85,6 +85,23 @@ let
       doCheck = false;
     });
 
+    # posthog is marked broken with mcp >= 2, breaking open-webui on a3; drop
+    # once NixOS/nixpkgs#578265 lands.
+    pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+      (_pyfinal: pyprev: {
+        posthog = pyprev.posthog.overridePythonAttrs (old: {
+          disabledTests = (old.disabledTests or [ ]) ++ [
+            "test_prepare_tool_result_delivers_into_call_tool_result_models"
+            "test_langchain_privacy_mode_sends_no_content_or_exception_event"
+            "test_capture_from_worker_thread_wakes_loop_bound_queue"
+          ];
+          meta = old.meta // {
+            broken = false;
+          };
+        });
+      })
+    ];
+
     # jeepney 0.9 in nixpkgs has issues breaking pass-import → pass and
     # secretstorage chains on darwin:
     #   1. installCheckPhase calls dbus-run-session, which cannot start on
