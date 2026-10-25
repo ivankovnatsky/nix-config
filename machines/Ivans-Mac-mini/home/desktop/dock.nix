@@ -53,6 +53,10 @@ in
         path = "${homePath}/Downloads/";
         section = "others";
       }
+      {
+        path = "${homePath}/Screenshots/";
+        section = "others";
+      }
     ];
   };
 }
