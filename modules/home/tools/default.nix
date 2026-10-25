@@ -70,13 +70,12 @@ in
 
     goPath = mkOption {
       type = types.str;
-      readOnly = true;
       default = "${cfg.toolsPrefix}/.go";
       defaultText = literalExpression ''"$\{toolsPrefix}/.go"'';
       description = ''
-        GOPATH for this user, derived from `toolsPrefix`. Always dotted
-        `.go` across machines. Consumed by both this module (for `go
-        install` binaries) and `home/go.nix` (for `GOPATH`).
+        GOPATH for this user, defaulting to `.go` under `toolsPrefix`.
+        Consumed by both this module (for `go install` binaries) and
+        `home/go.nix` (for `GOPATH`).
       '';
     };
 

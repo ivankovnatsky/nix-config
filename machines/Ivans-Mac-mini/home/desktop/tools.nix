@@ -5,6 +5,7 @@
   local.tools = {
     enable = true;
     toolsPrefix = config.flags.homeWorkPath;
+    goPath = "${config.flags.externalStoragePath}/.go";
 
     settings = {
       npm.packages = {
