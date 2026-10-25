@@ -32,6 +32,7 @@
     unixtools.ifconfig
     backup-system
     subs
+    autossh
     bat
     bubblewrap
     cargo
