@@ -101,12 +101,15 @@ in
       '';
     };
 
-    packages = with pkgs; [
-      git-extras
-      ghq
-      git-crypt
-      git-filter-repo
-    ];
+    packages = lib.optionals (!config.flags.preferHomebrew) (
+      with pkgs;
+      [
+        git-extras
+        ghq
+        git-crypt
+        git-filter-repo
+      ]
+    );
 
     # Git started to read global config and opens up osxkeychain windows first by
     # default, I've tried using override, but that re-builds the package, that's

@@ -6,7 +6,7 @@
 }:
 
 {
-  home.packages = [ pkgs.ghorg ];
+  home.packages = lib.optionals (!config.flags.preferHomebrew) [ pkgs.ghorg ];
 
   # https://github.com/gabrie30/ghorg/blob/master/sample-conf.yaml
   sops.templates."ghorg-conf.yaml".content = ''

@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   # Why lsd and not eza? Because lsd accepts arguments like `-t` which I could
@@ -6,7 +11,7 @@
   # command.
   # https://github.com/lsd-rs/lsd
   # https://github.com/lsd-rs/lsd/blob/master/README.md#config-file-content
-  home.packages = with pkgs; [ lsd ];
+  home.packages = lib.optionals (!config.flags.preferHomebrew) [ pkgs.lsd ];
   home.file = {
     ".config/lsd/config.yaml".text = ''
       color:

@@ -1,6 +1,11 @@
-{ pkgs, ... }:
 {
-  home.packages = [
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  home.packages = lib.optionals (!config.flags.preferHomebrew) [
     pkgs.ranger
     pkgs.ffmpegthumbnailer
   ];

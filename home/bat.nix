@@ -1,6 +1,14 @@
-{ pkgs, lib, ... }:
 {
-  home.packages = [ pkgs.bat ];
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+let
+  bat = if config.flags.preferHomebrew then "/opt/homebrew/bin/bat" else "${pkgs.bat}/bin/bat";
+in
+{
+  home.packages = lib.optionals (!config.flags.preferHomebrew) [ pkgs.bat ];
 
   # Manual configuration file for bat
   home.file.".config/bat/config".text = ''
@@ -12,7 +20,7 @@
   '';
 
   home.activation.batCacheClear = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    if ${pkgs.bat}/bin/bat --list-themes 2>&1 | grep -q "bat cache --clear"; then
+    if ${bat} --list-themes 2>&1 | grep -q "bat cache --clear"; then
       run rm -rf "$HOME/.cache/bat"
     fi
   '';

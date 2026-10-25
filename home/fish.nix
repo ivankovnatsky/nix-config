@@ -14,7 +14,7 @@ in
 {
   home.packages = with pkgs; [
     # Install grc only when config.flags.enableFishShell = true
-    (lib.mkIf config.flags.enableFishShell grc)
+    (lib.mkIf (config.flags.enableFishShell && !config.flags.preferHomebrew) grc)
   ];
 
   # https://github.com/nix-community/home-manager/blob/master/modules/programs/fish.nix

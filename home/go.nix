@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -21,10 +22,13 @@
 
   home.sessionPath = [ "${config.local.tools.goPath}/bin" ];
 
-  home.packages = with pkgs; [
-    gopls
-    go-tools
-    golangci-lint
-    delve
-  ];
+  home.packages = lib.optionals (!config.flags.preferHomebrew) (
+    with pkgs;
+    [
+      gopls
+      go-tools
+      golangci-lint
+      delve
+    ]
+  );
 }

@@ -6,14 +6,17 @@
 
 let
   inherit (pkgs.stdenv.targetPlatform) isDarwin isLinux;
+  inherit (config.flags) preferHomebrew;
 
   syncthingHomeDir =
     if isDarwin then "~/Library/Application\\ Support/Syncthing" else "~/.config/syncthing";
 
   commonShellAliases = {
     # TODO: add function nix-prefetch-url $url | xargs nix hash to-sri --type sha256
-    g = "${pkgs.git}/bin/git";
-    erd = "${pkgs.erdtree}/bin/erd --color auto --human -L 1 --layout inverted --icons --long --hidden";
+    g = if preferHomebrew then "git" else "${pkgs.git}/bin/git";
+    erd = "${
+      if preferHomebrew then "erd" else "${pkgs.erdtree}/bin/erd"
+    } --color auto --human -L 1 --layout inverted --icons --long --hidden";
     # Let's not use GNU Coreutils mkdir for now.
     mkdir = "mkdir -p";
     less = "less -RS";
