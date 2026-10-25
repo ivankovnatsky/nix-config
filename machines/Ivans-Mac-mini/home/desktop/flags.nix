@@ -8,6 +8,7 @@
   inventory.machineLocalAddress = "127.0.0.1";
   flags = {
     enableFishShell = true;
+    preferHomebrew = true;
     purpose = "home";
     editor = "nvim";
     hotkeys = {
