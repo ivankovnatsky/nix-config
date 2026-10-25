@@ -51,6 +51,10 @@ in
       # BindReadOnlyPaths.
       FFmpegPath = "${pkgs.ffmpeg}/bin/ffmpeg";
       Scanner.Schedule = "@every 15m";
+      # Module defaults Plugins.Folder to <package>/share/plugins, which does
+      # not exist without withPlugins; navidrome then tries to mkdir it in the
+      # read-only store and exits.
+      Plugins.Enabled = false;
     };
   };
 
