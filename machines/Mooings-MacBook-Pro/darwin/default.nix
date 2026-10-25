@@ -32,7 +32,7 @@
     ../../.mooing/darwin/login-items.nix
     ../../.mooing/darwin/nextdns
     ../../.mooing/darwin/rbw.nix
-    ../../.mooing/darwin/screenshots.nix
+    ../../../darwin/screenshots.nix
     ./users.nix
   ];
 }
