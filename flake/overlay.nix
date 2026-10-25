@@ -10,6 +10,9 @@ let
     gwq = {
       inherit (masterOverlays.nixpkgs-nixos-master) go_1_26;
     };
+    open-webui = {
+      inherit (prev) open-webui;
+    };
   };
 
   autoOverlays = builtins.foldl' (
