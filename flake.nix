@@ -39,9 +39,17 @@
       inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";
     };
 
+    # nix-homebrew pins brew 7.0.4, which can't parse homebrew-core's
+    # `resource "...", :test` (crashes with "undefined method 'new' for Symbol").
+    brew-src = {
+      url = "github:Homebrew/brew/7.0.10";
+      flake = false;
+    };
+
     # https://github.com/zhaofengli/nix-homebrew
     nix-homebrew = {
       url = "github:zhaofengli/nix-homebrew";
+      inputs.brew-src.follows = "brew-src";
     };
 
     homebrew-core = {
