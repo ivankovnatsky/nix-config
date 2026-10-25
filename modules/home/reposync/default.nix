@@ -256,7 +256,7 @@ in
     # Default config for running `reposync` by hand.
     xdg.configFile."reposync/config.json".source = configJson;
 
-    local.launchd.services.reposync = mkIf pkgs.stdenv.isDarwin {
+    local.launchd.services.reposync = mkIf pkgs.stdenv.hostPlatform.isDarwin {
       enable = true;
       keepAlive = false;
       inherit (cfg) runAtLoad;
@@ -273,7 +273,7 @@ in
     # On NixOS, sops-nix is a system unit rendered in stage-2 boot (long before
     # any user unit starts), so secrets are already present and no user-level
     # dependency on it is needed or possible. We only order on the network.
-    systemd.user.services.reposync = mkIf pkgs.stdenv.isLinux {
+    systemd.user.services.reposync = mkIf pkgs.stdenv.hostPlatform.isLinux {
       Unit = {
         Description = "Sync git repositories";
         After = [ "network-online.target" ];
@@ -285,7 +285,7 @@ in
       };
     };
 
-    systemd.user.timers.reposync = mkIf pkgs.stdenv.isLinux {
+    systemd.user.timers.reposync = mkIf pkgs.stdenv.hostPlatform.isLinux {
       Unit.Description = "Run reposync periodically";
       Timer = {
         OnBootSec = "1min";

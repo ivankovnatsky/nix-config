@@ -745,7 +745,7 @@ in
     ));
 
     # Shared sync script used by both launchd (Darwin) and systemd (Linux)
-    local.launchd.services.arr-mgmt = mkIf pkgs.stdenv.isDarwin {
+    local.launchd.services.arr-mgmt = mkIf pkgs.stdenv.hostPlatform.isDarwin {
       enable = true;
       keepAlive = false;
       runAtLoad = true;
@@ -753,7 +753,7 @@ in
       command = "${syncScript}";
     };
 
-    systemd.user.services.arr-mgmt = mkIf pkgs.stdenv.isLinux {
+    systemd.user.services.arr-mgmt = mkIf pkgs.stdenv.hostPlatform.isLinux {
       Unit = {
         Description = "Declarative *arr stack configuration sync";
         After = [

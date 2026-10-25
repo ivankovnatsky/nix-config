@@ -99,7 +99,7 @@ in
       };
     })
 
-    (mkIf (cfg.digest.enable && pkgs.stdenv.isDarwin) {
+    (mkIf (cfg.digest.enable && pkgs.stdenv.hostPlatform.isDarwin) {
       local.launchd.services.notifications-digest = {
         enable = true;
         keepAlive = false;
@@ -119,7 +119,7 @@ in
       };
     })
 
-    (mkIf (cfg.digest.enable && pkgs.stdenv.isLinux) {
+    (mkIf (cfg.digest.enable && pkgs.stdenv.hostPlatform.isLinux) {
       systemd.user.services.notifications-digest = {
         Unit.Description = "Flush the shared notification digest to Discord";
         Service = {

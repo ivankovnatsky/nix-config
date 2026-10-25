@@ -99,19 +99,19 @@ in
       name: sync: lib.nameValuePair ".unison/${name}.prf" { text = mkProfile name sync; }
     ) cfg.syncs;
 
-    local.launchd.services = lib.mkIf pkgs.stdenv.isDarwin (
+    local.launchd.services = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
       lib.mapAttrs' (
         name: sync: lib.nameValuePair "unison-${name}" (mkLaunchdService name sync)
       ) cfg.syncs
     );
 
-    systemd.user.services = lib.mkIf pkgs.stdenv.isLinux (
+    systemd.user.services = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (
       lib.mapAttrs' (
         name: sync: lib.nameValuePair "unison-${name}" (mkSystemdService name sync)
       ) cfg.syncs
     );
 
-    systemd.user.timers = lib.mkIf pkgs.stdenv.isLinux (
+    systemd.user.timers = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (
       lib.mapAttrs' (name: sync: lib.nameValuePair "unison-${name}" (mkSystemdTimer name sync)) cfg.syncs
     );
   };

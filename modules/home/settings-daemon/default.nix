@@ -76,7 +76,7 @@ in
       home.packages = [ settingsPackage ];
     }
 
-    (mkIf pkgs.stdenv.isDarwin {
+    (mkIf pkgs.stdenv.hostPlatform.isDarwin {
       local.launchd.services.settings-daemon = {
         enable = true;
         command = daemonCommand;
@@ -86,7 +86,7 @@ in
       };
     })
 
-    (mkIf pkgs.stdenv.isLinux {
+    (mkIf pkgs.stdenv.hostPlatform.isLinux {
       systemd.user.services.settings-daemon = {
         Unit = {
           Description = "Settings daemon (autovolume, etc.)";

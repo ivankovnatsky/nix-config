@@ -151,7 +151,7 @@ in
           run ln -sf ${config.sops.templates."himalaya-config.toml".path} "${himalayaConfig}"
         '';
 
-    local.launchd.services = mkIf pkgs.stdenv.isDarwin {
+    local.launchd.services = mkIf pkgs.stdenv.hostPlatform.isDarwin {
       mbsync-icloud = {
         enable = true;
         command = "${pkgs.isync}/bin/mbsync -a";
@@ -166,7 +166,7 @@ in
       };
     };
 
-    systemd.user.services = mkIf pkgs.stdenv.isLinux {
+    systemd.user.services = mkIf pkgs.stdenv.hostPlatform.isLinux {
       mbsync-icloud = {
         Unit = {
           Description = "mbsync iCloud sync";
@@ -180,7 +180,7 @@ in
       };
     };
 
-    systemd.user.timers = mkIf pkgs.stdenv.isLinux {
+    systemd.user.timers = mkIf pkgs.stdenv.hostPlatform.isLinux {
       mbsync-icloud = {
         Unit.Description = "mbsync iCloud sync timer";
         Timer = {

@@ -168,14 +168,14 @@ in
       }
     ];
 
-    local.launchd.services.jellyfin-mgmt = mkIf pkgs.stdenv.isDarwin {
+    local.launchd.services.jellyfin-mgmt = mkIf pkgs.stdenv.hostPlatform.isDarwin {
       enable = true;
       keepAlive = false;
       runAtLoad = true;
       command = "${syncScript}";
     };
 
-    systemd.user.services.jellyfin-mgmt = mkIf pkgs.stdenv.isLinux {
+    systemd.user.services.jellyfin-mgmt = mkIf pkgs.stdenv.hostPlatform.isLinux {
       Unit = {
         Description = "Declarative Jellyfin configuration sync";
         After = [

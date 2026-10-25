@@ -119,7 +119,7 @@ in
       }
     ];
 
-    local.launchd.services.beszel-mgmt = mkIf pkgs.stdenv.isDarwin {
+    local.launchd.services.beszel-mgmt = mkIf pkgs.stdenv.hostPlatform.isDarwin {
       enable = true;
       keepAlive = false;
       runAtLoad = true;
@@ -127,7 +127,7 @@ in
       command = "${syncScript}";
     };
 
-    systemd.user.services.beszel-mgmt = mkIf pkgs.stdenv.isLinux {
+    systemd.user.services.beszel-mgmt = mkIf pkgs.stdenv.hostPlatform.isLinux {
       Unit = {
         Description = "Declarative Beszel systems sync";
         After = [
