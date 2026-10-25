@@ -2,9 +2,6 @@
 
 # mini is the always-on host, so it runs both the serve reporter (the only
 # process holding Anker cloud creds) and its own check against localhost.
-# a3 runs a check against mini over the LAN (machines/a3/nixos/server/anker-monitor.nix).
-# ARMED: mini threshold 25 is below a3's 27 so a3 (the big draw) sheds first
-# while mini's serve is still up; mini is the last to go.
 # Shutdown uses turnoff (osascript System Events) -- no sudo/root, works for the
 # logged-in GUI user. NOTE: the launchd agent needs Automation (TCC) permission
 # to control System Events; the first real shutdown may prompt/deny until granted.
@@ -42,8 +39,8 @@ in
   };
 
   # Reporter: reads SOC of every Anker device on the account over cloud MQTT and
-  # exposes GET /soc on the LAN (0.0.0.0 so a3's check can poll it). The --pn
-  # default (C1000 Gen 2) is the primary the checks shut down on.
+  # exposes GET /soc on the LAN (0.0.0.0 so Gatus can poll it). The --pn
+  # default (C1000 Gen 2) is the primary the check shuts down on.
   local.launchd.services.anker-monitor-serve = {
     enable = true;
     runAtLoad = true;
