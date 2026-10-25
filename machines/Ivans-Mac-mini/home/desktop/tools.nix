@@ -1,6 +1,7 @@
-{ config, ... }:
+{ config, lib, ... }:
 let
   storage = config.flags.externalStoragePath;
+  uvPythonDir = "${storage}/.local/share/uv/python";
 in
 {
   home.sessionVariables.HF_HOME = "${storage}/.cache/huggingface";
@@ -12,6 +13,12 @@ in
   xdg.configFile."uv/uv.toml".text = ''
     link-mode = "copy"
     cache-dir = "${storage}/.cache/uv"
+  '';
+
+  # uv.toml has no setting for this; the env var is the only knob.
+  home.sessionVariables.UV_PYTHON_INSTALL_DIR = uvPythonDir;
+  home.activation.uvPythonInstallDir = lib.hm.dag.entryBetween [ "manageTools" ] [ "writeBoundary" ] ''
+    export UV_PYTHON_INSTALL_DIR=${uvPythonDir}
   '';
 
   home.file.".bunfig.toml".text = ''
