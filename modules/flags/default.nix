@@ -94,6 +94,12 @@ with lib;
       default = "Hack Nerd Font Mono";
     };
 
+    preferHomebrew = mkOption {
+      type = types.bool;
+      description = "Skip Nix packages that the machine installs via Homebrew";
+      default = false;
+    };
+
     enableFishShell = mkOption {
       type = types.bool;
       description = "Enable fish shell";
