@@ -5,7 +5,7 @@ let
 in
 pkgs.writeShellApplication {
   name = "turnoff";
-  runtimeInputs = pkgs.lib.optionals pkgs.stdenv.isLinux [ pkgs.pulseaudio ];
+  runtimeInputs = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.pulseaudio ];
   text = ''
     exec ${settings}/bin/settings turnoff "$@"
   '';

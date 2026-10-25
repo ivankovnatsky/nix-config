@@ -9,7 +9,7 @@ let
 in
 pkgs.writeShellApplication {
   name = "settings";
-  runtimeInputs = pkgs.lib.optionals pkgs.stdenv.isLinux [ pkgs.pulseaudio ];
+  runtimeInputs = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.pulseaudio ];
   text = ''
     exec ${python}/bin/python ${src}/settings.py "$@"
   '';
