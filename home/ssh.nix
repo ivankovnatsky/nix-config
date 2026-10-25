@@ -10,6 +10,8 @@
     enableDefaultConfig = false;
     settings."*" = {
       StrictHostKeyChecking = "accept-new";
+      ServerAliveInterval = 30;
+      ServerAliveCountMax = 3;
     };
   };
 
