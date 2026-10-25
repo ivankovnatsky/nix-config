@@ -185,10 +185,6 @@
 
 	# Logging for ACME and DNS services
 	log {
-		output file @logPathPrefix@/caddy/acme-sync.log {
-			roll_size 10MB
-			roll_keep 5
-		}
 		output file @logPathPrefix@/caddy/dns.log {
 			roll_size 10MB
 			roll_keep 5
