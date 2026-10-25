@@ -20,11 +20,7 @@
         };
       };
 
-      # Enable systemd in initrd for better TPM2 support
-      systemd = {
-        enable = true;
-        emergencyAccess = true; # Allow emergency login if needed
-      };
+      systemd.emergencyAccess = true; # Allow emergency login if needed
     };
   };
 }
