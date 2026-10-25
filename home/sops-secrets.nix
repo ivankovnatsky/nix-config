@@ -70,4 +70,8 @@
   sops.secrets.weather-id = {
     key = "weather/id";
   };
+
+  sops.secrets.youtube-client-secret = {
+    key = "youtube/clientSecret";
+  };
 }
