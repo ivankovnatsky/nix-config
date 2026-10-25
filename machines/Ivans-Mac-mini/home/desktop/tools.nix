@@ -13,6 +13,7 @@ in
   xdg.configFile."uv/uv.toml".text = ''
     link-mode = "copy"
     cache-dir = "${storage}/.cache/uv"
+    python-preference = "only-managed"
   '';
 
   # uv.toml has no setting for this; the env var is the only knob.
