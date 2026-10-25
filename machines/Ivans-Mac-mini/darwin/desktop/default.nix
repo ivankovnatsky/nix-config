@@ -5,6 +5,7 @@
     ../../../../darwin/flags.nix
     ../../../../darwin/fonts.nix
     ../../../../darwin/no-dock-restart.nix
+    ../../../../darwin/screenshots.nix
     ../../../../darwin/security.nix
     ../../../../darwin/shell.nix
     ../../../../darwin/sudo.nix
