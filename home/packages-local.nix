@@ -46,5 +46,6 @@
     tmux-attach
     torrent-dl
     turnoff
+    youtube
   ];
 }
