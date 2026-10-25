@@ -1,11 +1,31 @@
 { config, ... }:
+let
+  storage = config.flags.externalStoragePath;
+in
 {
-  home.sessionVariables.HF_HOME = "${config.flags.externalStoragePath}/.cache/huggingface";
+  home.sessionVariables.HF_HOME = "${storage}/.cache/huggingface";
+
+  programs.go.env.GOCACHE = "${storage}/.cache/go-build";
+
+  # Config files rather than env vars so `tools deploy` during activation
+  # (no shell rc) uses the same locations.
+  xdg.configFile."uv/uv.toml".text = ''
+    link-mode = "copy"
+    cache-dir = "${storage}/.cache/uv"
+  '';
+
+  home.file.".bunfig.toml".text = ''
+    [install]
+    globalDir = "${storage}/.bun/install/global"
+    globalBinDir = "${storage}/.bun/bin"
+
+    [install.cache]
+    dir = "${storage}/.bun/install/cache"
+  '';
 
   local.tools = {
     enable = true;
-    toolsPrefix = config.flags.homeWorkPath;
-    goPath = "${config.flags.externalStoragePath}/.go";
+    toolsPrefix = storage;
 
     settings = {
       npm.packages = {
@@ -22,6 +42,7 @@
           source = "yt-dlp[default,curl-cffi]";
         };
         "mlx-whisper" = { };
+        "gallery-dl" = { };
       };
 
       go.packages = { };
