@@ -73,6 +73,7 @@
     ../../.mooing/home/gh.nix
     ../../.mooing/home/ghorg.nix
     ../../.mooing/home/git.nix
+    ../../.mooing/home/homebrew-packages.nix
     ../../.mooing/home/man.nix
     ../../.mooing/home/mise.nix
     ../../.mooing/home/nextdns

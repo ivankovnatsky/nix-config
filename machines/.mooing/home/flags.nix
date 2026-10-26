@@ -7,5 +7,6 @@
     hotkeys.browser = lib.mkForce "Firefox Developer Edition";
     # Option + 2 in Hammerspoon.
     hotkeys.terminal = lib.mkForce "Muxy";
+    preferHomebrew = true;
   };
 }

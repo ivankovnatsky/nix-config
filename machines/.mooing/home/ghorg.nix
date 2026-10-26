@@ -1,9 +1,14 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   host = config.sops.placeholder."gh/host";
 in
 {
-  home.packages = [ pkgs.ghorg ];
+  home.packages = lib.optionals (!config.flags.preferHomebrew) [ pkgs.ghorg ];
 
   # https://github.com/gabrie30/ghorg/blob/master/sample-conf.yaml
   # GHE org clones; host from sops (gh.host, declared in gh.nix).
