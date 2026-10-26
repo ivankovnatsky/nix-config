@@ -8,8 +8,8 @@ let
 in
 {
   # Agent Skills, copied by tools into the shared ~/.agents/skills
-  # (Codex, pi) and linked one by one into ~/.claude/skills (Claude Code
-  # doesn't read ~/.agents/skills).
+  # (Codex, pi). Claude Code doesn't read it, so ~/.claude/skills links to
+  # the whole dir; claude.ai synced skills land there as synced/.
   # https://github.com/pulumi/agent-skills, https://github.com/grafana/gcx,
   # https://github.com/openclaw/Peekaboo
   local.tools.settings.skills = {
@@ -32,7 +32,6 @@ in
       };
     };
     targets = [ "${homePath}/.agents/skills" ];
-    linkTargets = [ "${homePath}/.claude/skills" ];
     enable = [
       "pulumi/*"
       "pulumi-maintenance/pulumi-upgrade-provider"
@@ -40,4 +39,11 @@ in
       "peekaboo/peekaboo"
     ];
   };
+
+  local.tools.settings.links = [
+    {
+      source = "${homePath}/.agents/skills";
+      target = "${homePath}/.claude/skills";
+    }
+  ];
 }
