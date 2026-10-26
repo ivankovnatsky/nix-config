@@ -2,12 +2,15 @@
 
 let
   configFile = ./amethyst.yml;
+  # Seconds to wait after the last display change before acting on it.
+  screenSettleDelay = 5;
 in
 {
   home.file.".config/amethyst/amethyst.yml".source = configFile;
 
   # Appended to home/hammerspoon's init.lua: quit Amethyst while an external
-  # display is connected, start it again when only the built-in one is left.
+  # display is connected, restart it when only the built-in one is left (a
+  # running instance keeps the old screen layout and stops tiling).
   home.file.".hammerspoon/init.lua".text = lib.mkAfter ''
     function ext.utils.hasExternalScreen()
       for _, screen in ipairs(hs.screen.allScreens()) do
@@ -19,17 +22,34 @@ in
     end
 
     function ext.app.syncAmethyst()
-      local amethyst = hs.application.get("com.amethyst.Amethyst")
-      if ext.utils.hasExternalScreen() then
+      local bundleID = "com.amethyst.Amethyst"
+      local amethyst = hs.application.get(bundleID)
+      local external = ext.utils.hasExternalScreen()
+      local launch = function()
+        hs.application.launchOrFocusByBundleID(bundleID)
+      end
+      if external then
         if amethyst then
           amethyst:kill()
         end
+      elseif amethyst and ext.cache.amethystHadExternal then
+        amethyst:kill()
+        ext.cache.amethystRelaunchTimer = hs.timer.waitUntil(function()
+          return hs.application.get(bundleID) == nil
+        end, launch, 0.5)
       elseif not amethyst then
-        hs.application.launchOrFocusByBundleID("com.amethyst.Amethyst")
+        launch()
       end
+      ext.cache.amethystHadExternal = external
     end
 
-    ext.watchers.amethystScreens = hs.screen.watcher.new(ext.app.syncAmethyst):start()
+    -- The watcher fires several times while displays change; act once they settle.
+    ext.watchers.amethystScreens = hs.screen.watcher.new(function()
+      if ext.cache.amethystSyncTimer then
+        ext.cache.amethystSyncTimer:stop()
+      end
+      ext.cache.amethystSyncTimer = hs.timer.doAfter(${toString screenSettleDelay}, ext.app.syncAmethyst)
+    end):start()
     ext.app.syncAmethyst()
   '';
 
