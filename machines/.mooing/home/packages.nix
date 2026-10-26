@@ -56,7 +56,6 @@
     doggo
     git-worktree-init
     hadolint
-    kitty-copy
     ldns
     pblock
     vals

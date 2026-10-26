@@ -8,6 +8,6 @@
   # automation breaks across macOS releases and flakes). Consider dropping it
   # or finding a better way.
   system.activationScripts.postActivation.text = ''
-    ${pkgs.settingsctl}/bin/settings fulldiskaccess --enable "kitty,Muxy,sshd-keygen-wrapper,Terminal"
+    ${pkgs.settingsctl}/bin/settings fulldiskaccess --enable "Muxy,sshd-keygen-wrapper,Terminal"
   '';
 }
