@@ -10,6 +10,9 @@ with lib;
 
 let
   cfg = config.local.tools;
+  # Homebrew-provided runtimes when the machine prefers brew over Nix.
+  brewBin = "/opt/homebrew/bin";
+  inherit (config.flags) preferHomebrew;
 
   generatedConfig = {
     paths = {
@@ -21,9 +24,9 @@ let
       goBin = "${cfg.goPath}/bin";
       # Claude CLI always installs to ~/.local/bin (hardcoded in binary, not configurable)
       claudeCli = "${config.home.homeDirectory}/.local/bin/claude";
-      bun = "${pkgs.bun}/bin";
-      uv = "${pkgs.uv}/bin";
-      nodejs = "${pkgs.nodejs}/bin";
+      bun = if preferHomebrew then brewBin else "${pkgs.bun}/bin";
+      uv = if preferHomebrew then brewBin else "${pkgs.uv}/bin";
+      nodejs = if preferHomebrew then brewBin else "${pkgs.nodejs}/bin";
       python = "${pkgs.python313}/bin";
     };
   };
@@ -110,7 +113,7 @@ in
     # actually install (rclone, etc.).
     home.activation.manageTools = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       ${lib.optionalString (lib.elem "go" enabledSections) ''
-        export PATH="${pkgs.go}/bin:${pkgs.git}/bin:$PATH"
+        export PATH="${if preferHomebrew then brewBin else "${pkgs.go}/bin:${pkgs.git}/bin"}:$PATH"
         export CGO_ENABLED=0
       ''}
       ${lib.optionalString (lib.elem "flatpak" enabledSections) ''
