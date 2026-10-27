@@ -11,7 +11,8 @@ nix_gc() {
   #    3   2022-10-04 10:51:55   (current)
   # ```
   nix-env --list-generations
-  sudo nix-env --profile /nix/var/nix/profiles/system --list-generations
+  # sudo drops PAGER; piping skips the pager.
+  sudo nix-env --profile /nix/var/nix/profiles/system --list-generations | cat
 
   nix-collect-garbage -d
   sudo nix-collect-garbage -d
