@@ -6,13 +6,15 @@ let
   gcxSkills = "https://github.com/grafana/gcx";
   peekabooSkills = "https://github.com/openclaw/Peekaboo";
   qmdSkills = "https://github.com/tobi/qmd";
+  obsidianSkills = "https://github.com/kepano/obsidian-skills";
 in
 {
   # Agent Skills, copied by tools into the shared ~/.agents/skills
   # (Codex, pi). Claude Code doesn't read it, so ~/.claude/skills links to
   # the whole dir; claude.ai synced skills land there as synced/.
   # https://github.com/pulumi/agent-skills, https://github.com/grafana/gcx,
-  # https://github.com/openclaw/Peekaboo, https://github.com/tobi/qmd
+  # https://github.com/openclaw/Peekaboo, https://github.com/tobi/qmd,
+  # https://github.com/kepano/obsidian-skills (defuddle CLI via home/tools.nix)
   local.tools.settings.skills = {
     sources = {
       pulumi = {
@@ -35,6 +37,10 @@ in
         url = qmdSkills;
         subdir = "skills";
       };
+      obsidian = {
+        url = obsidianSkills;
+        subdir = "skills";
+      };
     };
     targets = [ "${homePath}/.agents/skills" ];
     enable = [
@@ -43,6 +49,11 @@ in
       "gcx/gcx"
       "peekaboo/peekaboo"
       "qmd/qmd"
+      "obsidian/obsidian-markdown"
+      "obsidian/obsidian-bases"
+      "obsidian/json-canvas"
+      "obsidian/obsidian-cli"
+      "obsidian/defuddle"
     ];
   };
 
