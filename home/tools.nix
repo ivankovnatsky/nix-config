@@ -9,6 +9,7 @@
         "@openai/codex" = { };
         "@steipete/summarize" = { };
         "@tobilu/qmd" = { };
+        "defuddle" = { };
       };
 
       # Python packages via uv tool install
