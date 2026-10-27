@@ -5,13 +5,14 @@ let
   pulumiSkills = "https://github.com/pulumi/agent-skills";
   gcxSkills = "https://github.com/grafana/gcx";
   peekabooSkills = "https://github.com/openclaw/Peekaboo";
+  qmdSkills = "https://github.com/tobi/qmd";
 in
 {
   # Agent Skills, copied by tools into the shared ~/.agents/skills
   # (Codex, pi). Claude Code doesn't read it, so ~/.claude/skills links to
   # the whole dir; claude.ai synced skills land there as synced/.
   # https://github.com/pulumi/agent-skills, https://github.com/grafana/gcx,
-  # https://github.com/openclaw/Peekaboo
+  # https://github.com/openclaw/Peekaboo, https://github.com/tobi/qmd
   local.tools.settings.skills = {
     sources = {
       pulumi = {
@@ -30,6 +31,10 @@ in
         url = peekabooSkills;
         subdir = "skills";
       };
+      qmd = {
+        url = qmdSkills;
+        subdir = "skills";
+      };
     };
     targets = [ "${homePath}/.agents/skills" ];
     enable = [
@@ -37,6 +42,7 @@ in
       "pulumi-maintenance/pulumi-upgrade-provider"
       "gcx/gcx"
       "peekaboo/peekaboo"
+      "qmd/qmd"
     ];
   };
 
