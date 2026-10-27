@@ -21,6 +21,7 @@
     ../../../home/gpg.nix
     ../../../home/gwq.nix
     ../../../home/hammerspoon
+    ../../../home/hammerspoon/defaults.nix
     ../../../home/home-session-vars.nix
     ../../../home/lsd.nix
     ../../../home/mpv.nix
