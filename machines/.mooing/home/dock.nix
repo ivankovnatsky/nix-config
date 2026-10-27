@@ -22,7 +22,6 @@ in
         section = "apps";
       }
 
-      { path = "/System/Applications/Utilities/Terminal.app/"; }
       { path = "/System/Applications/Utilities/Activity Monitor.app/"; }
       { path = "/System/Applications/Passwords.app/"; }
 
