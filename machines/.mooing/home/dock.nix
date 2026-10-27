@@ -13,13 +13,8 @@ in
     dock.username = config.home.username;
     dock.entries = [
       { path = "/System/Applications/Apps.app/"; }
-      { path = "/Applications/Safari.app/"; }
-      { path = "/System/Applications/Messages.app/"; }
       { path = "/System/Applications/Mail.app/"; }
-      { path = "/System/Applications/Photos.app/"; }
       { path = "/System/Applications/Calendar.app/"; }
-      { path = "/System/Applications/Contacts.app/"; }
-      { path = "/System/Applications/App Store.app/"; }
       { path = "/System/Applications/System Settings.app/"; }
 
       {
@@ -43,7 +38,6 @@ in
       { path = "/Applications/Obsidian.app/"; }
       { path = "/Applications/TaskForge.app/"; }
       { path = "/Applications/WhatsApp.app/"; }
-      { path = "/Applications/Signal.app/"; }
       { path = "/Applications/Microsoft Teams.app/"; }
       { path = "/Applications/Microsoft Excel.app/"; }
       { path = "/Applications/Microsoft Word.app/"; }
