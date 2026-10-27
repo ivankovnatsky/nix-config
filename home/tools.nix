@@ -8,6 +8,7 @@
         "@earendil-works/pi-coding-agent" = { };
         "@openai/codex" = { };
         "@steipete/summarize" = { };
+        "@tobilu/qmd" = { };
       };
 
       # Python packages via uv tool install
