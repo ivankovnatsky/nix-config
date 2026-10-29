@@ -24,6 +24,17 @@ let
       screen_mode = "minimal";
       permission_mode = "always-approve";
     };
+    # Written by grok on first run; keep so deploys don't drop them.
+    marketplace = {
+      official_marketplace_auto_installed = true;
+      default_skills_installs_purged = true;
+      sources = [
+        {
+          name = "xAI Official";
+          git = "https://github.com/xai-org/plugin-marketplace.git";
+        }
+      ];
+    };
   };
 
   grokConfigToml = (pkgs.formats.toml { }).generate "grok-config.toml" grokConfig;
