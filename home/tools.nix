@@ -9,6 +9,7 @@
         "@openai/codex" = { };
         "@steipete/summarize" = { };
         "@tobilu/qmd" = { };
+        "@xai-official/grok" = { };
         "defuddle" = { };
       };
 
