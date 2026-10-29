@@ -13,6 +13,7 @@ in
     dock.username = config.home.username;
     dock.entries = [
       { path = "/System/Applications/Apps.app/"; }
+      { path = "/Applications/Safari.app/"; }
       { path = "/System/Applications/Mail.app/"; }
       { path = "/System/Applications/Calendar.app/"; }
       { path = "/System/Applications/System Settings.app/"; }
@@ -32,7 +33,6 @@ in
 
       # Brew casks
       { path = "/Applications/Muxy.app/"; }
-      { path = "/Applications/Safari.app/"; }
       { path = "/Applications/Firefox Developer Edition.app/"; }
       { path = "/Applications/Bitwarden.app/"; }
       { path = "/Applications/Obsidian.app/"; }
