@@ -19,6 +19,11 @@ let
     features = {
       telemetry = false;
     };
+    ui = {
+      # Scrollback-native rendering.
+      screen_mode = "minimal";
+      permission_mode = "always-approve";
+    };
   };
 
   grokConfigToml = (pkgs.formats.toml { }).generate "grok-config.toml" grokConfig;
