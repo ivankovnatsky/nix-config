@@ -35,7 +35,9 @@ in
     keepAlive = false;
     environment.PATH = "${config.local.tools.toolsPrefix}/.npm/bin:${nodeBin}:/usr/bin:/bin";
     preStart = addMissing;
-    command = "/bin/bash -c 'qmd update && qmd embed && qmd cleanup'";
+    # No `qmd cleanup`: on 2.8.3 it permanently drops docs that a run with
+    # the vault path missing marked inactive (tobi/qmd#989).
+    command = "/bin/bash -c 'qmd update && qmd embed'";
 
     extraServiceConfig = {
       StartCalendarInterval = {
