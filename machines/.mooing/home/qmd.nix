@@ -9,7 +9,8 @@ let
   # Same node local.tools installs qmd with; its native modules need it.
   nodeBin = if config.flags.preferHomebrew then "/opt/homebrew/bin" else "${pkgs.nodejs}/bin";
 
-  # Collections to keep indexed: name -> path and context.
+  # Collections to keep indexed: name -> { path; context (optional); }.
+  # Added on first run; qmd update skips unchanged ones.
   collections = {
     notes = {
       path = "${home}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes";
@@ -19,9 +20,11 @@ let
 
   addMissing = lib.concatStringsSep "\n" (
     lib.mapAttrsToList (name: c: ''
-      if ! qmd ls ${name} >/dev/null 2>&1; then
+      if ! qmd collection show ${name} >/dev/null 2>&1; then
         qmd collection add ${lib.escapeShellArg c.path} --name ${name}
-        qmd context add qmd://${name} ${lib.escapeShellArg c.context}
+        ${lib.optionalString (
+          c ? context
+        ) "qmd context add qmd://${name} ${lib.escapeShellArg c.context}"}
       fi
     '') collections
   );
