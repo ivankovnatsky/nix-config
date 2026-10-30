@@ -81,6 +81,7 @@
     ../../.mooing/home/nixvim.nix
     ../../.mooing/home/packages.nix
     ../../.mooing/home/pi.nix
+    ../../.mooing/home/qmd.nix
     ../../.mooing/home/rbw.nix
     ../../.mooing/home/reposync.nix
     # FIXME: nix-config only for now; later consider Discord failure
