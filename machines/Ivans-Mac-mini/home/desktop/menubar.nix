@@ -53,7 +53,7 @@ in
         local inW = (tonumber(st.ac_input_power_total) or tonumber(dev.ac_in_w) or 0)
           + (tonumber(st.dc_input_power_total) or 0)
         local batt = dev.soc <= ${toString lowSoc} and "🪫" or "🔋"
-        local title = string.format("⚡+%dW / %s%d%% / \u{2B06}\u{FE0E} -%dW",
+        local title = string.format("⚡+%dW %s%d%% \u{2B06}\u{FE0E} -%dW",
           math.floor(inW + 0.5), batt, math.floor(dev.soc), math.floor(outW + 0.5))
         if dev.stale then
           title = title .. "*"
