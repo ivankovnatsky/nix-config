@@ -52,7 +52,7 @@ in
         local outW = tonumber(st.output_power_total) or tonumber(dev.ac_w) or 0
         local inW = (tonumber(st.ac_input_power_total) or tonumber(dev.ac_in_w) or 0)
           + (tonumber(st.dc_input_power_total) or 0)
-        local title = string.format("%s%d%% %dW", mark, math.floor(dev.soc), math.floor(outW + 0.5))
+        local title = string.format("%s%d%% / %dW", mark, math.floor(dev.soc), math.floor(outW + 0.5))
         if inW > 0 then
           title = title .. string.format(" +%dW", math.floor(inW + 0.5))
         end
