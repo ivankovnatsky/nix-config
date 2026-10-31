@@ -3,11 +3,13 @@
 Git worktree initialization tool.
 
 Creates or navigates to a git worktree for the specified branch.
-Worktrees are created at ~/Worktrees/<host>/<repo>/<branch-name> (slashes replaced with dashes).
+Worktrees are created at <gwq worktree.basedir>/<host>/<repo>/<branch-name> (slashes replaced
+with dashes), falling back to ~/Worktrees when gwq is not installed.
 """
 
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -17,6 +19,19 @@ import click
 
 DEFAULT_CHAR_LIMIT = 35
 DEFAULT_WORKTREE_ROOT = Path.home() / "Worktrees"
+
+
+def get_worktree_root() -> Path:
+    """Return gwq's worktree.basedir, or ~/Worktrees when gwq is absent."""
+    if shutil.which("gwq") is None:
+        return DEFAULT_WORKTREE_ROOT
+    result = subprocess.run(
+        ["gwq", "config", "get", "worktree.basedir"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return Path(result.stdout.strip()).expanduser()
 
 
 def get_repo_identifier() -> str:
@@ -337,11 +352,12 @@ def main(
         return
 
     repo_id = get_repo_identifier()
+    worktree_root = get_worktree_root()
     dir_name = branch_name.replace("/", "-")
-    worktree_dir = DEFAULT_WORKTREE_ROOT / repo_id / dir_name
+    worktree_dir = worktree_root / repo_id / dir_name
 
     # Fallback: check old slash-separated path for backward compatibility
-    old_worktree_dir = DEFAULT_WORKTREE_ROOT / repo_id / branch_name
+    old_worktree_dir = worktree_root / repo_id / branch_name
     if old_worktree_dir.exists():
         click.echo(str(old_worktree_dir), nl=False)
         return
