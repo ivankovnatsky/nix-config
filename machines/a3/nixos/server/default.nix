@@ -5,7 +5,6 @@
     ./dns.nix
     ./http.nix
     ./immich.nix
-    ./media
     ./networking.nix
     ./nextdns.nix
     ./nixpkgs.nix

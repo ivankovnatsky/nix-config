@@ -1,6 +1,7 @@
 {
   imports = [
     ../../../../darwin/unison.nix
+    ../../../../modules/home/arr-mgmt
     ../../../../modules/home/beszel-mgmt
     ../../../../modules/home/jellyfin-mgmt
     ../../../../modules/home/launchd
@@ -12,6 +13,7 @@
     ./forgejo
     ./gatus.nix
     ./jellyfin
+    ./media
     ./miniserve.nix
     ./navidrome
     ./notifications.nix

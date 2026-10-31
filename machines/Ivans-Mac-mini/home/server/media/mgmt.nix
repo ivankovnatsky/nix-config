@@ -1,12 +1,9 @@
 { config, ... }:
 
 let
-  mediaDir = "/storage/data/media";
+  mediaDir = "${config.flags.externalStoragePath}/Media";
 in
 {
-  # Home-manager sops secrets for the *arr stack on a3. Defined here at the
-  # user level (in addition to the system-level transmission secrets owned by
-  # the transmission user) so the user-systemd arr-mgmt sync can read them.
   sops.secrets.arr-radarr-api-key = {
     key = "arr/radarr/apiKey";
   };
@@ -15,12 +12,6 @@ in
   };
   sops.secrets.arr-prowlarr-api-key = {
     key = "arr/prowlarr/apiKey";
-  };
-  sops.secrets.arr-transmission-username = {
-    key = "transmission/username";
-  };
-  sops.secrets.arr-transmission-password = {
-    key = "transmission/password";
   };
   sops.secrets.arr-toloka-username = {
     key = "arr/indexers/toloka/username";
@@ -44,13 +35,13 @@ in
           port = 9091;
           useSsl = false;
           urlBase = "/transmission/";
-          usernameFile = config.sops.secrets.arr-transmission-username.path;
-          passwordFile = config.sops.secrets.arr-transmission-password.path;
+          usernameFile = config.sops.secrets.transmission-username.path;
+          passwordFile = config.sops.secrets.transmission-password.path;
           category = "radarr";
         }
       ];
       rootFolders = [
-        "${mediaDir}/movies"
+        "${mediaDir}/Movies"
       ];
     };
 
@@ -66,13 +57,13 @@ in
           port = 9091;
           useSsl = false;
           urlBase = "/transmission/";
-          usernameFile = config.sops.secrets.arr-transmission-username.path;
-          passwordFile = config.sops.secrets.arr-transmission-password.path;
+          usernameFile = config.sops.secrets.transmission-username.path;
+          passwordFile = config.sops.secrets.transmission-password.path;
           category = "tv-sonarr";
         }
       ];
       rootFolders = [
-        "${mediaDir}/tv"
+        "${mediaDir}/TV"
       ];
     };
 

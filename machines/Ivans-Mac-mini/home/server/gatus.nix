@@ -119,6 +119,10 @@ let
       (miniTcp "rabbitmq" "127.0.0.1:5672")
       (miniHttp "jellyfin" "http://${miniIp}:8096")
       (miniHttp "navidrome" "http://${miniIp}:4533")
+      (miniHttp "prowlarr" "http://${miniIp}:9696")
+      (miniHttp "radarr" "http://${miniIp}:7878")
+      (miniHttp "sonarr" "http://${miniIp}:8989")
+      ((miniHttp "transmission" "http://${miniIp}:9091") // { conditions = [ "[STATUS] == 401" ]; })
       ((miniHttp "miniserve" "http://${miniIp}:8080") // { conditions = [ "[STATUS] == 401" ]; })
 
       # ---- a3-hosted ----
@@ -130,11 +134,7 @@ let
       (a3Http "immich" "http://${a3Ip}:2283")
       (a3Http "ollama" "http://${a3Ip}:11434")
       (a3Http "open-webui" "http://${a3Ip}:8091")
-      (a3Http "prowlarr" "http://${a3Ip}:9696")
-      (a3Http "radarr" "http://${a3Ip}:7878")
-      (a3Http "sonarr" "http://${a3Ip}:8989")
       (a3Http "syncthing" "http://${a3Ip}:8384")
-      ((a3Http "transmission" "http://${a3Ip}:9091") // { conditions = [ "[STATUS] == 401" ]; })
     ];
   };
 in
