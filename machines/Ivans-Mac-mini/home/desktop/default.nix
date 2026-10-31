@@ -63,6 +63,7 @@
     ../../../../modules/home/tools
     ../../../../modules/inventory
     ../../../../secrets/sops-nix.nix
+    ./menubar.nix
     ./dock.nix
     ./flags.nix
     ./homebrew-packages.nix
