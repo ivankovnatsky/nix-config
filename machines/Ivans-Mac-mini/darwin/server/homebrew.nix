@@ -14,5 +14,8 @@
       "git"
       "tailscale"
     ];
+    casks = [
+      "jellyfin"
+    ];
   };
 }

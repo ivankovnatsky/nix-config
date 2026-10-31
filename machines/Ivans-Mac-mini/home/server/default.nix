@@ -2,6 +2,7 @@
   imports = [
     ../../../../darwin/unison.nix
     ../../../../modules/home/beszel-mgmt
+    ../../../../modules/home/jellyfin-mgmt
     ../../../../modules/home/launchd
     ../../../../modules/home/notifications
     ../../../../modules/home/tools
@@ -10,6 +11,7 @@
     ./beszel.nix
     ./forgejo
     ./gatus.nix
+    ./jellyfin
     ./miniserve.nix
     ./notifications.nix
     ./podservice.nix

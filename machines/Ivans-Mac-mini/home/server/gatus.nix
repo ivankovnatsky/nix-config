@@ -117,6 +117,7 @@ let
       (miniHttp "beszel-hub" "http://${miniIp}:8090")
       (miniHttp "podservice" "http://${miniIp}:8083")
       (miniTcp "rabbitmq" "127.0.0.1:5672")
+      (miniHttp "jellyfin" "http://${miniIp}:8096")
       ((miniHttp "miniserve" "http://${miniIp}:8080") // { conditions = [ "[STATUS] == 401" ]; })
 
       # ---- a3-hosted ----
@@ -126,7 +127,6 @@ let
       (a3Dns "dnsmasq" a3Ip)
       (a3Tcp "stubby" "${a3Ip}:5453")
       (a3Http "immich" "http://${a3Ip}:2283")
-      (a3Http "jellyfin" "http://${a3Ip}:8096")
       (a3Http "navidrome" "http://${a3Ip}:4533")
       (a3Http "ollama" "http://${a3Ip}:11434")
       (a3Http "open-webui" "http://${a3Ip}:8091")

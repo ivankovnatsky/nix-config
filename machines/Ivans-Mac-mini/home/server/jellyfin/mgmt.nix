@@ -1,5 +1,8 @@
 { config, ... }:
 
+let
+  storage = config.flags.externalStoragePath;
+in
 {
   sops.secrets.jellyfin-api-key = {
     key = "jellyfin/apiKey";
@@ -7,27 +10,24 @@
 
   local.services.jellyfin-mgmt = {
     enable = true;
-    baseUrl = "http://127.0.0.1:8096";
+    baseUrl = "http://${config.inventory.machineLocalAddress}:8096";
     apiKeyFile = config.sops.secrets.jellyfin-api-key.path;
-    # Bind to all interfaces: mgmt uses loopback while LAN clients
-    # and Caddy reach the server on a3Ip. Setting this to a single IP would
-    # cause Jellyfin to stop listening on 127.0.0.1 after the first sync.
-    bindAddress = "0.0.0.0";
+    # Becomes LocalNetworkAddresses, which Jellyfin treats as an allow-list:
+    # a single IP would stop it listening on 127.0.0.1 (baseUrl above).
+    bindAddress = config.inventory.machineBindAddress;
 
     libraries = [
       {
         name = "Movies";
         type = "movies";
-        # Co-located with Radarr media on a3
-        paths = [ "/storage/data/media/movies" ];
+        paths = [ "${storage}/Media/Movies" ];
         enableRealtimeMonitor = true;
         automaticRefreshIntervalDays = 7;
       }
       {
         name = "Shows";
         type = "tvshows";
-        # Co-located with Sonarr media on a3
-        paths = [ "/storage/data/media/tv" ];
+        paths = [ "${storage}/Media/TV" ];
         enableRealtimeMonitor = true;
         automaticRefreshIntervalDays = 7;
       }
