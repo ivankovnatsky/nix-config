@@ -13,6 +13,7 @@
     ./gatus.nix
     ./jellyfin
     ./miniserve.nix
+    ./navidrome
     ./notifications.nix
     ./podservice.nix
     ./power.nix

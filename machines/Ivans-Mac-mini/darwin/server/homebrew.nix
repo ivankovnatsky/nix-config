@@ -10,6 +10,7 @@
       "ffmpeg"
       "forgejo"
       "make"
+      "navidrome"
       "tmux"
       "git"
       "tailscale"
