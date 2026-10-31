@@ -117,6 +117,7 @@ let
       (miniHttp "beszel-hub" "http://${miniIp}:8090")
       (miniHttp "podservice" "http://${miniIp}:8083")
       (miniTcp "rabbitmq" "127.0.0.1:5672")
+      ((miniHttp "miniserve" "http://${miniIp}:8080") // { conditions = [ "[STATUS] == 401" ]; })
 
       # ---- a3-hosted ----
       (a3Tcp "beszel-agent" "${a3Ip}:45876")
@@ -133,7 +134,6 @@ let
       (a3Http "radarr" "http://${a3Ip}:7878")
       (a3Http "sonarr" "http://${a3Ip}:8989")
       (a3Http "syncthing" "http://${a3Ip}:8384")
-      ((a3Http "miniserve" "http://${a3Ip}:8080") // { conditions = [ "[STATUS] == 401" ]; })
       ((a3Http "transmission" "http://${a3Ip}:9091") // { conditions = [ "[STATUS] == 401" ]; })
     ];
   };

@@ -5,7 +5,6 @@
     ../../../../modules/home/reposync
     ./arr-mgmt.nix
     ./jellyfin-mgmt.nix
-    ./miniserve.nix
     ./notifications.nix
     ./reposync.nix
     ./syncthing.nix

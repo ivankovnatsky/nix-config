@@ -6,7 +6,6 @@
     ./http.nix
     ./immich.nix
     ./media
-    ./miniserve.nix
     ./navidrome.nix
     ./networking.nix
     ./nextdns.nix

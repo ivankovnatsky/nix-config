@@ -10,6 +10,7 @@
     ./beszel.nix
     ./forgejo
     ./gatus.nix
+    ./miniserve.nix
     ./notifications.nix
     ./podservice.nix
     ./power.nix
