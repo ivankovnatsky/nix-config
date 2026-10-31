@@ -8,7 +8,8 @@ Architecture (read-only against Anker):
                              it on the LAN: GET /soc lists every MQTT-capable device
                              on the account (the --pn/--sn one flagged "primary"),
                              /soc/<sn> returns one. Optionally posts a Discord note
-                             each time a device's SOC crosses a --notify-step boundary.
+                             each time a device's SOC crosses a --notify-step boundary
+                             and when a device starts charging.
     anker-monitor check   -- runs on each protected host. Polls /soc and reads the
                              primary entry (or a bare object from an older serve);
                              when SOC stays at/below the threshold it shuts the host
@@ -176,7 +177,16 @@ def _exp_soc(st):
 
 
 async def _serve(
-    host, port, pn, sn, max_age, creds, webhook_file, notify_step, notify_on
+    host,
+    port,
+    pn,
+    sn,
+    max_age,
+    creds,
+    webhook_file,
+    notify_step,
+    notify_on,
+    notify_charging,
 ):
     user, password, country = creds
     webhook = _read_webhook(webhook_file)
@@ -200,6 +210,7 @@ async def _serve(
                 "marker": None,
                 "at": 0.0,
                 "bucket": None,
+                "charging": None,
             }
             for serial, device in found
         }
@@ -219,6 +230,18 @@ async def _serve(
                 return
             _notify(webhook, f"{d['name']} battery {int(soc_num)}% ({trend})")
 
+        def charging_notify(d, st):
+            charging = _charging(st)
+            prev = d["charging"]
+            d["charging"] = charging
+            if not notify_charging or prev is None or not charging or prev:
+                return
+            soc_num = _soc(st)
+            soc_txt = "?" if soc_num is None else f"{int(soc_num)}%"
+            ac_in = _ac_in_w(st)
+            watts = f", {ac_in:g}W in" if ac_in else ""
+            _notify(webhook, f"{d['name']} started charging at {soc_txt}{watts}")
+
         async def sampler():
             while True:
                 for d in devs.values():
@@ -228,6 +251,7 @@ async def _serve(
                         d["marker"] = marker
                         d["at"] = asyncio.get_running_loop().time()
                         step_notify(d, _soc(st))
+                        charging_notify(d, st)
                 await asyncio.sleep(5)
 
         def reading(serial):
@@ -433,9 +457,24 @@ def cli(verbose):
     show_default=True,
     help="Which direction of --notify-step crossings to post.",
 )
+@click.option(
+    "--notify-charging/--no-notify-charging",
+    default=True,
+    show_default=True,
+    help="Post to Discord when a device starts charging.",
+)
 @cred_options
 def serve(
-    host, port, pn, sn, max_age, webhook_file, notify_step, notify_on, secrets_file
+    host,
+    port,
+    pn,
+    sn,
+    max_age,
+    webhook_file,
+    notify_step,
+    notify_on,
+    notify_charging,
+    secrets_file,
 ):
     """Read SOC of all account devices over Anker cloud MQTT and expose GET /soc."""
     creds = _creds(secrets_file)
@@ -451,6 +490,7 @@ def serve(
                 webhook_file,
                 notify_step,
                 notify_on,
+                notify_charging,
             )
         )
     except KeyboardInterrupt:
