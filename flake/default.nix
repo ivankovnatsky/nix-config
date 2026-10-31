@@ -17,7 +17,7 @@ in
     # Built against vanilla pkgs (no inputs.self.overlay) — fine while
     # rebuild only depends on upstream watchman/python3. If it ever pulls
     # an overlay-overridden package, switch to overlaid pkgs here.
-    rebuildPkg = pkgs.callPackage ../packages/rebuild { };
+    rebuildPkg = pkgs.callPackage (inputs.tools + "/packages/rebuild") { };
   in
   {
     packages.rebuild = rebuildPkg;

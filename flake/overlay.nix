@@ -7,9 +7,6 @@ let
 
   # Special arguments for specific overlays (like nixpkgs all-packages.nix)
   overlayArgs = {
-    gwq = {
-      inherit (masterOverlays.nixpkgs-nixos-master) go_1_26;
-    };
     open-webui = {
       inherit (prev) open-webui;
     };
@@ -23,29 +20,8 @@ let
     }
   ) { } (builtins.filter (dir: dir.type == "directory") (builtins.attrValues overlayList));
 
-  # 2. Automatic packages from packages/ directory
-  packageDirs = builtins.readDir ../packages;
-  packageList = builtins.mapAttrs (name: type: { inherit name type; }) packageDirs;
-
-  # Special arguments for specific packages (to break overlay self-reference cycles)
-  packageArgs = {
-  };
-
-  autoPackages =
-    builtins.foldl'
-      (
-        acc: dir:
-        acc
-        // {
-          ${dir.name} = prev.callPackage (../packages + "/${dir.name}") (packageArgs.${dir.name} or { });
-        }
-      )
-      { }
-      (
-        builtins.filter (
-          dir: dir.type == "directory" && builtins.pathExists (../packages + "/${dir.name}/default.nix")
-        ) (builtins.attrValues packageList)
-      );
+  # 2. Programs from the tools flake's packages/
+  toolsPackages = inputs.tools.overlays.default final prev;
 
   # 3. Nixpkgs-master and unstable packages
   inherit (final.stdenv.hostPlatform) system;
@@ -125,4 +101,4 @@ let
   };
 
 in
-autoOverlays // autoPackages // masterOverlays // flakeOverlays // extraOverrides
+autoOverlays // toolsPackages // masterOverlays // flakeOverlays // extraOverrides

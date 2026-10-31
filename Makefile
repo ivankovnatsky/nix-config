@@ -119,7 +119,7 @@ flake-update-homebrew:
 
 # Build and test targets for current machine
 # Run with --impure + NIXPKGS_ALLOW_UNFREE=1 to match the auto-rebuild loop
-# (packages/rebuild/main.py sets these), so manual builds reproduce loop env.
+# (rebuild's main.py in the tools repo sets these), so manual builds reproduce loop env.
 HOSTNAME := $(shell hostname)
 ifeq (${PLATFORM}, Darwin)
 build: addall
