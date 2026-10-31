@@ -22,7 +22,6 @@
     go-lint-wrapper
     gpg-edit
     gpg-pass
-    gwq-add
     gwq-merge
     homelab
     image-meta
