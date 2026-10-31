@@ -16,6 +16,7 @@
     ../../../../home/git
     ../../../../home/go.nix
     ../../../../home/gpg.nix
+    ../../../../home/grok.nix
     ../../../../home/gwq.nix
     ../../../../home/hammerspoon
     ../../../../home/home-session-vars.nix

@@ -41,6 +41,7 @@ in
         "@openai/codex" = { };
         "@bitwarden/cli" = { };
         "@steipete/summarize" = { };
+        "@xai-official/grok" = { };
       };
 
       # Python packages via uv tool install
