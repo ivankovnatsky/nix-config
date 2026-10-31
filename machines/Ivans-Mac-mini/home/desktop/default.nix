@@ -55,6 +55,7 @@
     ../../../../modules/home/dock
     ../../../../modules/home/launchd
     ../../../../modules/home/nextdns-mgmt
+    ../../../../modules/home/qmd
     ../../../../modules/home/reposync
     ../../../../modules/home/settings-daemon
     ../../../../modules/home/syncthing-mgmt
@@ -68,6 +69,7 @@
     ./packages-local.nix
     ./packages.nix
     ./pi.nix
+    ./qmd.nix
     ./settings-daemon.nix
     ./sops.nix
     ./tmux.nix
