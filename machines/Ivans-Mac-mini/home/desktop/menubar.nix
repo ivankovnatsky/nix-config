@@ -3,19 +3,28 @@
 let
   url = "http://127.0.0.1:8787/soc";
   interval = 60;
+  # Points; negative moves the title down to line up with system menu extras.
+  baselineOffset = -1;
 in
 {
   # Appended to home/hammerspoon's init.lua: custom menu bar items.
   # Anker: primary device's battery SOC from anker-monitor serve.
   home.file.".hammerspoon/init.lua".text = lib.mkAfter ''
+    function ext.utils.menuTitle(text)
+      return hs.styledtext.new(text, {
+        font = hs.styledtext.defaultFonts.menuBar,
+        baselineOffset = ${toString baselineOffset},
+      })
+    end
+
     ext.cache.ankerMenu = hs.menubar.new(true, "anker-soc")
-    ext.cache.ankerMenu:setTitle("⚡…")
+    ext.cache.ankerMenu:setTitle(ext.utils.menuTitle("⚡…"))
 
     function ext.app.updateAnkerSoc()
       hs.http.asyncGet("${url}", nil, function(status, body)
         local menu = ext.cache.ankerMenu
         if status ~= 200 then
-          menu:setTitle("⚡?")
+          menu:setTitle(ext.utils.menuTitle("⚡?"))
           menu:setTooltip("anker-monitor unreachable (HTTP " .. tostring(status) .. ")")
           return
         end
@@ -34,7 +43,7 @@ in
           end
         end
         if not dev or dev.soc == nil then
-          menu:setTitle("⚡?")
+          menu:setTitle(ext.utils.menuTitle("⚡?"))
           menu:setTooltip("no primary device reading")
           return
         end
@@ -43,7 +52,7 @@ in
         if dev.stale then
           title = title .. "*"
         end
-        menu:setTitle(title)
+        menu:setTitle(ext.utils.menuTitle(title))
         menu:setTooltip(string.format("%s · %s%s", dev.name or "Anker", dev.ts or "",
           dev.stale and " (stale)" or ""))
       end)
