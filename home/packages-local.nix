@@ -17,7 +17,6 @@
     gh-notifications
     gh-pr
     ghq-cd
-    git-commit-scope
     git-restore
     go-lint-wrapper
     gpg-edit
