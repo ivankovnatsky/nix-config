@@ -59,6 +59,7 @@
     ../../../modules/home/dock
     ../../../modules/home/launchd
     ../../../modules/home/nextdns-mgmt
+    ../../../modules/home/qmd
     # ../../../modules/home/notifications
     ../../../modules/home/reposync
     ../../../modules/home/settings-daemon
