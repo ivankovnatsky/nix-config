@@ -740,11 +740,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1793472490,
-        "narHash": "sha256-mNuCgjd14CvpKEla3r/FjqZQTp0mC5GoIG6MIRYL0sg=",
+        "lastModified": 1793477320,
+        "narHash": "sha256-yf9T1zkrhEg707YYD4Jpxqd47bOJNtutAq576tKsjaM=",
         "owner": "ivankovnatsky",
         "repo": "tools",
-        "rev": "10e84f47416ab615a46060cb034cf1568e20f113",
+        "rev": "44597298e1496cee4185934331f59d2d8196a149",
         "type": "github"
       },
       "original": {
