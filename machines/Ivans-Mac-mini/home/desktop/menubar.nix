@@ -5,6 +5,7 @@ let
   interval = 60;
   # Points; negative moves the title down to line up with system menu extras.
   baselineOffset = -1;
+  lowSoc = 20;
 in
 {
   # Appended to home/hammerspoon's init.lua: custom menu bar items.
@@ -51,8 +52,9 @@ in
         local outW = tonumber(st.output_power_total) or tonumber(dev.ac_w) or 0
         local inW = (tonumber(st.ac_input_power_total) or tonumber(dev.ac_in_w) or 0)
           + (tonumber(st.dc_input_power_total) or 0)
-        local title = string.format("%d%% ⚡+%dW \u{2B06}\u{FE0E}-%dW", math.floor(dev.soc),
-          math.floor(inW + 0.5), math.floor(outW + 0.5))
+        local batt = dev.soc <= ${toString lowSoc} and "🪫" or "🔋"
+        local title = string.format("⚡+%dW / %s%d%% / \u{2B06}\u{FE0E} -%dW",
+          math.floor(inW + 0.5), batt, math.floor(dev.soc), math.floor(outW + 0.5))
         if dev.stale then
           title = title .. "*"
         end
