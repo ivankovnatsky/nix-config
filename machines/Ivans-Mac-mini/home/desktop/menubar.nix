@@ -18,13 +18,13 @@ in
     end
 
     ext.cache.ankerMenu = hs.menubar.new(true, "anker-soc")
-    ext.cache.ankerMenu:setTitle(ext.utils.menuTitle("⚡…"))
+    ext.cache.ankerMenu:setTitle(ext.utils.menuTitle("🔋…"))
 
     function ext.app.updateAnkerSoc()
       hs.http.asyncGet("${url}", nil, function(status, body)
         local menu = ext.cache.ankerMenu
         if status ~= 200 then
-          menu:setTitle(ext.utils.menuTitle("⚡?"))
+          menu:setTitle(ext.utils.menuTitle("🔋?"))
           menu:setTooltip("anker-monitor unreachable (HTTP " .. tostring(status) .. ")")
           return
         end
@@ -43,19 +43,16 @@ in
           end
         end
         if not dev or dev.soc == nil then
-          menu:setTitle(ext.utils.menuTitle("⚡?"))
+          menu:setTitle(ext.utils.menuTitle("🔋?"))
           menu:setTooltip("no primary device reading")
           return
         end
-        local mark = dev.charging and "⚡" or "🔋"
         local st = type(dev.status) == "table" and dev.status or {}
         local outW = tonumber(st.output_power_total) or tonumber(dev.ac_w) or 0
         local inW = (tonumber(st.ac_input_power_total) or tonumber(dev.ac_in_w) or 0)
           + (tonumber(st.dc_input_power_total) or 0)
-        local title = string.format("%s%d%% / %dW", mark, math.floor(dev.soc), math.floor(outW + 0.5))
-        if inW > 0 then
-          title = title .. string.format(" +%dW", math.floor(inW + 0.5))
-        end
+        local title = string.format("%d%% ⚡+%dW \u{2B06}\u{FE0E}-%dW", math.floor(dev.soc),
+          math.floor(inW + 0.5), math.floor(outW + 0.5))
         if dev.stale then
           title = title .. "*"
         end
