@@ -64,6 +64,7 @@
     ../../../../modules/inventory
     ../../../../secrets/sops-nix.nix
     ./menubar.nix
+    ./sysstats.nix
     ./dock.nix
     ./flags.nix
     ./homebrew-packages.nix
