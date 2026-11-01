@@ -22,8 +22,4 @@ in
       pinentry-program ${pkgs.pinentry-tty}/bin/pinentry-tty
     '';
   };
-
-  targets.darwin.defaults."org.gpgtools.pinentry-mac" = {
-    UseKeychain = false;
-  };
 }

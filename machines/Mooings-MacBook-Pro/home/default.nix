@@ -19,6 +19,7 @@
     ../../../home/git
     ../../../home/go.nix
     ../../../home/gpg.nix
+    ../../../home/gpg-darwin-defaults.nix
     ../../../home/grok.nix
     ../../../home/gwq.nix
     ../../../home/hammerspoon
