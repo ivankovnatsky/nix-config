@@ -12,16 +12,12 @@
     ../../../darwin/no-dock-restart.nix
     ../../../darwin/security.nix
     ../../../darwin/shell.nix
-    ../../../darwin/sudo.nix
     ../../../darwin/system.nix
     ../../../darwin/users.nix
     ../../../modules/darwin/launchd
-    ../../../modules/darwin/pam
-    ../../../modules/darwin/sudo
     ../../../modules/flags
     ../../../modules/inventory
     ../../../system/documentation.nix
-    ../../../system/nix.nix
     ../../.mooing/darwin/accessibility.nix
     ../../.mooing/darwin/aws-sso.nix
     ../../.mooing/darwin/dns.nix

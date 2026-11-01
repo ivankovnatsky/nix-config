@@ -3,18 +3,14 @@
     ../../../../darwin/darwin.nix
     ../../../../darwin/fonts.nix
     ../../../../darwin/shell.nix
-    ../../../../darwin/sudo.nix
     ../../../../darwin/system.nix
     ../../../../modules/darwin/dnsmasq
     ../../../../modules/darwin/launchd
-    ../../../../modules/darwin/pam
     ../../../../modules/darwin/pmset
     ../../../../modules/darwin/stubby
-    ../../../../modules/darwin/sudo
     ../../../../modules/flags
     ../../../../modules/inventory
     ../../../../system/documentation.nix
-    ../../../../system/nix.nix
     ../../../../system/sops-secrets.nix
     ./beszel.nix
     ./dns.nix
