@@ -2,6 +2,7 @@
   imports = [
     ../../../darwin/battery.nix
     ../../../darwin/darwin.nix
+    ../../../darwin/defaults.nix
     ../../../darwin/default-browser.nix
     ../../../darwin/flags.nix
     ../../../darwin/fonts.nix

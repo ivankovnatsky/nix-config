@@ -8,6 +8,7 @@
     ../../../../darwin/screenshots.nix
     ../../../../darwin/security.nix
     ../../../../darwin/shell.nix
+    ../../../../darwin/defaults.nix
     ../../../../darwin/system.nix
     ../../../../darwin/users.nix
     ../../../../modules/flags
