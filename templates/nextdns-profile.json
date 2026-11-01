@@ -195,6 +195,10 @@
       },
       {
         "name": "@externalDomain@",
+        "content": "@miniWifiIp@"
+      },
+      {
+        "name": "@externalDomain@",
         "content": "@a3Ip@"
       },
       {
