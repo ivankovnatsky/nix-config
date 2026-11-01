@@ -54,6 +54,7 @@ in
     local=/${config.sops.placeholder.external-domain}/
     dhcp-option=option:domain-search,${config.sops.placeholder.external-domain}
     address=/${config.sops.placeholder.external-domain}/${config.inventory.miniIp}
+    address=/${config.sops.placeholder.external-domain}/${config.inventory.miniWifiIp}
     address=/${config.sops.placeholder.external-domain}/${config.inventory.a3Ip}
     mx-host=${config.sops.placeholder.external-domain},${config.sops.placeholder.external-domain},10
     # Public R2 feed host: resolve upstream instead of the homelab wildcard.
