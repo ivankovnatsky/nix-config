@@ -85,6 +85,9 @@
 	@gatus host gatus.@externalDomain@
 	reverse_proxy @gatus @machineIp@:8086
 
+	@anker host anker.@externalDomain@
+	reverse_proxy @anker @machineIp@:8787
+
 	@syncthing host syncthing.@externalDomain@
 	reverse_proxy @syncthing @a3Ip@:8384
 

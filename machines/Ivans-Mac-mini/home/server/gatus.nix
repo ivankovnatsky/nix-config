@@ -101,6 +101,17 @@ let
         ];
         alerts = discord;
       }
+      {
+        name = "anker-dashboard";
+        group = "local-domain";
+        url = "https://anker.${config.sops.placeholder.external-domain}/";
+        interval = "60s";
+        conditions = [
+          "[STATUS] == 200"
+          "[BODY] == pat(*<title>Anker Power</title>*)"
+        ];
+        alerts = discord;
+      }
 
       # ---- mini-hosted ----
       (miniTcp "caddy-http" "${miniIp}:80")
