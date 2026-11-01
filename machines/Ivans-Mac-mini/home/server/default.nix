@@ -8,7 +8,7 @@
     ../../../../modules/home/notifications
     ../../../../modules/home/tools
     ../../../../modules/home/unison
-    ./anker-monitor.nix
+    ./battery-monitoring.nix
     ./beszel.nix
     ./forgejo
     ./gatus.nix

@@ -102,13 +102,13 @@ let
         alerts = discord;
       }
       {
-        name = "anker-dashboard";
+        name = "battery-dashboard";
         group = "local-domain";
-        url = "https://anker.${config.sops.placeholder.external-domain}/";
+        url = "https://battery.${config.sops.placeholder.external-domain}/";
         interval = "60s";
         conditions = [
           "[STATUS] == 200"
-          "[BODY] == pat(*<title>Anker Power</title>*)"
+          "[BODY] == pat(*<title>Battery Monitoring</title>*)"
         ];
         alerts = discord;
       }
@@ -123,7 +123,7 @@ let
       (miniTcp "forgejo-ssh" "${miniIp}:2222")
       (miniHttp "syncthing" "http://${miniIp}:8384")
       (miniHttp "stash" "http://${miniIp}:9999")
-      (miniHttp "anker-monitor" "http://${miniIp}:8787/soc")
+      (miniHttp "battery-monitoring" "http://${miniIp}:8787/soc")
       (miniTcp "beszel-agent" "${miniIp}:45876")
       (miniHttp "beszel-hub" "http://${miniIp}:8090")
       (miniHttp "podservice" "http://${miniIp}:8083")

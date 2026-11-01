@@ -9,7 +9,7 @@ let
 in
 {
   # Appended to home/hammerspoon's init.lua: custom menu bar items.
-  # Anker: primary device's battery SOC and output/input watts from anker-monitor serve.
+  # Battery: primary device's SOC and output/input watts from battery-monitoring serve.
   home.file.".hammerspoon/init.lua".text = lib.mkAfter ''
     function ext.utils.menuTitle(text)
       return hs.styledtext.new(text, {
@@ -18,15 +18,15 @@ in
       })
     end
 
-    ext.cache.ankerMenu = hs.menubar.new(true, "anker-soc")
-    ext.cache.ankerMenu:setTitle(ext.utils.menuTitle("🔋…"))
+    ext.cache.batteryMenu = hs.menubar.new(true, "battery-soc")
+    ext.cache.batteryMenu:setTitle(ext.utils.menuTitle("🔋…"))
 
-    function ext.app.updateAnkerSoc()
+    function ext.app.updateBatterySoc()
       hs.http.asyncGet("${url}", nil, function(status, body)
-        local menu = ext.cache.ankerMenu
+        local menu = ext.cache.batteryMenu
         if status ~= 200 then
           menu:setTitle(ext.utils.menuTitle("🔋?"))
-          menu:setTooltip("anker-monitor unreachable (HTTP " .. tostring(status) .. ")")
+          menu:setTooltip("battery-monitoring unreachable (HTTP " .. tostring(status) .. ")")
           return
         end
         local ok, data = pcall(hs.json.decode, body)
@@ -59,13 +59,13 @@ in
           title = title .. "*"
         end
         menu:setTitle(ext.utils.menuTitle(title))
-        menu:setTooltip(string.format("%s · %s%s", dev.name or "Anker", dev.ts or "",
+        menu:setTooltip(string.format("%s · %s%s", dev.name or "Battery", dev.ts or "",
           dev.stale and " (stale)" or ""))
       end)
     end
 
-    ext.cache.ankerMenu:setClickCallback(ext.app.updateAnkerSoc)
-    ext.cache.ankerTimer = hs.timer.doEvery(${toString interval}, ext.app.updateAnkerSoc)
-    ext.app.updateAnkerSoc()
+    ext.cache.batteryMenu:setClickCallback(ext.app.updateBatterySoc)
+    ext.cache.batteryTimer = hs.timer.doEvery(${toString interval}, ext.app.updateBatterySoc)
+    ext.app.updateBatterySoc()
   '';
 }
