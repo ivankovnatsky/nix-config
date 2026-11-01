@@ -43,7 +43,7 @@ in
         -e "s|@externalDomain@|$external_domain|g" \
         -e "s|@letsEncryptEmail@|$lets_encrypt_email|g" \
         -e "s|@cloudflareApiToken@|$cloudflare_api_token|g" \
-        -e "s|@machineIp@|${config.inventory.miniIp}|g" \
+        -e "s|@machineIp@|127.0.0.1|g" \
         -e "s|@a3Ip@|${config.inventory.a3Ip}|g" \
         -e "s|@logPathPrefix@|/tmp/log|g" \
         ${caddyfileTemplate} > ${runtimeCaddyfile}
