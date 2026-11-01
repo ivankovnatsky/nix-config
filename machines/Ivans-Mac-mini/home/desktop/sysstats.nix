@@ -3,15 +3,12 @@
 let
   interval = 20;
   diskInterval = 600;
-  # Points; negative moves the title down to line up with system menu extras.
-  baselineOffset = -1;
   extDisk = dirOf config.flags.externalStoragePath;
 in
 {
   # Appended to home/hammerspoon's init.lua: CPU, memory, swap, disk and network.
   home.file.".hammerspoon/init.lua".text = lib.mkAfter ''
     ext.cache.sys = {
-      menu = hs.menubar.new(true, "sysstats"),
       disk = "–",
       ext = "–",
       net = "↓– ↑–",
@@ -116,13 +113,11 @@ in
       for _, it in ipairs(items) do
         table.insert(parts, it[1] .. " " .. it[2])
       end
-      s.menu:setTitle(hs.styledtext.new(table.concat(parts, "  "), {
-        font = hs.styledtext.defaultFonts.menuBar,
-        baselineOffset = ${toString baselineOffset},
-      }))
+      ext.app.barSet("sysstats", 20, table.concat(parts, "  "),
+        "CPU · Memory · Swap · Disk · ${extDisk} · Network")
     end
 
-    ext.cache.sys.menu:setTooltip("CPU · Memory · Swap · Disk · ${extDisk} · Network")
+    ext.app.barOnClick(ext.app.updateSysStats)
     ext.app.updateSysDisks()
     ext.app.updateSysStats()
     ext.cache.sysTimer = hs.timer.doEvery(${toString interval}, ext.app.updateSysStats)
