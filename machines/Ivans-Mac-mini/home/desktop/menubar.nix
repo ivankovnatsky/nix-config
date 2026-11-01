@@ -53,12 +53,12 @@ in
 
     # Battery: primary device's SOC and output/input watts from battery-monitoring serve.
     (lib.mkAfter ''
-      ext.app.barSet("battery", 10, "🔋…")
+      ext.app.barSet("battery", 30, "🔋…")
 
       function ext.app.updateBatterySoc()
         hs.http.asyncGet("${url}", nil, function(status, body)
           if status ~= 200 then
-            ext.app.barSet("battery", 10, "🔋?",
+            ext.app.barSet("battery", 30, "🔋?",
               "battery-monitoring unreachable (HTTP " .. tostring(status) .. ")")
             return
           end
@@ -77,7 +77,7 @@ in
             end
           end
           if not dev or dev.soc == nil then
-            ext.app.barSet("battery", 10, "🔋?", "no primary device reading")
+            ext.app.barSet("battery", 30, "🔋?", "no primary device reading")
             return
           end
           local st = type(dev.status) == "table" and dev.status or {}
@@ -90,7 +90,7 @@ in
           if dev.stale then
             title = title .. "*"
           end
-          ext.app.barSet("battery", 10, title, string.format("%s · %s%s",
+          ext.app.barSet("battery", 30, title, string.format("%s · %s%s",
             dev.name or "Battery", dev.ts or "", dev.stale and " (stale)" or ""))
         end)
       end
