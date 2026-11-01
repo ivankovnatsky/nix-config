@@ -5,11 +5,13 @@
 # `local-domain` for the external-domain probe; moving a service to mini
 # means moving its entry between groups.
 #
-# Probes to miniIp route over loopback; probes to a3Ip cross the LAN and
-# pass the macOS Local Network privacy gate without a manual grant.
+# mini probes use loopback: miniIp vanishes from the interface when the LAN
+# link drops, failing every mini check at once. Probes to a3Ip cross the LAN
+# and pass the macOS Local Network privacy gate without a manual grant.
 
 let
-  inherit (config.inventory) miniIp a3Ip;
+  inherit (config.inventory) a3Ip;
+  lo = "127.0.0.1";
   dataDir = "${config.flags.externalStoragePath}/.gatus";
   port = 8086;
 
@@ -114,27 +116,27 @@ let
       }
 
       # ---- mini-hosted ----
-      (miniTcp "caddy-http" "${miniIp}:80")
-      (miniTcp "caddy-https" "${miniIp}:443")
-      (miniDns "dnsmasq" miniIp)
-      (miniTcp "stubby" "${miniIp}:5453")
-      (miniTcp "ssh" "${miniIp}:22")
-      (miniHttp "forgejo" "http://${miniIp}:3300")
-      (miniTcp "forgejo-ssh" "${miniIp}:2222")
-      (miniHttp "syncthing" "http://${miniIp}:8384")
-      (miniHttp "stash" "http://${miniIp}:9999")
-      (miniHttp "battery-monitoring" "http://${miniIp}:8787/soc")
-      (miniTcp "beszel-agent" "${miniIp}:45876")
-      (miniHttp "beszel-hub" "http://${miniIp}:8090")
-      (miniHttp "podservice" "http://${miniIp}:8083")
+      (miniTcp "caddy-http" "${lo}:80")
+      (miniTcp "caddy-https" "${lo}:443")
+      (miniDns "dnsmasq" lo)
+      (miniTcp "stubby" "${lo}:5453")
+      (miniTcp "ssh" "${lo}:22")
+      (miniHttp "forgejo" "http://${lo}:3300")
+      (miniTcp "forgejo-ssh" "${lo}:2222")
+      (miniHttp "syncthing" "http://${lo}:8384")
+      (miniHttp "stash" "http://${lo}:9999")
+      (miniHttp "battery-monitoring" "http://${lo}:8787/soc")
+      (miniTcp "beszel-agent" "${lo}:45876")
+      (miniHttp "beszel-hub" "http://${lo}:8090")
+      (miniHttp "podservice" "http://${lo}:8083")
       (miniTcp "rabbitmq" "127.0.0.1:5672")
-      (miniHttp "jellyfin" "http://${miniIp}:8096")
-      (miniHttp "navidrome" "http://${miniIp}:4533")
-      (miniHttp "prowlarr" "http://${miniIp}:9696")
-      (miniHttp "radarr" "http://${miniIp}:7878")
-      (miniHttp "sonarr" "http://${miniIp}:8989")
-      ((miniHttp "transmission" "http://${miniIp}:9091") // { conditions = [ "[STATUS] == 401" ]; })
-      ((miniHttp "miniserve" "http://${miniIp}:8080") // { conditions = [ "[STATUS] == 401" ]; })
+      (miniHttp "jellyfin" "http://${lo}:8096")
+      (miniHttp "navidrome" "http://${lo}:4533")
+      (miniHttp "prowlarr" "http://${lo}:9696")
+      (miniHttp "radarr" "http://${lo}:7878")
+      (miniHttp "sonarr" "http://${lo}:8989")
+      ((miniHttp "transmission" "http://${lo}:9091") // { conditions = [ "[STATUS] == 401" ]; })
+      ((miniHttp "miniserve" "http://${lo}:8080") // { conditions = [ "[STATUS] == 401" ]; })
 
       # ---- a3-hosted ----
       (a3Tcp "beszel-agent" "${a3Ip}:45876")
