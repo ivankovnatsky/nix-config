@@ -5,7 +5,7 @@
     SUAutomaticallyUpdate = false;
     SUSendProfileInfo = false;
     MJShowDockIconKey = false;
-    MJShowMenuIconKey = true;
+    MJShowMenuIconKey = false;
     MJKeepConsoleOnTopKey = false;
     HSUploadCrashData = false;
   };
