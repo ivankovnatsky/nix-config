@@ -29,6 +29,7 @@
     ../../../home/home-session-vars.nix
     ../../../home/kitty
     ../../../home/lsd.nix
+    ../../../home/mac-mouse-fix.nix
     ../../../home/mpv.nix
     ../../../home/muxy
     # ../../../home/nix-registry.nix
