@@ -275,7 +275,7 @@ floating-is-blacklist: true
 ignore-menu-bar: false
 
 # true if menu bar icon should be hidden (default false).
-hide-menu-bar-icon: false
+hide-menu-bar-icon: true
 
 # true if windows smaller than a 500px square should be floating by default (default true)
 float-small-windows: true
