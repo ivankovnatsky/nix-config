@@ -20,6 +20,8 @@
     ../../../../home/grok.nix
     ../../../../home/gwq.nix
     ../../../../home/hammerspoon
+    ../../../../home/hammerspoon/menubar.nix
+    ../../../../home/hammerspoon/sysstats.nix
     ../../../../home/home-session-vars.nix
     ../../../../home/kitty
     ../../../../home/lsd.nix
@@ -64,8 +66,7 @@
     ../../../../modules/home/tools
     ../../../../modules/inventory
     ../../../../secrets/sops-nix.nix
-    ./menubar.nix
-    ./sysstats.nix
+    ./battery.nix
     ./dock.nix
     ./flags.nix
     ./homebrew-packages.nix
@@ -76,6 +77,7 @@
     ./qmd.nix
     ./settings-daemon.nix
     ./sops.nix
+    ./sysstats.nix
     ./tmux.nix
     ./tools.nix
   ];

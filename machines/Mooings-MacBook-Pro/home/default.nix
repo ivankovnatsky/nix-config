@@ -24,6 +24,8 @@
     ../../../home/gwq.nix
     ../../../home/hammerspoon
     ../../../home/hammerspoon/defaults.nix
+    ../../../home/hammerspoon/menubar.nix
+    ../../../home/hammerspoon/sysstats.nix
     ../../../home/home-session-vars.nix
     ../../../home/kitty
     ../../../home/lsd.nix
