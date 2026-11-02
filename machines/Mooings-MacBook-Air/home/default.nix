@@ -25,6 +25,7 @@
     ../../../home/hammerspoon
     ../../../home/hammerspoon/defaults.nix
     ../../../home/home-session-vars.nix
+    ../../../home/kitty
     ../../../home/lsd.nix
     ../../../home/mpv.nix
     ../../../home/muxy

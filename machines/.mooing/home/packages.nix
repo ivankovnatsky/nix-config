@@ -40,6 +40,7 @@
     defaultbrowser
     dockutil
     git-worktree-init
+    kitty-copy
     pblock
   ];
 
