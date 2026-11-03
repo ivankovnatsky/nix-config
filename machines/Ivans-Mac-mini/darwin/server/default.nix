@@ -13,6 +13,7 @@
     ../../../../modules/inventory
     ../../../../system/documentation.nix
     ../../../../system/sops-secrets.nix
+    ../../../../system/time.nix
     ./beszel.nix
     ./dns.nix
     ./flags.nix

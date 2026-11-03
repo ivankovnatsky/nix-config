@@ -1,8 +1,6 @@
 { pkgs, ... }:
 
 {
-  time.timeZone = "Etc/UTC";
-
   system = {
     activationScripts.postActivation.text = ''
       ${pkgs.settingsctl}/bin/settings location --init

@@ -1,5 +1,6 @@
 {
   imports = [
+    ../../../../system/time.nix
     ./beszel.nix
     ./configuration.nix
     ./dns.nix

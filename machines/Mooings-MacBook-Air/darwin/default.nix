@@ -19,6 +19,7 @@
     ../../../modules/flags
     ../../../modules/inventory
     ../../../system/documentation.nix
+    ../../../system/time.nix
     ../../.mooing/darwin/accessibility.nix
     ../../.mooing/darwin/aws-sso.nix
     ../../.mooing/darwin/dns.nix
