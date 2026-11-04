@@ -10,7 +10,7 @@
 with lib;
 let
   cfg = config.local.dock;
-  inherit (pkgs) stdenv dockutil;
+  inherit (pkgs) stdenv;
 in
 {
   options = {
@@ -57,19 +57,16 @@ in
 
   config = mkIf cfg.enable (
     let
-      # Serialize dock entries to JSON for Python script
+      # Serialize dock entries to JSON for dock-mgmt
       entriesJSON = builtins.toJSON cfg.entries;
     in
     {
       local.launchd.services.dock-mgmt = {
         enable = true;
         label = "com.ivankovnatsky.dock-mgmt";
-        command = "${pkgs.python3}/bin/python ${./dock.py} ${dockutil}/bin/dockutil '${entriesJSON}'";
+        command = "${pkgs.dock-mgmt}/bin/dock-mgmt '${entriesJSON}'";
         runAtLoad = true; # Run when agent is loaded/reloaded on rebuild
         keepAlive = false; # One-shot job - exit after completion
-        environment = {
-          PATH = "${pkgs.python3}/bin:${dockutil}/bin:/usr/bin:/bin";
-        };
       };
     }
   );
