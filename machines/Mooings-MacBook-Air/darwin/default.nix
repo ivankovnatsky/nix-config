@@ -24,6 +24,7 @@
     ../../.mooing/darwin/accessibility.nix
     ../../.mooing/darwin/aws-sso.nix
     ../../.mooing/darwin/dns.nix
+    ../../.mooing/darwin/firefox-policies.nix
     ../../.mooing/darwin/fulldiskaccess.nix
     ../../.mooing/darwin/git-identity.nix
     ../../.mooing/darwin/homebrew.nix
