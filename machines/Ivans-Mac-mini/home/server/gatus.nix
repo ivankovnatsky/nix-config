@@ -129,6 +129,8 @@ let
       (miniTcp "beszel-agent" "${lo}:45876")
       (miniHttp "beszel-hub" "http://${lo}:8090")
       (miniHttp "podservice" "http://${lo}:8083")
+      (miniHttp "mailpit" "http://${lo}:8025/readyz")
+      (miniTcp "mailpit-smtp" "${lo}:25")
       (miniTcp "rabbitmq" "127.0.0.1:5672")
       (miniHttp "jellyfin" "http://${lo}:8096")
       (miniHttp "navidrome" "http://${lo}:4533")
