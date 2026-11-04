@@ -12,9 +12,12 @@ let
   # Same node local.tools installs qmd with; its native modules need it.
   nodeBin = if config.flags.preferHomebrew then "/opt/homebrew/bin" else "${pkgs.nodejs}/bin";
 
-  addMissing = concatStringsSep "\n" (
+  # Re-adds a collection whose configured path changed; qmd has no path update.
+  syncCollections = concatStringsSep "\n" (
     mapAttrsToList (name: c: ''
-      if ! qmd collection show ${name} >/dev/null 2>&1; then
+      current=$(qmd collection show ${name} 2>&1 | sed -n 's/^ *Path: *//p')
+      if [ "$current" != ${escapeShellArg c.path} ]; then
+        if [ -n "$current" ]; then qmd collection remove ${name}; fi
         qmd collection add ${escapeShellArg c.path} --name ${name}
         ${optionalString (c.context != null) "qmd context add qmd://${name} ${escapeShellArg c.context}"}
       fi
@@ -76,7 +79,7 @@ in
       inherit (cfg) waitForPath;
       dataDir = cfg.cacheDir;
       environment.PATH = "${config.local.tools.toolsPrefix}/.npm/bin:${nodeBin}:/usr/bin:/bin";
-      preStart = addMissing;
+      preStart = syncCollections;
       # No `qmd cleanup`: on 2.8.3 it permanently drops docs that a run with
       # the vault path missing marked inactive (tobi/qmd#989).
       command = "/bin/bash -c 'qmd update && qmd embed'";
