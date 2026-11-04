@@ -65,10 +65,7 @@ in
       local cached = (v.fileBackedPages + v.pagesPurgeable) * v.pageSize
       local used = v.memSize - cached
       local swap = tonumber(hs.execute("/usr/sbin/sysctl -n vm.swapusage"):match("used = ([%d.]+)M"))
-      return "Physical " .. gb(v.memSize)
-        .. " Used " .. gb(used)
-        .. " Cached " .. gb(cached)
-        .. " Swap " .. (swap and gb(swap * 2^20) or "–")
+      return table.concat({ gb(v.memSize), gb(used), gb(cached), swap and gb(swap * 2^20) or "–" }, ", ")
     end
 
     function ext.app.updateSysDisks()
