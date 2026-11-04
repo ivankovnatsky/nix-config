@@ -65,22 +65,12 @@ in
       return pct((busy - prev.busy) / (all - prev.all) * 100)
     end
 
-    -- Approximates Activity Monitor's "Memory Used": app + wired + compressed.
-    local function memPct()
+    -- Activity Monitor's App Memory + Wired Memory + Compressed.
+    local function memUsed()
       local v = hs.host.vmStat()
-      local app = (v.anonymousPages or v.pagesActive or 0) - (v.purgeablePages or 0)
-      local used = (app + (v.pagesWiredDown or 0) + (v.pagesUsedByVMCompressor or 0)) * v.pageSize
-      return pct(used / v.memSize * 100)
-    end
-
-    local function swapPct()
-      local out = hs.execute("/usr/sbin/sysctl -n vm.swapusage")
-      local total = tonumber(out:match("total = ([%d.]+)M"))
-      local used = tonumber(out:match("used = ([%d.]+)M"))
-      if not total or not used then
-        return "–"
-      end
-      return pct(total > 0 and used / total * 100 or 0)
+      local app = v.anonymousPages - v.pagesPurgeable
+      local used = app + v.pagesWiredDown + v.pagesUsedByVMCompressor
+      return string.format("%.1f GB", used * v.pageSize / 2^30)
     end
 
     local function netRates()
@@ -125,12 +115,11 @@ in
 
     function ext.app.updateSysStats()
       local s = ext.cache.sys
-      -- Nerd Font: oct-cpu, fa-memory, md-file_swap, md-harddisk, md-web.
+      -- Nerd Font: oct-cpu, fa-memory, md-harddisk, md-web.
       local items = {
-        { "\u{F4BC}", cpuPct() }, { "\u{EFC5}", memPct() },
-        { "\u{F0FB4}", swapPct() }, { "\u{F02CA}", s.disk },
+        { "\u{F4BC}", cpuPct() }, { "\u{EFC5}", memUsed() }, { "\u{F02CA}", s.disk },
       }
-      local tips = { "CPU", "Memory", "Swap", "Disk" }
+      local tips = { "CPU", "Memory", "Disk" }
       for i, d in ipairs(s.extraDisks) do
         table.insert(items, { d.icon, s.extra[i] or "–" })
         table.insert(tips, d.path)
