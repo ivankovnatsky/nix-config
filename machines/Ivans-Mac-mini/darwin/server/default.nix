@@ -20,6 +20,7 @@
     ./git.nix
     ./homebrew.nix
     ./http.nix
+    ./mailpit.nix
     ./nix.nix
     ./openssh.nix
     ./power.nix
