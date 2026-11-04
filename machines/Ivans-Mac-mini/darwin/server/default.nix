@@ -1,9 +1,9 @@
 {
   imports = [
     ../../../../darwin/darwin.nix
+    ../../../../darwin/defaults.nix
     ../../../../darwin/fonts.nix
     ../../../../darwin/shell.nix
-    ../../../../darwin/defaults.nix
     ../../../../darwin/system.nix
     ../../../../modules/darwin/dnsmasq
     ../../../../modules/darwin/launchd

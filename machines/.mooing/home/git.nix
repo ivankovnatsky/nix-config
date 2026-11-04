@@ -15,6 +15,6 @@
   '';
 
   programs.git.includes = lib.mkAfter [
-    { path = config.sops.templates."git-mooing-identity".path; }
+    { inherit (config.sops.templates."git-mooing-identity") path; }
   ];
 }

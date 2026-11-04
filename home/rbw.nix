@@ -22,7 +22,7 @@ in
   };
 
   sops.templates."rbw-config.json".content = builtins.toJSON {
-    email = config.sops.placeholder.email;
+    inherit (config.sops.placeholder) email;
     lock_timeout = 2419200;
     # The rbw agent background-syncs on its own while running (upstream
     # default is also 3600); no external launchd/systemd job is needed.

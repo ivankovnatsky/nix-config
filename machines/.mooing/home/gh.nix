@@ -16,7 +16,7 @@
   '';
 
   programs.git.includes = lib.mkAfter [
-    { path = config.sops.templates."git-gh-host".path; }
+    { inherit (config.sops.templates."git-gh-host") path; }
   ];
 
   # Log in manually instead of home/git's interactive prompt:

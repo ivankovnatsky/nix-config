@@ -2,8 +2,8 @@
   imports = [
     ../../../darwin/battery.nix
     ../../../darwin/darwin.nix
-    ../../../darwin/defaults.nix
     ../../../darwin/default-browser.nix
+    ../../../darwin/defaults.nix
     ../../../darwin/flags.nix
     ../../../darwin/fonts.nix
     ../../../darwin/git.nix
@@ -11,6 +11,7 @@
     ../../../darwin/init.nix
     ../../../darwin/nix.nix
     ../../../darwin/no-dock-restart.nix
+    ../../../darwin/screenshots.nix
     ../../../darwin/security.nix
     ../../../darwin/shell.nix
     ../../../darwin/system.nix
@@ -30,7 +31,6 @@
     ../../.mooing/darwin/login-items.nix
     ../../.mooing/darwin/nextdns
     ../../.mooing/darwin/rbw.nix
-    ../../../darwin/screenshots.nix
     ./users.nix
   ];
 }

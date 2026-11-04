@@ -2,13 +2,13 @@
   imports = [
     ../../../../darwin/darwin.nix
     ../../../../darwin/default-browser.nix
+    ../../../../darwin/defaults.nix
     ../../../../darwin/flags.nix
     ../../../../darwin/fonts.nix
     ../../../../darwin/no-dock-restart.nix
     ../../../../darwin/screenshots.nix
     ../../../../darwin/security.nix
     ../../../../darwin/shell.nix
-    ../../../../darwin/defaults.nix
     ../../../../darwin/system.nix
     ../../../../darwin/users.nix
     ../../../../modules/flags

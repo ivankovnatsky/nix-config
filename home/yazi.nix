@@ -5,7 +5,7 @@
     shellWrapperName = "yy";
 
     plugins = {
-      piper = pkgs.yaziPlugins.piper;
+      inherit (pkgs.yaziPlugins) piper;
     };
 
     settings = {
