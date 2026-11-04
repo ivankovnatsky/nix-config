@@ -3,7 +3,10 @@ let
   storage = config.flags.externalStoragePath;
 in
 {
-  local.agentSessions.enable = true;
+  local.agentSessions = {
+    enable = true;
+    dir = "${storage}/.local/share/agent-sessions";
+  };
 
   local.qmd = {
     enable = true;
