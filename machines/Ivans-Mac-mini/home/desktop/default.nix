@@ -57,6 +57,7 @@
     ../../../../home/z-lua.nix
     ../../../../home/zsh.nix
     ../../../../modules/flags
+    ../../../../modules/home/agent-sessions
     ../../../../modules/home/dock
     ../../../../modules/home/launchd
     ../../../../modules/home/nextdns-mgmt

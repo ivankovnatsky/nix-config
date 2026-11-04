@@ -3,6 +3,8 @@ let
   storage = config.flags.externalStoragePath;
 in
 {
+  local.agentSessions.enable = true;
+
   local.qmd = {
     enable = true;
     cacheDir = "${storage}/.cache/qmd";

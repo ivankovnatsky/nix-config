@@ -1,5 +1,7 @@
 { config, ... }:
 {
+  local.agentSessions.enable = true;
+
   # Runs at :30, after brctl-download-notes (:00) pulls the vault down from iCloud.
   local.qmd = {
     enable = true;
