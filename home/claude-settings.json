@@ -1,7 +1,7 @@
 {
   "attribution": false,
   "autoMemoryEnabled": false,
-  "cleanupPeriodDays": 3650,
+  "cleanupPeriodDays": 30,
   "editorMode": "vim",
   "effortLevel": "high",
   "env": {
