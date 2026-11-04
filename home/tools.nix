@@ -18,6 +18,7 @@
         "osxphotos" = { };
         "yt-dlp" = { };
         "gallery-dl" = { };
+        "awscurl" = { };
       };
 
       # .npmrc is already provided via `home/npm.nix` for this machine
