@@ -10,8 +10,8 @@ let
   inherit (config.local.launchd.services.mailpit) label;
 in
 {
-  sops.secrets.mailpit-ui-username.key = "miniserve/mini/username";
-  sops.secrets.mailpit-ui-password.key = "miniserve/mini/password";
+  sops.secrets.mailpit-ui-username.key = "mailpit/mini/username";
+  sops.secrets.mailpit-ui-password.key = "mailpit/mini/password";
 
   sops.templates."mailpit-ui-auth".content = ''
     ${config.sops.placeholder.mailpit-ui-username}:${config.sops.placeholder.mailpit-ui-password}
