@@ -1,20 +1,35 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
+  homePath = config.home.homeDirectory;
   storage = config.flags.externalStoragePath;
   uvPythonDir = "${storage}/.local/share/uv/python";
+
+  # Config files rather than env vars so `tools deploy` during activation
+  # (no shell rc) uses the same locations.
+  uvToml = pkgs.writeText "uv.toml" ''
+    link-mode = "copy"
+    cache-dir = "${storage}/.cache/uv"
+    python-preference = "only-managed"
+  '';
+
+  bunfigToml = pkgs.writeText "bunfig.toml" ''
+    [install]
+    globalDir = "${storage}/.bun/install/global"
+    globalBinDir = "${storage}/.bun/bin"
+
+    [install.cache]
+    dir = "${storage}/.bun/install/cache"
+  '';
 in
 {
   home.sessionVariables.HF_HOME = "${storage}/.cache/huggingface";
 
   programs.go.env.GOCACHE = "${storage}/.cache/go-build";
-
-  # Config files rather than env vars so `tools deploy` during activation
-  # (no shell rc) uses the same locations.
-  xdg.configFile."uv/uv.toml".text = ''
-    link-mode = "copy"
-    cache-dir = "${storage}/.cache/uv"
-    python-preference = "only-managed"
-  '';
 
   # uv.toml has no setting for this; the env var is the only knob.
   home.sessionVariables.UV_PYTHON_INSTALL_DIR = uvPythonDir;
@@ -23,15 +38,6 @@ in
       ''
         export UV_PYTHON_INSTALL_DIR=${uvPythonDir}
       '';
-
-  home.file.".bunfig.toml".text = ''
-    [install]
-    globalDir = "${storage}/.bun/install/global"
-    globalBinDir = "${storage}/.bun/bin"
-
-    [install.cache]
-    dir = "${storage}/.bun/install/cache"
-  '';
 
   local.tools = {
     enable = true;
@@ -72,6 +78,21 @@ in
 
       # No MCP servers for this host currently; add here if needed later
       mcp.servers = { };
+
+      # tools, not home.file: tools-config shares the state file and adopts
+      # these same targets.
+      files = [
+        {
+          source = "${uvToml}";
+          target = "${homePath}/.config/uv/uv.toml";
+          mode = "0644";
+        }
+        {
+          source = "${bunfigToml}";
+          target = "${homePath}/.bunfig.toml";
+          mode = "0644";
+        }
+      ];
     };
   };
 }
