@@ -47,6 +47,7 @@ let
     "mcp"
     "curlShell"
     "gitRepos"
+    "templates"
     "files"
     "skills"
     "links"
@@ -90,6 +91,11 @@ in
           type = types.listOf (types.attrsOf types.anything);
           default = [ ];
           description = "Files to deploy via the tools binary. Concatenated across modules.";
+        };
+        options.templates = mkOption {
+          type = types.attrsOf (types.attrsOf types.anything);
+          default = { };
+          description = "Files rendered from data via the tools binary, keyed by template name.";
         };
         options.links = mkOption {
           type = types.listOf (types.attrsOf types.anything);
