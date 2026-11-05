@@ -16,7 +16,9 @@ let
   syncCollections = concatStringsSep "\n" (
     mapAttrsToList (name: c: ''
       current=$(qmd collection show ${name} 2>&1 | sed -n 's/^ *Path: *//p')
-      if [ "$current" != ${escapeShellArg c.path} ]; then
+      # qmd stores the realpath; compare against it or a symlinked path re-adds every run.
+      want=$(realpath -q ${escapeShellArg c.path} || echo ${escapeShellArg c.path})
+      if [ "$current" != "$want" ]; then
         if [ -n "$current" ]; then qmd collection remove ${name}; fi
         qmd collection add ${escapeShellArg c.path} --name ${name}
         ${optionalString (c.context != null) "qmd context add qmd://${name} ${escapeShellArg c.context}"}
