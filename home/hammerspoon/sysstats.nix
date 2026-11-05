@@ -60,7 +60,7 @@ in
     local function memStats()
       local v = hs.host.vmStat()
       local function gb(bytes)
-        return string.format("%.2fGB", bytes / 2^30)
+        return string.format("%.1fGB", bytes / 2^30)
       end
       local cached = (v.fileBackedPages + v.pagesPurgeable) * v.pageSize
       local free = (v.pagesFree + v.pagesSpeculative) * v.pageSize
