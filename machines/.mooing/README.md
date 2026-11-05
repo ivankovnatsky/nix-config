@@ -172,6 +172,12 @@ gh auth login --hostname <gh.host> --git-protocol https --web
 ghorg clone fortress
 ```
 
+Org admin API (org Actions, secrets, rulesets, webhooks) needs extra scopes:
+
+```console
+gh auth refresh --hostname <gh.host> --scopes admin:org,admin:org_hook
+```
+
 ## aws-sso
 
 ```console
