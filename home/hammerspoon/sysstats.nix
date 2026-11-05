@@ -63,7 +63,8 @@ in
         return string.format("%.2fGB", bytes / 2^30)
       end
       local cached = (v.fileBackedPages + v.pagesPurgeable) * v.pageSize
-      local used = v.memSize - cached
+      local free = (v.pagesFree + v.pagesSpeculative) * v.pageSize
+      local used = v.memSize - cached - free
       local swap = tonumber(hs.execute("/usr/sbin/sysctl -n vm.swapusage"):match("used = ([%d.]+)M"))
       return table.concat({ gb(v.memSize), gb(used), gb(cached), swap and gb(swap * 2^20) or "–" }, ", ")
     end
