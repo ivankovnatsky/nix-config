@@ -91,10 +91,6 @@
       "firefox@developer-edition"
       "mullvad-vpn"
       "bitwarden"
-      # cleanup = "zap": removing this line runs the cask's zap stanza on next
-      # rebuild. Before removing, check `brew info --cask --json=v2 claude`
-      # zap paths do not include ~/.claude, ~/.claude.json or other CLI dirs.
-      "claude"
       "whatsapp"
       "hammerspoon"
       "kitty"
