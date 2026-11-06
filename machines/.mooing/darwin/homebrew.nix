@@ -21,6 +21,7 @@
       "pam-reattach"
       "rclone"
       "zapp"
+      "macmon"
       "age"
       "aria2"
       "aws-cdk"
