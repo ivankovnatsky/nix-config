@@ -22,6 +22,13 @@ with lib;
       default = "laptop";
     };
 
+    hasBuiltinDisplay = mkOption {
+      type = types.bool;
+      default = config.device.type == "laptop";
+      defaultText = literalExpression ''config.device.type == "laptop"'';
+      description = "Whether the machine has a built-in display.";
+    };
+
     monitorName = mkOption {
       type = types.enum [
         "DP-1"
