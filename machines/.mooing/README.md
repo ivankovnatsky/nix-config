@@ -143,7 +143,7 @@ gpg --armor --export-options export-minimal \
 
 Paste into GHE → Settings → SSH and GPG keys → New GPG key.
 
-## GitHub push access (nix-config, tools)
+## GitHub push access (nix-config, tools, tools-config)
 
 A fine-grained token scoped to these repos, instead of an account SSH key or
 `gh auth login` via browser (both grant access to every repo).
@@ -151,7 +151,7 @@ A fine-grained token scoped to these repos, instead of an account SSH key or
 1. Open the prefilled form (personal account):
    <https://github.com/settings/personal-access-tokens/new?name=mooing-nix-config&target_name=ivankovnatsky&expires_in=none&contents=write&pull_requests=write>
 2. Repository access → Only select repositories → `ivankovnatsky/nix-config`,
-   `ivankovnatsky/tools` (can't be prefilled)
+   `ivankovnatsky/tools`, `ivankovnatsky/tools-config` (can't be prefilled)
 3. Generate token and copy it (shown once)
 
 ```console
@@ -162,6 +162,10 @@ git push
 
 `gh` stores it in the Keychain; git already uses `gh auth git-credential` for
 `https://github.com`.
+
+To add a repo to an existing token: GitHub → Settings → Developer settings →
+Fine-grained tokens → `mooing-nix-config` → Edit → Repository access → add the
+repo → Update. The token value stays the same; no re-login needed.
 
 ## GHE login
 
