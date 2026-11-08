@@ -40,6 +40,12 @@ in
         branch = "main";
       }
       {
+        path = "${config.home.homeDirectory}/Sources/github.com/ivankovnatsky/tools-config";
+        remote = "origin";
+        remoteUrl = "https://github.com/ivankovnatsky/tools-config.git";
+        branch = "main";
+      }
+      {
         path = "${config.home.homeDirectory}/Sources/github.com/ivankovnatsky/podservice";
         remote = "origin";
         remoteUrl = "https://github.com/ivankovnatsky/podservice.git";
