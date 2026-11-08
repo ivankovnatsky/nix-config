@@ -1,5 +1,6 @@
 {
   imports = [
+    ../../../../home/amethyst
     ../../../../home/atuin.nix
     ../../../../home/bash.nix
     ../../../../home/bat.nix

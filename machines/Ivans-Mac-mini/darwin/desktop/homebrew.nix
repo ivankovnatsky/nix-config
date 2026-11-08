@@ -87,6 +87,7 @@
       "yazi"
     ];
     casks = [
+      "amethyst"
       "losslessswitcher"
       "firefox@developer-edition"
       "mullvad-vpn"
