@@ -32,6 +32,7 @@
     ../../.mooing/darwin/login-items.nix
     ../../.mooing/darwin/nextdns
     ../../.mooing/darwin/rbw.nix
+    ../../.mooing/darwin/siri.nix
     ./users.nix
   ];
 }
