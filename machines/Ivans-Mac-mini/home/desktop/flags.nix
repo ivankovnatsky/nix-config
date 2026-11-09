@@ -12,8 +12,8 @@
     purpose = "home";
     editor = "nvim";
     hotkeys = {
-      terminal = "kitty";
-      browser = "Safari";
+      terminal = "Muxy";
+      browser = "Firefox Developer Edition";
       shortcuts = [
         {
           key = "1";
