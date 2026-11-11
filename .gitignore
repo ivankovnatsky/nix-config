@@ -1,6 +1,5 @@
 result
 **/.DS_Store
-.direnv/
 
 **/*.swp
 **/__pycache__/
