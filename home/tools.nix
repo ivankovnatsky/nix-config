@@ -19,6 +19,7 @@
         "yt-dlp" = { };
         "gallery-dl" = { };
         "awscurl" = { };
+        "piper-tts" = { };
       };
 
       # .npmrc is already provided via `home/npm.nix` for this machine
