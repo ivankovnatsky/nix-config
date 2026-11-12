@@ -17,10 +17,12 @@ in
     # Options: https://github.com/muxy-app/muxy/blob/5fed660e506e842bce6e5a47ed90ddc12811ffe3/crates/muxy-app-core/src/settings/appearance.rs
     # Settings docs: https://github.com/muxy-app/muxy/blob/main/docs/user-guide/settings.md
     # tab_focused_focus: false = All Projects, true = Focus Current Project
+    # Muxy rewrites it (recent lists): overwrite, no .tools backup.
     {
       source = "${./settings.toml}";
       target = "${muxyDir}/settings.toml";
       mode = "0644";
+      backup = false;
     }
     {
       source = "${terminalToml}";
