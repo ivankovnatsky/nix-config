@@ -39,5 +39,5 @@ else
     # We use pulumi in mise CLI.
     p = "pulumi";
     k = if preferHomebrew then "kubectl" else "${pkgs.kubectl}/bin/kubectl";
-    argocd = "${pkgs.argocd}/bin/argocd --grpc-web";
+    argocd = "argocd --grpc-web";
   }
