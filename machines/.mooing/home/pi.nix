@@ -8,10 +8,10 @@ let
   homePath = config.home.homeDirectory;
 
   # pi-coding-agent settings. pi writes `lastChangelogVersion` itself on
-  # upgrades; tools redeploys the whole file when it differs, so bump it here
-  # to avoid the changelog reappearing after each rebuild.
+  # upgrades; tools overwrites the file when it differs (backup = false), so
+  # bump it here to keep the changelog from reappearing after each rebuild.
   piSettings = {
-    lastChangelogVersion = "1.1.0";
+    lastChangelogVersion = "1.5.2";
     defaultProvider = "anthropic";
     defaultModel = "claude-opus-5-5";
     # Leave scrollback and mouse to the terminal instead of fullscreen.
@@ -40,6 +40,7 @@ in
       source = "${piSettingsJson}";
       target = "${homePath}/.pi/agent/settings.json";
       mode = "0644";
+      backup = false;
     }
     {
       source = "${piAuthJson}";
