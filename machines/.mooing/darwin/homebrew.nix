@@ -23,6 +23,7 @@
       "zapp"
       "macmon"
       "age"
+      "argocd"
       "aria2"
       "aws-cdk"
       "aws-sso-cli"
