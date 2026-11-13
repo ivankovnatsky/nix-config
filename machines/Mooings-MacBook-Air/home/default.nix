@@ -74,6 +74,7 @@
     ../../../modules/home/tools
     # ../../../modules/home/unison
     ../../../modules/inventory
+    ../../.mooing/home/antigravity.nix
     ../../.mooing/home/aws-sso.nix
     ../../.mooing/home/bitwarden.nix
     ../../.mooing/home/dock.nix
