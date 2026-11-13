@@ -99,5 +99,6 @@
     ../../.mooing/home/settings-daemon.nix
     ../../.mooing/home/skills.nix
     ../../.mooing/home/sops.nix
+    ../../.mooing/home/supertonic.nix
   ];
 }
