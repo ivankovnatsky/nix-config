@@ -1,6 +1,12 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
+  cfg = config.local.muxy;
   muxyDir = "${config.home.homeDirectory}/Library/Application Support/Muxy 2";
 
   # Terminal font, same as kitty (home/kitty).
@@ -11,15 +17,33 @@ let
       builtins.readFile ./terminal.toml
     )
   );
+
+  digits = map toString (lib.range 1 9);
+  swapDigitKeys =
+    builtins.replaceStrings
+      (
+        map (n: "select_project${n} = \"ctrl-${n}\"") digits
+        ++ map (n: "select_tab${n} = \"cmd-${n}\"") digits
+      )
+      (
+        map (n: "select_project${n} = \"cmd-${n}\"") digits
+        ++ map (n: "select_tab${n} = \"ctrl-${n}\"") digits
+      );
+
+  settingsToml = pkgs.writeText "muxy-settings.toml" (
+    (if cfg.cmdDigitSelectsProject then swapDigitKeys else lib.id) (builtins.readFile ./settings.toml)
+  );
 in
 {
-  local.tools.settings.files = [
+  options.local.muxy.cmdDigitSelectsProject = lib.mkEnableOption "cmd-N for projects and ctrl-N for tabs";
+
+  config.local.tools.settings.files = [
     # Options: https://github.com/muxy-app/muxy/blob/5fed660e506e842bce6e5a47ed90ddc12811ffe3/crates/muxy-app-core/src/settings/appearance.rs
     # Settings docs: https://github.com/muxy-app/muxy/blob/main/docs/user-guide/settings.md
     # tab_focused_focus: false = All Projects, true = Focus Current Project
     # Muxy rewrites it (recent lists): overwrite, no .tools backup.
     {
-      source = "${./settings.toml}";
+      source = "${settingsToml}";
       target = "${muxyDir}/settings.toml";
       mode = "0644";
       backup = false;

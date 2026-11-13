@@ -84,4 +84,6 @@
     ./tmux.nix
     ./tools.nix
   ];
+
+  local.muxy.cmdDigitSelectsProject = true;
 }
