@@ -20,6 +20,7 @@
         "gallery-dl" = { };
         "awscurl" = { };
         "piper-tts" = { };
+        "supertonic" = { };
       };
 
       # .npmrc is already provided via `home/npm.nix` for this machine
