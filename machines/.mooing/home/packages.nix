@@ -15,6 +15,7 @@
     ))
     launchd-mgmt
     nextdns-app
+    holos-uk
 
     # AWS
     aws-console
