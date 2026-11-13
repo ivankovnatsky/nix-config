@@ -6,6 +6,7 @@
       ShowFullURLInSmartSearchField = true;
       ShowStandaloneTabBar = true; # false enables compact tabs
       AutoOpenSafeDownloads = false; # Disable automatic downloads
+      CloudTabsOnStartPageConsent = true;
       # Enable Web Inspector and developer features
       DeveloperPreferences = 836;
     };
