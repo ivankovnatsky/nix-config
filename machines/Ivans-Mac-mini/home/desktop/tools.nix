@@ -50,6 +50,9 @@ in
         "@bitwarden/cli" = { };
         "@steipete/summarize" = { };
         "@xai-official/grok" = { };
+        "taskforge-md" = {
+          binary = "taskforge";
+        };
       };
 
       # Python packages via uv tool install
