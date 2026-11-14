@@ -28,6 +28,7 @@ let
 in
 {
   home.sessionVariables.HF_HOME = "${storage}/.cache/huggingface";
+  home.sessionVariables.TASKFORGE_VAULT = "${config.home.homeDirectory}/Notes";
 
   programs.go.env.GOCACHE = "${storage}/.cache/go-build";
 
