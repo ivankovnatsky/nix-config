@@ -15,7 +15,6 @@
     ../../../../home/kitty
     ../../../../home/lsd.nix
     ../../../../home/mpv.nix
-    ../../../../home/nextdns.nix
     ../../../../home/nix-registry.nix
     ../../../../home/nixvim
     ../../../../home/nixvim/plugins/gpg-nvim
@@ -42,7 +41,6 @@
     ../../../../modules/flags
     ../../../../modules/home/launchd
     ../../../../modules/home/mail
-    ../../../../modules/home/nextdns-mgmt
     ../../../../modules/home/settings-daemon
     ../../../../modules/home/tools
     ../../../../modules/inventory
