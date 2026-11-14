@@ -24,12 +24,18 @@ let
       (
         map (n: "select_project${n} = \"ctrl-${n}\"") digits
         ++ map (n: "select_tab${n} = \"cmd-${n}\"") digits
-        ++ [ "new_tab = \"cmd-t\"" ]
+        ++ [
+          "new_tab = \"cmd-t\""
+          "paste = \"cmd-v\""
+        ]
       )
       (
         map (n: "select_project${n} = \"cmd-${n}\"") digits
         ++ map (n: "select_tab${n} = \"ctrl-${n}\"") digits
-        ++ [ "new_tab = \"ctrl-shift-t\"" ]
+        ++ [
+          "new_tab = \"ctrl-shift-t\""
+          "paste = \"ctrl-shift-v\""
+        ]
       );
 
   settingsToml = pkgs.writeText "muxy-settings.toml" (
@@ -37,7 +43,7 @@ let
   );
 in
 {
-  options.local.muxy.cmdDigitSelectsProject = lib.mkEnableOption "cmd-N for projects, ctrl-N and ctrl-shift-t for tabs";
+  options.local.muxy.cmdDigitSelectsProject = lib.mkEnableOption "cmd-N for projects, ctrl-N and ctrl-shift-t for tabs, ctrl-shift-v to paste";
 
   config.local.tools.settings.files = [
     # Options: https://github.com/muxy-app/muxy/blob/5fed660e506e842bce6e5a47ed90ddc12811ffe3/crates/muxy-app-core/src/settings/appearance.rs
