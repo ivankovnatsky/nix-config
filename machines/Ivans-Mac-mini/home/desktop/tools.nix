@@ -66,8 +66,6 @@ in
         "gallery-dl" = { };
       };
 
-      go.packages = { };
-
       pi.packages = {
         "npm:pi-antigravity" = { };
       };
