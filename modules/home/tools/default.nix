@@ -1,5 +1,6 @@
 {
   config,
+  options,
   lib,
   pkgs,
   inputs,
@@ -54,13 +55,19 @@ let
     "brew"
     "flatpak"
   ];
-  enabledSections = filter (
-    section:
-    builtins.hasAttr section cfg.settings
-    && cfg.settings.${section} != [ ]
-    && cfg.settings.${section} != { }
+  # Only declared sections are scoped: tools-config deploys into the same
+  # state file on mini, and an undeclared section here must not uninstall it.
+  # `files`, `templates` and `links` have defaults, so check the definitions
+  # rather than `cfg.settings`.
+  declaredSections = filter (
+    section: any (def: isAttrs def && def ? ${section}) options.local.tools.settings.definitions
   ) toolsSections;
-  scopeFlags = concatMapStringsSep " " (section: "--scope ${escapeShellArg section}") enabledSections;
+  configuredSections = filter (
+    section: cfg.settings.${section} != [ ] && cfg.settings.${section} != { }
+  ) declaredSections;
+  scopeFlags = concatMapStringsSep " " (
+    section: "--scope ${escapeShellArg section}"
+  ) declaredSections;
 in
 {
   options.local.tools = {
@@ -108,7 +115,7 @@ in
     };
   };
 
-  config = mkIf (cfg.enable && enabledSections != [ ]) {
+  config = mkIf (cfg.enable && declaredSections != [ ]) {
     # Home-manager activation runs with a sanitized PATH and no shell
     # rc files, so `go install` cannot find `go` or the `git` it
     # invokes to fetch modules. We disable cgo because the only C
@@ -118,11 +125,11 @@ in
     # similar. Pure-Go binaries are sufficient for the packages we
     # actually install (rclone, etc.).
     home.activation.manageTools = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      ${lib.optionalString (lib.elem "go" enabledSections) ''
+      ${lib.optionalString (lib.elem "go" configuredSections) ''
         export PATH="${if preferHomebrew then brewBin else "${pkgs.go}/bin:${pkgs.git}/bin"}:$PATH"
         export CGO_ENABLED=0
       ''}
-      ${lib.optionalString (lib.elem "flatpak" enabledSections) ''
+      ${lib.optionalString (lib.elem "flatpak" declaredSections) ''
         export PATH="${pkgs.flatpak}/bin:$PATH"
       ''}
       ${inputs.tools.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/tools \
