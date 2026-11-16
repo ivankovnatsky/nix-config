@@ -126,8 +126,6 @@ in
     # similar. Pure-Go binaries are sufficient for the packages we
     # actually install (rclone, etc.).
     home.activation.manageTools = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      # settingsctl derives its state dir from SUDO_USER, which is root here.
-      unset SUDO_USER SUDO_UID SUDO_GID SUDO_COMMAND
       ${lib.optionalString (lib.elem "go" configuredSections) ''
         export PATH="${if preferHomebrew then brewBin else "${pkgs.go}/bin:${pkgs.git}/bin"}:$PATH"
         export CGO_ENABLED=0
