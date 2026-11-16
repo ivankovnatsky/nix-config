@@ -55,6 +55,7 @@
       "fzf"
       "imagemagick"
       "magic-wormhole"
+      "mas"
       "pandoc"
       "parallel"
       "pv"
