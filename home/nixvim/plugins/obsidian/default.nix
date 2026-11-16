@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   # https://github.com/nix-community/nixvim/blob/main/tests/test-sources/plugins/by-name/obsidian/default.nix#L65
   programs = {
@@ -14,7 +15,11 @@
         settings.workspaces = [
           {
             name = "Notes";
-            path = "~/Notes";
+            path =
+              if pkgs.stdenv.isDarwin then
+                "~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes"
+              else
+                "~/Notes";
           }
         ];
       };
