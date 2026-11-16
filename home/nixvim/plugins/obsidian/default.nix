@@ -16,7 +16,7 @@
           {
             name = "Notes";
             path =
-              if pkgs.stdenv.isDarwin then
+              if pkgs.stdenv.hostPlatform.isDarwin then
                 "~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes"
               else
                 "~/Notes";
