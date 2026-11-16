@@ -13,7 +13,7 @@ in
     cacheDir = "${storage}/.cache/qmd";
     waitForPath = storage;
     collections.notes = {
-      path = "${config.home.homeDirectory}/Notes";
+      path = "${config.home.homeDirectory}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes";
     };
   };
 
