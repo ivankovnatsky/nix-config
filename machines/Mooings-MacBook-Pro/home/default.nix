@@ -2,7 +2,7 @@
 
 {
   imports = [
-    # Unison ~/Notes bridge off for now; nixvim.nix points at the iCloud vault.
+    # Unison ~/Notes bridge off for now.
     # ../../../darwin/unison.nix
     ../../../home/amethyst
     ../../../home/atuin.nix
@@ -88,7 +88,6 @@
     ../../.mooing/home/kitty.nix
     ../../.mooing/home/man.nix
     ../../.mooing/home/nextdns
-    ../../.mooing/home/nixvim.nix
     ../../.mooing/home/packages.nix
     ../../.mooing/home/pi.nix
     ../../.mooing/home/piper.nix
@@ -101,6 +100,5 @@
     ../../.mooing/home/skills.nix
     ../../.mooing/home/sops.nix
     ../../.mooing/home/supertonic.nix
-    ../../.mooing/home/taskforge.nix
   ];
 }
