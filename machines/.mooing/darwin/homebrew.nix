@@ -68,6 +68,7 @@
       "ldns"
       "lsd"
       "magic-wormhole"
+      "mas"
       "nixfmt"
       "node"
       "nushell"
