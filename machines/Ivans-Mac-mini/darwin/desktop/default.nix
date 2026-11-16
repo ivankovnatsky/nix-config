@@ -14,10 +14,7 @@
     ../../../../modules/flags
     ../../../../modules/inventory
     ../../../../system/documentation.nix
-    ./accessibility.nix
-    ./fulldiskaccess.nix
     ./homebrew.nix
-    ./login-items.nix
     ./losslessswitcher.nix
     ./spotlight.nix
     ./users.nix

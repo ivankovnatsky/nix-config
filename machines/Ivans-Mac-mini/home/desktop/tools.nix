@@ -44,6 +44,31 @@ in
     toolsPrefix = storage;
 
     settings = {
+      settingsctl = {
+        path = "${pkgs.settingsctl}/bin/settings";
+        fullDiskAccess = [
+          "bash"
+          "determinate-nixd"
+          "kitty"
+          "Muxy"
+          "smbd"
+          "sops-install-secrets"
+          "Terminal"
+        ];
+        accessibility = [
+          "Amethyst"
+          "Hammerspoon"
+          "Mac Mouse Fix Helper"
+          "Muxy"
+          "Terminal"
+          "kitty"
+        ];
+        loginItems = [
+          "Hammerspoon"
+          "Mac Mouse Fix"
+        ];
+      };
+
       npm.packages = {
         "@earendil-works/pi-coding-agent" = { };
         "@openai/codex" = { };
