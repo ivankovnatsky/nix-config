@@ -52,6 +52,7 @@
     ../../../../home/starship
     ../../../../home/summarize.nix
     ../../../../home/syncthing.nix
+    ../../../../home/taskforge.nix
     ../../../../home/tmux.nix
     ../../../../home/treefmt.nix
     ../../../../home/xattr.nix

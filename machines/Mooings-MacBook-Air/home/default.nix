@@ -54,6 +54,7 @@
     # FIXME: Needs sops secrets (syncthing-devices); re-enable with sops.
     # ../../../home/syncthing-mgmt.nix
     ../../../home/syncthing.nix
+    ../../../home/taskforge.nix
     ../../../home/terminal-app.nix
     ../../../home/tmux.nix
     ../../../home/tools.nix
@@ -100,5 +101,6 @@
     ../../.mooing/home/skills.nix
     ../../.mooing/home/sops.nix
     ../../.mooing/home/supertonic.nix
+    ../../.mooing/home/taskforge.nix
   ];
 }
