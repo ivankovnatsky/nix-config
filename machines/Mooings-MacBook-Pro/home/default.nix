@@ -87,6 +87,7 @@
     ../../.mooing/home/homebrew-packages.nix
     ../../.mooing/home/kitty.nix
     ../../.mooing/home/man.nix
+    ../../.mooing/home/mise.nix
     ../../.mooing/home/nextdns
     ../../.mooing/home/packages.nix
     ../../.mooing/home/pi.nix
