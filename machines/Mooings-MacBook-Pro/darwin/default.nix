@@ -21,15 +21,12 @@
     ../../../modules/inventory
     ../../../system/documentation.nix
     ../../../system/time.nix
-    ../../.mooing/darwin/accessibility.nix
     ../../.mooing/darwin/aws-sso.nix
     ../../.mooing/darwin/dns.nix
     ../../.mooing/darwin/firefox-policies.nix
-    ../../.mooing/darwin/fulldiskaccess.nix
     ../../.mooing/darwin/git-identity.nix
     ../../.mooing/darwin/homebrew.nix
     ../../.mooing/darwin/hotspot.nix
-    ../../.mooing/darwin/login-items.nix
     ../../.mooing/darwin/nextdns
     ../../.mooing/darwin/rbw.nix
     ../../.mooing/darwin/siri.nix

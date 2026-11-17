@@ -98,6 +98,7 @@
     # FIXME: nix-config only for now; later consider Discord failure
     # notifications and Forgejo repos (home, notes) via sops.
     ../../.mooing/home/settings-daemon.nix
+    ../../.mooing/home/settingsctl.nix
     ../../.mooing/home/skills.nix
     ../../.mooing/home/sops.nix
     ../../.mooing/home/supertonic.nix
