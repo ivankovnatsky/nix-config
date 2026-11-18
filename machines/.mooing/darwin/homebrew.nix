@@ -102,6 +102,7 @@
       "vals"
       "watchman"
       "wget"
+      "wireguard-tools"
       "yazi"
       "python-yq"
       "zoxide"
@@ -126,6 +127,7 @@
       "Microsoft Excel" = 462058435;
       "Microsoft Word" = 462054704;
       "TaskForge - Obsidian Tasks" = 6744716215;
+      WireGuard = 1451685025;
     };
   };
 }
