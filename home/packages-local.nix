@@ -40,7 +40,7 @@
     statix-wrapper
     syncthing-mgmt
     tac
-    tasks
+    tasks-cli
     tmux-attach
     torrent-dl
     turnoff
