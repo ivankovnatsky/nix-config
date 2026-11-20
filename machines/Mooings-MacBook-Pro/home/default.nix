@@ -31,7 +31,6 @@
     ../../../home/lsd.nix
     ../../../home/mac-mouse-fix.nix
     ../../../home/mpv.nix
-    ../../../home/muxy
     # ../../../home/nix-registry.nix
     ../../../home/nixvim
     ../../../home/nixvim.nix

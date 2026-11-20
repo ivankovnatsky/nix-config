@@ -50,7 +50,6 @@ in
           "bash"
           "determinate-nixd"
           "kitty"
-          "Muxy"
           "smbd"
           "sops-install-secrets"
           "Terminal"
@@ -59,7 +58,6 @@ in
           "Amethyst"
           "Hammerspoon"
           "Mac Mouse Fix Helper"
-          "Muxy"
           "Terminal"
           "kitty"
         ];

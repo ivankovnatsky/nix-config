@@ -96,7 +96,6 @@
       "whatsapp"
       "hammerspoon"
       "kitty"
-      "muxy-app/tap/muxy"
       "mac-mouse-fix"
       "obsidian"
       "silicon-labs-vcp-driver"

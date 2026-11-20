@@ -116,9 +116,6 @@
       "hammerspoon"
       "whatsapp"
       "kitty"
-      # Macterm (thdxg/tap) was tried and dropped: cleaner than Muxy, but
-      # doesn't restore sessions after an app restart. Muxy for now.
-      "muxy-app/tap/muxy"
       "mac-mouse-fix"
       "obsidian"
       "microsoft-teams"

@@ -12,7 +12,7 @@
     purpose = "home";
     editor = "nvim";
     hotkeys = {
-      terminal = "Muxy";
+      terminal = "kitty";
       browser = "Firefox Developer Edition";
       shortcuts = [
         {

@@ -29,7 +29,6 @@
     ../../../../home/lsd.nix
     ../../../../home/mac-mouse-fix.nix
     ../../../../home/mpv.nix
-    ../../../../home/muxy
     ../../../../home/nextdns.nix
     ../../../../home/nix-registry.nix
     ../../../../home/nixvim
@@ -86,6 +85,4 @@
     ./tmux.nix
     ./tools.nix
   ];
-
-  local.muxy.cmdDigitSelectsProject = true;
 }

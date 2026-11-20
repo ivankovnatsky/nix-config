@@ -5,7 +5,6 @@
     path = "${pkgs.settingsctl}/bin/settings";
     fullDiskAccess = [
       "kitty"
-      "Muxy"
       "sshd-keygen-wrapper"
       "Terminal"
     ];
@@ -15,7 +14,6 @@
       "Hammerspoon"
       "kitty"
       "Mac Mouse Fix Helper"
-      "Muxy"
       "Terminal"
     ];
     loginItems = [
