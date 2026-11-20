@@ -91,7 +91,6 @@
               "keith/homebrew-formulae" = inputs.keith-homebrew-tap;
               "antoniorodr/homebrew-memo" = inputs.antoniorodr-homebrew-tap;
               "xwmx/homebrew-taps" = inputs.xwmx-homebrew-tap;
-              "muxy-app/homebrew-tap" = inputs.muxy-homebrew-tap;
               "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
               "raine/homebrew-workmux" = inputs.raine-homebrew-tap;
             };
@@ -104,7 +103,6 @@
               "keith/formulae"
               "antoniorodr/memo"
               "xwmx/taps"
-              "muxy-app/tap"
               "openclaw/tap"
               "raine/workmux"
             ];
@@ -201,7 +199,6 @@
               "keith/homebrew-formulae" = inputs.keith-homebrew-tap;
               "antoniorodr/homebrew-memo" = inputs.antoniorodr-homebrew-tap;
               "xwmx/homebrew-taps" = inputs.xwmx-homebrew-tap;
-              "muxy-app/homebrew-tap" = inputs.muxy-homebrew-tap;
               "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
               "raine/homebrew-workmux" = inputs.raine-homebrew-tap;
             };
@@ -211,7 +208,6 @@
               "keith/formulae"
               "antoniorodr/memo"
               "xwmx/taps"
-              "muxy-app/tap"
               "openclaw/tap"
               "raine/workmux"
             ];
@@ -274,7 +270,6 @@
               "keith/homebrew-formulae" = inputs.keith-homebrew-tap;
               "antoniorodr/homebrew-memo" = inputs.antoniorodr-homebrew-tap;
               "xwmx/homebrew-taps" = inputs.xwmx-homebrew-tap;
-              "muxy-app/homebrew-tap" = inputs.muxy-homebrew-tap;
               "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
             };
             mutableTaps = false;
@@ -283,7 +278,6 @@
               "keith/formulae"
               "antoniorodr/memo"
               "xwmx/taps"
-              "muxy-app/tap"
               "openclaw/tap"
             ];
           };

@@ -87,11 +87,6 @@
       flake = false;
     };
 
-    muxy-homebrew-tap = {
-      url = "github:muxy-app/homebrew-tap";
-      flake = false;
-    };
-
     openclaw-homebrew-tap = {
       url = "github:openclaw/homebrew-tap";
       flake = false;
