@@ -74,6 +74,7 @@
     ./dock.nix
     ./flags.nix
     ./homebrew-packages.nix
+    ./kitty.nix
     ./packages-darwin.nix
     ./packages-local.nix
     ./packages.nix
