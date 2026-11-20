@@ -97,6 +97,11 @@
       flake = false;
     };
 
+    raine-homebrew-tap = {
+      url = "github:raine/homebrew-workmux";
+      flake = false;
+    };
+
     nur-nixos-unstable = {
       url = "github:nix-community/NUR/main";
       inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";

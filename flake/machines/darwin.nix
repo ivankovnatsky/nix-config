@@ -93,6 +93,7 @@
               "xwmx/homebrew-taps" = inputs.xwmx-homebrew-tap;
               "muxy-app/homebrew-tap" = inputs.muxy-homebrew-tap;
               "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
+              "raine/homebrew-workmux" = inputs.raine-homebrew-tap;
             };
             mutableTaps = false;
             # Third-party taps above are pinned via flake inputs (mutableTaps
@@ -105,6 +106,7 @@
               "xwmx/taps"
               "muxy-app/tap"
               "openclaw/tap"
+              "raine/workmux"
             ];
           };
         }
@@ -201,6 +203,7 @@
               "xwmx/homebrew-taps" = inputs.xwmx-homebrew-tap;
               "muxy-app/homebrew-tap" = inputs.muxy-homebrew-tap;
               "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
+              "raine/homebrew-workmux" = inputs.raine-homebrew-tap;
             };
             mutableTaps = false;
             trust.taps = [
@@ -210,6 +213,7 @@
               "xwmx/taps"
               "muxy-app/tap"
               "openclaw/tap"
+              "raine/workmux"
             ];
           };
         }
