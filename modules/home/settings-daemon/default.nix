@@ -18,6 +18,7 @@ let
       "run"
     ]
     ++ (if cfg.autovolume.enable then [ "--autovolume" ] else [ "--no-autovolume" ])
+    ++ optional cfg.autovolume.raise "--autovolume-raise"
     ++ [
       "--autovolume-idle"
       (toString cfg.autovolume.idleSeconds)
@@ -67,6 +68,15 @@ in
         type = types.int;
         default = 6;
         description = "Volume percentage to lower to.";
+      };
+
+      raise = mkOption {
+        type = types.bool;
+        default = false;
+        description = ''
+          Also raise a volume below the threshold to it after the same
+          stretch of silence. The raise never goes above 10%.
+        '';
       };
     };
   };
