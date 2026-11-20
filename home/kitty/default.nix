@@ -28,6 +28,8 @@ let
     auto_reload_config -1
 
     macos_menubar_title_max_length 50
+    # Menu-bar title "<prefix>: <tab title>"; set the prefix with `wt <name>`
+    watcher ${pkgs.kitty-title-prefix}/kitty-title-prefix.py
     # https://github.com/kovidgoyal/kitty/issues/3458#issuecomment-1312957967
     # Make it look more like Terminal.app
     # macos_thicken_font 0.5
@@ -122,6 +124,11 @@ in
     lib.optionals pkgs.stdenv.hostPlatform.isLinux [
       kitty
     ];
+
+  # Prefix for the kitty menu-bar title of this OS window; `wt` clears it.
+  programs.fish.functions.wt.body = ''
+    kitty @ set-user-vars "title_prefix=$argv"
+  '';
 
   home.file = {
     ".config/kitty/kitty.conf" = {
