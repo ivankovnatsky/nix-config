@@ -1,0 +1,50 @@
+name: eval
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      darwin: ${{ steps.list.outputs.darwin }}
+      nixos: ${{ steps.list.outputs.nixos }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@v16
+      - id: list
+        run: |
+          echo "darwin=$(nix eval --json .#darwinConfigurations --apply builtins.attrNames)" >> "$GITHUB_OUTPUT"
+          echo "nixos=$(nix eval --json .#nixosConfigurations --apply builtins.attrNames)" >> "$GITHUB_OUTPUT"
+
+  darwin:
+    needs: discover
+    if: needs.discover.outputs.darwin != '[]'
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: ${{ fromJSON(needs.discover.outputs.darwin) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@v16
+      - run: nix eval --raw ".#darwinConfigurations.\"${{ matrix.machine }}\".system.drvPath"
+
+  nixos:
+    needs: discover
+    if: needs.discover.outputs.nixos != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: ${{ fromJSON(needs.discover.outputs.nixos) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@v16
+      - run: nix eval --raw ".#nixosConfigurations.\"${{ matrix.machine }}\".config.system.build.toplevel.drvPath"
