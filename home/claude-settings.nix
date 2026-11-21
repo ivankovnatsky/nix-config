@@ -31,6 +31,7 @@ in
     format = "json";
     content = claudeSettings;
     mode = "0644";
+    backup = false;
   };
 
   local.tools.settings.files = [
