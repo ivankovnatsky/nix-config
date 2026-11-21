@@ -33,7 +33,6 @@
 
     # Jira and Confluence
     confluence
-    jcli
     jira-custom
 
     # Misc
