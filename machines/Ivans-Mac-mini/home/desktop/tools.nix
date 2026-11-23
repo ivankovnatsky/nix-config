@@ -8,12 +8,13 @@ let
   homePath = config.home.homeDirectory;
   storage = config.flags.externalStoragePath;
   uvPythonDir = "${storage}/.local/share/uv/python";
+  uvCacheDir = "${storage}/.cache/uv";
 
   # Config files rather than env vars so `tools deploy` during activation
   # (no shell rc) uses the same locations.
   uvToml = pkgs.writeText "uv.toml" ''
     link-mode = "copy"
-    cache-dir = "${storage}/.cache/uv"
+    cache-dir = "${uvCacheDir}"
     python-preference = "only-managed"
   '';
 
@@ -33,6 +34,8 @@ in
 
   # uv.toml has no setting for this; the env var is the only knob.
   home.sessionVariables.UV_PYTHON_INSTALL_DIR = uvPythonDir;
+  # uv skips uv.toml under a temp HOME or --no-config; the env var still applies.
+  home.sessionVariables.UV_CACHE_DIR = uvCacheDir;
   home.activation.uvPythonInstallDir =
     lib.hm.dag.entryBetween [ "manageTools" ] [ "writeBoundary" ]
       ''
