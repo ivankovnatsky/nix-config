@@ -12,8 +12,8 @@
         # Create a wrapper for killall that ignores Dock
         REAL_KILLALL="$(command -v killall)"
         export REAL_KILLALL
-        mkdir -p /tmp/nix-darwin-no-dock-restart
-        cat > /tmp/nix-darwin-no-dock-restart/killall <<'EOF'
+        NO_DOCK_RESTART_DIR="$(mktemp -d -t nix-darwin-no-dock-restart.XXXXXX)"
+        cat > "$NO_DOCK_RESTART_DIR/killall" <<'EOF'
     #!/bin/bash
     # Filter out Dock from killall commands during activation
     if [[ "$*" == *"Dock"* ]]; then
@@ -23,12 +23,15 @@
       exec "$REAL_KILLALL" "$@"
     fi
     EOF
-        chmod +x /tmp/nix-darwin-no-dock-restart/killall
-        export PATH="/tmp/nix-darwin-no-dock-restart:$PATH"
+        chmod +x "$NO_DOCK_RESTART_DIR/killall"
+        export PATH="$NO_DOCK_RESTART_DIR:$PATH"
   '';
 
   system.activationScripts.postActivation.text = lib.mkAfter ''
     # Clean up the wrapper
-    rm -rf /tmp/nix-darwin-no-dock-restart
+    if [ -n "''${NO_DOCK_RESTART_DIR:-}" ]; then
+      export PATH="''${PATH#"$NO_DOCK_RESTART_DIR:"}"
+      rm -rf "$NO_DOCK_RESTART_DIR"
+    fi
   '';
 }
