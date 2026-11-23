@@ -15,8 +15,6 @@ in
       { path = "/System/Applications/Apps.app/"; }
       { path = "/Applications/Safari.app/"; }
       { path = "/System/Applications/Messages.app/"; }
-      { path = "/System/Applications/Mail.app/"; }
-      { path = "/System/Applications/Calendar.app/"; }
       { path = "/System/Applications/Contacts.app/"; }
       { path = "/System/Applications/iPhone Mirroring.app/"; }
       { path = "/System/Applications/App Store.app/"; }
@@ -44,6 +42,7 @@ in
       { path = "/Applications/TaskForge.app/"; }
       { path = "/Applications/WhatsApp.app/"; }
       { path = "/Applications/Microsoft Teams.app/"; }
+      { path = "/Applications/Microsoft Outlook.app/"; }
       { path = "/Applications/Microsoft Excel.app/"; }
       { path = "/Applications/Microsoft Word.app/"; }
 
