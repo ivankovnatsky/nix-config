@@ -28,6 +28,7 @@
     ../../.mooing/darwin/homebrew.nix
     ../../.mooing/darwin/hotspot.nix
     ../../.mooing/darwin/nextdns
+    ../../.mooing/darwin/outlook.nix
     ../../.mooing/darwin/rbw.nix
     ../../.mooing/darwin/siri.nix
     ./users.nix
