@@ -38,7 +38,6 @@ in
       { path = "/Applications/kitty.app/"; }
       { path = "/Applications/Firefox Developer Edition.app/"; }
       { path = "/Applications/Bitwarden.app/"; }
-      { path = "/Applications/Claude.app/"; }
       { path = "/Applications/Obsidian.app/"; }
       { path = "/Applications/TaskForge.app/"; }
       { path = "/Applications/WhatsApp.app/"; }
