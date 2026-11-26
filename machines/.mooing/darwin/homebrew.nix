@@ -118,6 +118,7 @@
       "kitty"
       "mac-mouse-fix"
       "obsidian"
+      "claude"
       "microsoft-teams"
       "session-manager-plugin"
     ];
