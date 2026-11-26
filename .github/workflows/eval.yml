@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: DeterminateSystems/nix-installer-action@v23
         with:
-          github-token: ${{ secrets.NIX_GITHUB_TOKEN || github.token }}
+          github-token: ${{ secrets.TOOLS_GITHUB_TOKEN || github.token }}
       - id: list
         run: |
           echo "darwin=$(nix eval --json .#darwinConfigurations --apply builtins.attrNames)" >> "$GITHUB_OUTPUT"
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: DeterminateSystems/nix-installer-action@v23
         with:
-          github-token: ${{ secrets.NIX_GITHUB_TOKEN || github.token }}
+          github-token: ${{ secrets.TOOLS_GITHUB_TOKEN || github.token }}
       - run: nix eval --raw ".#darwinConfigurations.\"${{ matrix.machine }}\".system.drvPath"
 
   nixos:
@@ -52,5 +52,5 @@ jobs:
       - uses: actions/checkout@v7
       - uses: DeterminateSystems/nix-installer-action@v23
         with:
-          github-token: ${{ secrets.NIX_GITHUB_TOKEN || github.token }}
+          github-token: ${{ secrets.TOOLS_GITHUB_TOKEN || github.token }}
       - run: nix eval --raw ".#nixosConfigurations.\"${{ matrix.machine }}\".config.system.build.toplevel.drvPath"
