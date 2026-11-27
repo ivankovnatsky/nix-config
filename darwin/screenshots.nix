@@ -18,6 +18,9 @@ in
     location-screenrecording = location;
   };
 
+  # Floating thumbnail stays 2s instead of ~5s (undocumented, tested on macOS 27).
+  system.defaults.CustomUserPreferences."com.apple.screencaptureui".thumbnailExpiration = 2.0;
+
   # nix-darwin only writes the default; screencapture needs the directory.
   system.activationScripts.postActivation.text = ''
     [ -d ${dir} ] || install -d -o ${lib.escapeShellArg user} -g staff ${dir}
