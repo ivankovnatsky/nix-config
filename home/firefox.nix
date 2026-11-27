@@ -7,6 +7,10 @@
   # Place sidebar on the left
   "sidebar.position_start" = true;
 
+  # Sidebar tools: drop bookmarks, history, synced tabs and passwords;
+  # keep AI chat and Bitwarden.
+  "sidebar.main.tools" = "opentabs,aichat,{446900e4-71c2-419f-a6a7-df9c091e268b}";
+
   # Restore previous session (tabs and windows)
   "browser.startup.page" = 3;
 
