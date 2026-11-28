@@ -9,10 +9,10 @@
       enable = true;
       nssmdns4 = true; # Enable .local hostname resolution via mDNS for IPv4
       nssmdns6 = true; # Enable .local hostname resolution via mDNS for IPv6
-      publish = {
-        enable = true;
-        addresses = true;
-        workstation = true;
+      settings.publish = {
+        disable-publishing = false;
+        publish-addresses = true;
+        publish-workstation = true;
       };
       # Allow discovery of services on the network
       openFirewall = true;
