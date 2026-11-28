@@ -76,7 +76,6 @@ in
         "@bitwarden/cli" = { };
         "@steipete/summarize" = { };
         "@xai-official/grok" = { };
-        hunkdiff.binary = "hunk";
       };
 
       # Python packages via uv tool install
