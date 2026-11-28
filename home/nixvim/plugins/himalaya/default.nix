@@ -3,7 +3,7 @@
 {
   programs.nixvim = {
     extraPlugins = [
-      pkgs.vimPlugins.himalaya-vim
+      pkgs.vimPlugins.himalaya-vim9
     ];
   };
 }
