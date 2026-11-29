@@ -105,35 +105,36 @@
                 # Milliseconds; 0 means no limit. Not exposed as a
                 # plasma-manager option, so it goes through `settings`.
                 settings.Appearance.updateRateLimit = 5000;
+                # Alpha 0 hides the text-only face's colour bar before each label.
                 sensors = [
                   {
                     name = "cpu/all/usage";
-                    color = "255,255,255";
+                    color = "255,255,255,0";
                     label = "💻";
                   }
                   {
                     name = "memory/physical/usedPercent";
-                    color = "255,255,255";
+                    color = "255,255,255,0";
                     label = "🧠";
                   }
                   {
                     name = "disk/all/read";
-                    color = "255,255,255";
+                    color = "255,255,255,0";
                     label = "💾↓";
                   }
                   {
                     name = "disk/all/write";
-                    color = "255,255,255";
+                    color = "255,255,255,0";
                     label = "💾↑";
                   }
                   {
                     name = "network/all/download";
-                    color = "255,255,255";
+                    color = "255,255,255,0";
                     label = "🌐↓";
                   }
                   {
                     name = "network/all/upload";
-                    color = "255,255,255";
+                    color = "255,255,255,0";
                     label = "🌐↑";
                   }
                 ];
