@@ -101,41 +101,41 @@
               systemMonitor = {
                 showTitle = false;
                 showLegend = false;
-                displayStyle = "org.kde.ksysguard.textonly";
+                displayStyle = "local.textonly.compact";
                 # Milliseconds; 0 means no limit. Not exposed as a
                 # plasma-manager option, so it goes through `settings`.
                 settings.Appearance.updateRateLimit = 5000;
-                # Alpha 0 hides the text-only face's colour bar before each label.
+                # Labels are Nerd Font glyphs (md-cpu_64_bit, md-memory, md-harddisk, md-web).
                 sensors = [
                   {
                     name = "cpu/all/usage";
                     color = "255,255,255,0";
-                    label = "💻";
+                    label = "󰻠";
                   }
                   {
                     name = "memory/physical/usedPercent";
                     color = "255,255,255,0";
-                    label = "🧠";
+                    label = "󰍛";
                   }
                   {
                     name = "disk/all/read";
                     color = "255,255,255,0";
-                    label = "💾↓";
+                    label = "󰋊↓";
                   }
                   {
                     name = "disk/all/write";
                     color = "255,255,255,0";
-                    label = "💾↑";
+                    label = "↑";
                   }
                   {
                     name = "network/all/download";
                     color = "255,255,255,0";
-                    label = "🌐↓";
+                    label = "󰖟 ↓";
                   }
                   {
                     name = "network/all/upload";
                     color = "255,255,255,0";
-                    label = "🌐↑";
+                    label = "↑";
                   }
                 ];
               };
@@ -316,6 +316,11 @@
       fi
     fi
   '';
+
+  # Text-only face that sizes values to their text instead of the unit's
+  # longest possible value, and drops the colour indicator.
+  home.file.".local/share/ksysguard/sensorfaces/local.textonly.compact".source =
+    ./sensorfaces/local.textonly.compact;
 
   # Manage Bluetooth configuration file
   # home.file.".config/bluedevilglobalrc".text = ''
