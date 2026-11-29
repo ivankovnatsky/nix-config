@@ -10,6 +10,7 @@
         "@openai/codex" = { };
         "@bitwarden/cli" = { };
         "@steipete/summarize" = { };
+        "@xai-official/grok" = { };
       };
 
       uv.packages = {

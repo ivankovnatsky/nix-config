@@ -10,6 +10,7 @@
     ../../../../home/ghorg.nix
     ../../../../home/git
     ../../../../home/go.nix
+    ../../../../home/grok.nix
     ../../../../home/gwq.nix
     ../../../../home/home-session-vars.nix
     ../../../../home/kitty
