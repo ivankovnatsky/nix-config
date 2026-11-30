@@ -11,9 +11,4 @@
     device = "/dev/mapper/crypted-storage0";
     fsType = "ext4";
   };
-
-  systemd.tmpfiles.rules = [
-    "d /storage0/data 0755 root users -"
-    "d /storage0/data/.scripts 0755 ivan users -"
-  ];
 }
