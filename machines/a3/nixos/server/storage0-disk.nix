@@ -11,19 +11,8 @@
     fsType = "ext4";
   };
 
-  fileSystems."/storage/data/backup" = {
-    device = "/storage0/data/backup";
-    fsType = "none";
-    options = [
-      "bind"
-      "x-systemd.requires-mounts-for=/storage0/data/backup"
-    ];
-  };
-
   systemd.tmpfiles.rules = [
     "d /storage0/data 0755 root users -"
-    # Backup uploads land here; needs ivan-owned dir.
-    "d /storage0/data/backup 0755 ivan users -"
     "d /storage0/data/.scripts 0755 ivan users -"
   ];
 }
