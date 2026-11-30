@@ -17,6 +17,7 @@
   systemd.tmpfiles.rules = [
     "d /storage/data 0755 root users -"
     "d /storage/data/tmp 1777 root root -"
+    "d /storage/data/backup 0755 ivan users -"
     "d /storage/data/games 0755 ivan users -"
     "d /storage/data/games/SteamLibrary 0755 ivan users -"
   ];
