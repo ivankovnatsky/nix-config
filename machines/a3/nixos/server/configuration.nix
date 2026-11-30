@@ -25,6 +25,7 @@
     initrd = {
       luks.devices.crypted = {
         device = "/dev/disk/by-uuid/e2e28bab-53df-4636-ad2e-20235d4101b9";
+        allowDiscards = true;
       };
     };
   };

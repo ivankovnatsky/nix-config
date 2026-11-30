@@ -1,6 +1,7 @@
 {
   boot.initrd.luks.devices."crypted-storage" = {
     device = "/dev/disk/by-uuid/8b23078c-481c-410f-a90c-88348b982ec1";
+    allowDiscards = true;
     crypttabExtraOpts = [ "tpm2-device=auto" ];
   };
 
