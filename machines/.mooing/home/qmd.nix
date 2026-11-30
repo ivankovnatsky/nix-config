@@ -13,6 +13,9 @@ in
   # Runs at :30, after brctl-download-notes (:00) pulls the vault down from iCloud.
   local.qmd = {
     enable = true;
+    # qmd's default generate model is a Qwen3 fine-tune; gemma-3 is Google.
+    # Rerank stays default: the BERT rerankers tested score flat in qmd 2.8.3.
+    models.generate = "hf:ggml-org/gemma-3-1b-it-GGUF/gemma-3-1b-it-Q4_K_M.gguf";
     collections.notes = {
       path = "${home}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes";
     };
