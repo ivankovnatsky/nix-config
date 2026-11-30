@@ -25,6 +25,23 @@ let
       fi
     '') cfg.collections
   );
+
+  # qmd pins the models it resolves into index.yml (config beats QMD_*_MODEL
+  # env vars) and rewrites the block only when a key is missing or differs, so
+  # set the configured keys in it, in one perl write; other keys stay.
+  modelLines = concatStrings (
+    mapAttrsToList (k: v: optionalString (v != null) "  ${k}: ${v}\n") cfg.models
+  );
+  syncModels = optionalString (modelLines != "") ''
+    index="''${XDG_CONFIG_HOME:-$HOME/.config}/qmd/index.yml"
+    if [ -f "$index" ]; then
+      QMD_MODELS=${escapeShellArg modelLines} /usr/bin/perl -0pi -e '
+        my $m = $ENV{QMD_MODELS};
+        for my $k ($m =~ /^  (\w+):/mg) { 1 while s/^(models:\n(?:[ \t]+.*\n)*?)  \Q$k\E:.*\n/$1/m }
+        s/^models:\n/models:\n$m/m or $_ .= "models:\n$m";
+      ' "$index"
+    fi
+  '';
 in
 {
   options.local.qmd = {
@@ -60,6 +77,16 @@ in
       '';
     };
 
+    models = genAttrs [ "embed" "generate" "rerank" ] (
+      kind:
+      mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = "hf:<owner>/<repo>/<file>.gguf";
+        description = "qmd ${kind} model URI; null keeps qmd's default.";
+      }
+    );
+
     waitForPath = mkOption {
       type = types.nullOr types.str;
       default = null;
@@ -81,7 +108,7 @@ in
       inherit (cfg) waitForPath;
       dataDir = cfg.cacheDir;
       environment.PATH = "${config.local.tools.toolsPrefix}/.npm/bin:${nodeBin}:/usr/bin:/bin";
-      preStart = syncCollections;
+      preStart = syncCollections + syncModels;
       # No `qmd cleanup`: on 2.8.3 it permanently drops docs that a run with
       # the vault path missing marked inactive (tobi/qmd#989).
       command = "/bin/bash -c 'qmd update && qmd embed'";
