@@ -11,7 +11,7 @@ let
   cfg = config.local.agentSessions;
   home = config.home.homeDirectory;
   configFile = (pkgs.formats.json { }).generate "agent-sessions.json" {
-    inherit (cfg) dir sources;
+    inherit (cfg) dir sources full;
   };
 in
 {
@@ -34,6 +34,12 @@ in
       };
       description = "Transcript dir per agent (claude, codex, pi, grok); missing dirs are skipped.";
     };
+
+    full = mkOption {
+      type = types.bool;
+      default = false;
+      description = "Write full transcripts to md/ (untruncated messages, thinking, tool calls and unredacted tool output, subagent files) instead of user and assistant text only. About 25x the size; switching rewrites every file once.";
+    };
   };
 
   config = mkIf cfg.enable {
@@ -47,7 +53,14 @@ in
 
     local.qmd.collections.sessions = {
       path = "${cfg.dir}/md";
-      context = "Past agent sessions (Claude Code, Codex, Grok, pi): user and assistant text only";
+      context =
+        "Past agent sessions (Claude Code, Codex, Grok, pi): "
+        + (
+          if cfg.full then
+            "full transcripts with thinking, tool calls and output, and subagents"
+          else
+            "user and assistant text only"
+        );
     };
 
     # Runs in the hourly qmd-update job, before qmd adds collections and
