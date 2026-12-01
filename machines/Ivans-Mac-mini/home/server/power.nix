@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   local.launchd.services.auto-poweroff = {
-    enable = true;
+    enable = false;
     command = "${pkgs.homelab}/bin/homelab auto-shutdown";
     runAtLoad = false;
     keepAlive = false;
@@ -14,7 +14,7 @@
   };
 
   local.launchd.services.auto-poweroff-notify = {
-    enable = true;
+    enable = false;
     command = "${pkgs.homelab}/bin/homelab auto-notify";
     runAtLoad = false;
     keepAlive = false;

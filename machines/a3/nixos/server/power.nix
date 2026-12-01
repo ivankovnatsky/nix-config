@@ -2,6 +2,7 @@
 
 {
   systemd.timers.auto-poweroff = {
+    enable = false;
     description = "Daily auto power-off at 22:20";
     wantedBy = [ "timers.target" ];
     timerConfig = {
@@ -19,6 +20,7 @@
   };
 
   systemd.timers.auto-poweroff-notify = {
+    enable = false;
     description = "Daily auto power-off notification at 22:10";
     wantedBy = [ "timers.target" ];
     timerConfig = {
