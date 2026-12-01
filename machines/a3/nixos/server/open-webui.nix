@@ -1,5 +1,7 @@
 { config, ... }:
-
+let
+  stateDir = "/storage/data/system/var/lib/private/open-webui";
+in
 {
   # WEBUI_URL needs the public domain so OAuth redirects and email/link
   # generation work correctly. external-domain is a sops secret, so render it
@@ -13,6 +15,7 @@
 
   services.open-webui = {
     enable = true;
+    inherit stateDir;
     host = "0.0.0.0";
     port = 8091;
     openFirewall = true;
@@ -29,4 +32,25 @@
       ENABLE_VERSION_UPDATE_CHECK = "false";
     };
   };
+
+  users.users.open-webui = {
+    isSystemUser = true;
+    group = "open-webui";
+    home = stateDir;
+  };
+  users.groups.open-webui = { };
+
+  systemd.services.open-webui = {
+    unitConfig.RequiresMountsFor = "/storage";
+    serviceConfig = {
+      User = "open-webui";
+      Group = "open-webui";
+      ReadWritePaths = [ stateDir ];
+    };
+  };
+
+  systemd.tmpfiles.rules = [
+    "d ${stateDir} 0700 open-webui open-webui -"
+    "Z ${stateDir} - open-webui open-webui -"
+  ];
 }
