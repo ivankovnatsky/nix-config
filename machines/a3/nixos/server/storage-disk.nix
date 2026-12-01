@@ -22,5 +22,7 @@
     "d /storage/data/.scripts 0755 ivan users -"
     "d /storage/data/games 0755 ivan users -"
     "d /storage/data/games/SteamLibrary 0755 ivan users -"
+    "d /storage/data/games/Others 0755 ivan users -"
+    "d /storage/data/system 0755 root root -"
   ];
 }
