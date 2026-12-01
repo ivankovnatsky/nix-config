@@ -19,10 +19,6 @@ in
     ];
   };
 
-  # Same ids the DynamicUser had, so the copied files need no chown.
-  users.users.ollama.uid = 61547;
-  users.groups.ollama.gid = 61547;
-
   systemd.services.ollama.unitConfig.RequiresMountsFor = "/storage";
 
   # The service user must traverse every parent of its home.
@@ -31,5 +27,6 @@ in
     "d /storage/data/system/var/lib 0755 root root -"
     "d /storage/data/system/var/lib/private 0755 root root -"
     "d ${home} 0700 ollama ollama -"
+    "Z ${home} - ollama ollama -"
   ];
 }
