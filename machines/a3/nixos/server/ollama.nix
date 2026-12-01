@@ -21,11 +21,7 @@ in
 
   systemd.services.ollama.unitConfig.RequiresMountsFor = "/storage";
 
-  # The service user must traverse every parent of its home.
   systemd.tmpfiles.rules = [
-    "d /storage/data/system/var 0755 root root -"
-    "d /storage/data/system/var/lib 0755 root root -"
-    "d /storage/data/system/var/lib/private 0755 root root -"
     "d ${home} 0700 ollama ollama -"
     "Z ${home} - ollama ollama -"
   ];

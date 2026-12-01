@@ -24,5 +24,9 @@
     "d /storage/data/games/SteamLibrary 0755 ivan users -"
     "d /storage/data/games/Others 0755 ivan users -"
     "d /storage/data/system 0755 root root -"
+    # Service users must traverse every parent of their homes.
+    "d /storage/data/system/var 0755 root root -"
+    "d /storage/data/system/var/lib 0755 root root -"
+    "d /storage/data/system/var/lib/private 0755 root root -"
   ];
 }
