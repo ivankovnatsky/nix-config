@@ -28,5 +28,6 @@
     "d /storage/data/system/var 0755 root root -"
     "d /storage/data/system/var/lib 0755 root root -"
     "d /storage/data/system/var/lib/private 0755 root root -"
+    "d /storage/data/system/var/lib/postgresql 0755 root root -"
   ];
 }
