@@ -32,6 +32,8 @@ in
     content = claudeSettings;
     mode = "0644";
     backup = false;
+    # Disabled: Claude writes sensitive data here (e.g. autoMode), so the live file is edited locally.
+    skip = true;
   };
 
   local.tools.settings.files = [
