@@ -115,6 +115,7 @@
       "amethyst"
       "hammerspoon"
       "whatsapp"
+      "signal"
       "kitty"
       "mac-mouse-fix"
       "obsidian"
