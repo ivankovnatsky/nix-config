@@ -55,19 +55,10 @@ in
     };
   };
 
-  config = mkIf cfg.enable (
-    let
-      # Serialize dock entries to JSON for dock-mgmt
-      entriesJSON = builtins.toJSON cfg.entries;
-    in
-    {
-      local.launchd.services.dock-mgmt = {
-        enable = true;
-        label = "com.ivankovnatsky.dock-mgmt";
-        command = "${pkgs.dock-mgmt}/bin/dock-mgmt '${entriesJSON}'";
-        runAtLoad = true; # Run when agent is loaded/reloaded on rebuild
-        keepAlive = false; # One-shot job - exit after completion
-      };
-    }
-  );
+  config = mkIf cfg.enable {
+    home.activation.dockMgmt = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run ${pkgs.dock-mgmt}/bin/dock-mgmt ${lib.escapeShellArg (builtins.toJSON cfg.entries)} \
+        || echo "dock-mgmt failed, Dock left as is" >&2
+    '';
+  };
 }

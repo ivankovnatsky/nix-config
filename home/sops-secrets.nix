@@ -7,10 +7,6 @@
     key = "email";
   };
 
-  sops.secrets.openai-api-key = {
-    key = "openaiApiKey";
-  };
-
   sops.secrets.anthropic-api-key = {
     key = "anthropicApiKey";
   };
@@ -21,14 +17,6 @@
 
   sops.secrets.external-domain = {
     key = "externalDomain";
-  };
-
-  sops.secrets.bitwarden-session = {
-    key = "bitwardenSession";
-  };
-
-  sops.secrets.gh-mcp-token = {
-    key = "ghMcpToken";
   };
 
   sops.secrets.miniserve-username = {
@@ -45,14 +33,6 @@
 
   sops.secrets.forgejo-token = {
     key = "forgejo/users/forgejoUser/token";
-  };
-
-  sops.secrets.steam-username = {
-    key = "steam/username";
-  };
-
-  sops.secrets.steam-password = {
-    key = "steam/password";
   };
 
   sops.secrets.discord-webhook-rebuild = {

@@ -33,7 +33,10 @@
     nvim-find-edit
     path-copy
     ps-top
-    reboot
+    (runCommand "reboot-host" { } ''
+      mkdir -p $out/bin
+      ln -s ${reboot}/bin/reboot $out/bin/reboot-host
+    '')
     rebuild
     reposync
     settingsctl
