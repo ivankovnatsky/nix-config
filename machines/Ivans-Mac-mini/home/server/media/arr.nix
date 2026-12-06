@@ -35,6 +35,8 @@ in
   '';
   environment = {
     DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = "1";
+    # The app lives in the read-only store; its own updater must not run.
+    "${lib.toUpper name}__UPDATE__MECHANISM" = "External";
   }
   // environment;
   command = "${lib.getExe' package binary} -nobrowser -data=${dataDir}";
