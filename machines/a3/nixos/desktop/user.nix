@@ -10,7 +10,6 @@
     shell = pkgs.fish;
     linger = true;
     openssh.authorizedKeys.keys = [
-      config.inventory.sshKeys.air
       config.inventory.sshKeys.mini
     ];
   };

@@ -1,6 +1,4 @@
 {
-  config,
-  lib,
   username,
   pkgs,
   ...
@@ -14,9 +12,6 @@
     home = "/var/lib/nixbuilder";
     createHome = true;
     shell = pkgs.bash;
-    openssh.authorizedKeys.keys = lib.filter (k: k != "") [
-      config.inventory.sshKeys.air
-    ];
   };
 
   users.groups.nixbuilder = { };
