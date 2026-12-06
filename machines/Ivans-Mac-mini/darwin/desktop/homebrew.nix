@@ -86,6 +86,10 @@
       "statix"
       "treefmt"
       "yazi"
+      "cf-terraforming"
+      "flarectl"
+      "opentofu"
+      "terraform-docs"
     ];
     casks = [
       "amethyst"

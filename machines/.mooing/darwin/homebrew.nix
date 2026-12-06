@@ -107,6 +107,10 @@
       "yazi"
       "python-yq"
       "zoxide"
+      "cf-terraforming"
+      "flarectl"
+      "opentofu"
+      "terraform-docs"
     ];
     casks = [
       "firefox@developer-edition"
