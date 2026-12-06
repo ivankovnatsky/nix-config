@@ -1,20 +1,22 @@
-{ config, ... }:
+{ pkgs, ... }:
 
-let
-  user = config.system.primaryUser;
-  # No defaults/pmset key for the Charge Limit slider; a Shortcuts action can
-  # set it. Create the shortcut by hand once per Mac; skipped if missing.
-  chargeLimitShortcut = "Set Battery Charge Limit";
-  asUser = ''launchctl asuser "$(id -u -- ${user})" sudo --user=${user} --'';
-in
 {
   # Laptops only; Mac mini has no battery
   system.defaults.controlcenter.BatteryShowPercentage = true;
 
-  system.activationScripts.postActivation.text = ''
-    if ${asUser} shortcuts list | grep -Fxq '${chargeLimitShortcut}'; then
-      echo >&2 "setting battery charge limit..."
-      ${asUser} shortcuts run '${chargeLimitShortcut}' || true
-    fi
-  '';
+  # No defaults/pmset key for the Charge Limit slider; a Shortcuts action can
+  # set it. Create the shortcut by hand once per Mac; skipped if missing.
+  # Runs at login and when this agent changes. The command is a store path so
+  # the tools cutover (nixDarwin.takeOver) removes this agent.
+  launchd.user.agents.battery-charge-limit.serviceConfig = {
+    ProgramArguments = [
+      "${pkgs.writeShellScript "battery-charge-limit" ''
+        if /usr/bin/shortcuts list | /usr/bin/grep -Fxq "Set Battery Charge Limit"; then
+          /usr/bin/shortcuts run "Set Battery Charge Limit"
+        fi
+      ''}"
+    ];
+    RunAtLoad = true;
+    KeepAlive = false;
+  };
 }
