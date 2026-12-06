@@ -192,8 +192,8 @@ in
       # (used to scroll in less) hits the shell and exits the terminal instead
       iniContent.core.pager = lib.mkForce "LESS=R delta";
 
-      # Only when sops provides the Forgejo secrets (absent on machines without
-      # a sops identity, e.g. Mooings-MacBook-Pro).
+      # Only when sops provides the Forgejo secrets (the mooing laptops have
+      # sops but not these).
       settings.credential.helper = lib.mkIf (
         config.sops.secrets ? external-domain
       ) "${forgejoCredentialHelper}";
