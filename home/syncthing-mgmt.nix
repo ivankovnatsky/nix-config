@@ -30,8 +30,6 @@ in
       "a3"
       "Ivans-iPhone"
       "Ivans-Mac-mini"
-      "Ivans-MacBook-Air"
-      "Ivans-MacBook-Pro"
     ];
 
     # Notes is not synced via Syncthing on darwin machines:

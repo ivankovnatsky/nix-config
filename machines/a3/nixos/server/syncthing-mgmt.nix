@@ -28,8 +28,6 @@
       "a3"
       "Ivans-iPhone"
       "Ivans-Mac-mini"
-      "Ivans-MacBook-Pro"
-      "Ivans-MacBook-Air"
       "Mooings-iPhone"
     ];
 
