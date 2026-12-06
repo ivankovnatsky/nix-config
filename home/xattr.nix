@@ -10,6 +10,7 @@ in
     enable = true;
     runAtLoad = true;
     keepAlive = false;
-    command = "/bin/bash -c '/usr/bin/xattr -w \"com.apple.fileprovider.pinned#PX\" 1 ${pathArgs}'";
+    # Missing folders are skipped so one absent path doesn't fail the job.
+    command = "/bin/bash -c 'for p in ${pathArgs}; do if [ -d \"$p\" ]; then /usr/bin/xattr -w \"com.apple.fileprovider.pinned#PX\" 1 \"$p\"; fi; done'";
   };
 }
