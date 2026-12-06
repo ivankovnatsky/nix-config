@@ -52,6 +52,18 @@ in
         branch = "main";
       }
       {
+        path = "${config.home.homeDirectory}/Sources/github.com/ivankovnatsky/infra";
+        remote = "origin";
+        remoteUrl = "https://github.com/ivankovnatsky/infra.git";
+        branch = "main";
+      }
+      {
+        path = "${config.home.homeDirectory}/Sources/github.com/ivankovnatsky/username";
+        remote = "origin";
+        remoteUrl = "https://github.com/ivankovnatsky/username.git";
+        branch = "main";
+      }
+      {
         path = "${config.home.homeDirectory}/Notes";
         remote = "origin";
         remoteUrl = "https://forgejo.@domain@/@username@/notes.git";
