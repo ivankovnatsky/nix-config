@@ -11,7 +11,6 @@
     [
       genpass
       go-grip
-      ssh-to-age
     ]
     ++ lib.optionals (!config.flags.preferHomebrew) [
       age

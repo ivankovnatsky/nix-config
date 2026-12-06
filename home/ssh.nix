@@ -21,6 +21,5 @@
       $DRY_RUN_CMD ${pkgs.openssh}/bin/ssh-keygen -t ed25519 -f "${config.home.homeDirectory}/.ssh/id_ed25519" -N ""
       echo "Generated new SSH key."
     fi
-    echo "age public key: $($DRY_RUN_CMD ${pkgs.ssh-to-age}/bin/ssh-to-age < "${config.home.homeDirectory}/.ssh/id_ed25519.pub")"
   '';
 }
