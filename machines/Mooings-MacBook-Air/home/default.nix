@@ -27,6 +27,7 @@
     ../../../home/hammerspoon/menubar.nix
     ../../../home/hammerspoon/sysstats.nix
     ../../../home/home-session-vars.nix
+    ../../../home/hunk.nix
     ../../../home/kitty
     ../../../home/lsd.nix
     ../../../home/mac-mouse-fix.nix
