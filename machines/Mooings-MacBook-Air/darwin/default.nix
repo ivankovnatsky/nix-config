@@ -8,6 +8,7 @@
     ../../../darwin/fonts.nix
     ../../../darwin/git.nix
     # ../../../darwin/homebrew.nix
+    ../../../darwin/homebrew-shellenv.nix
     ../../../darwin/init.nix
     ../../../darwin/nix.nix
     ../../../darwin/no-dock-restart.nix
@@ -25,7 +26,6 @@
     ../../.mooing/darwin/dns.nix
     ../../.mooing/darwin/firefox-policies.nix
     ../../.mooing/darwin/git-identity.nix
-    ../../.mooing/darwin/homebrew.nix
     ../../.mooing/darwin/hotspot.nix
     ../../.mooing/darwin/nextdns
     ../../.mooing/darwin/outlook.nix

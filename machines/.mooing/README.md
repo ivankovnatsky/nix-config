@@ -104,10 +104,6 @@ sops machines/.mooing/secrets/default.yaml
 
 ## Homebrew Package Management
 
-### Update Workflow
-
-1. Update homebrew flakes to get latest package definitions:
-
-   ```console
-   make flake-update-homebrew
-   ```
+The list lives in `machines/.mooing/brew-list.nix`. Both laptops install it with
+the `tools` CLI (`machines/.mooing/home/brew.nix`) on a regular Homebrew
+install, not nix-darwin `homebrew` or nix-homebrew.
