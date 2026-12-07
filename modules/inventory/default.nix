@@ -13,24 +13,10 @@ with lib;
           hostName = config.networking.hostName or "";
         in
         {
-          "Ivans-MacBook-Air" = config.inventory.airIp;
-          "Ivans-MacBook-Pro" = config.inventory.proIp;
           "Ivans-Mac-mini" = config.inventory.miniIp;
           "a3" = config.inventory.a3Ip;
         }
         .${hostName} or "";
-    };
-
-    airIp = mkOption {
-      type = types.str;
-      description = "Air IP address";
-      default = "192.168.50.8";
-    };
-
-    proIp = mkOption {
-      type = types.str;
-      description = "Pro IP address";
-      default = "192.168.50.7";
     };
 
     miniIp = mkOption {
