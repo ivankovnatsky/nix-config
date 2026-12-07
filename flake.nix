@@ -39,10 +39,10 @@
       inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";
     };
 
-    # nix-homebrew pins brew 7.0.4, which can't parse homebrew-core's
+    # Pin brew ahead of nix-homebrew's own pin; older brew can't parse homebrew-core's
     # `resource "...", :test` (crashes with "undefined method 'new' for Symbol").
     brew-src = {
-      url = "github:Homebrew/brew/7.0.10";
+      url = "github:Homebrew/brew/7.0.19";
       flake = false;
     };
 
