@@ -39,39 +39,6 @@
       inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";
     };
 
-    # Pin brew ahead of nix-homebrew's own pin; older brew can't parse homebrew-core's
-    # `resource "...", :test` (crashes with "undefined method 'new' for Symbol").
-    brew-src = {
-      url = "github:Homebrew/brew/7.0.19";
-      flake = false;
-    };
-
-    # https://github.com/zhaofengli/nix-homebrew
-    nix-homebrew = {
-      url = "github:zhaofengli/nix-homebrew";
-      inputs.brew-src.follows = "brew-src";
-    };
-
-    homebrew-core = {
-      url = "github:homebrew/homebrew-core";
-      flake = false;
-    };
-
-    homebrew-cask = {
-      url = "github:homebrew/homebrew-cask";
-      flake = false;
-    };
-
-    homebrew-bundle = {
-      url = "github:homebrew/homebrew-bundle";
-      flake = false;
-    };
-
-    openclaw-homebrew-tap = {
-      url = "github:openclaw/homebrew-tap";
-      flake = false;
-    };
-
     nur-nixos-unstable = {
       url = "github:nix-community/NUR/main";
       inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";

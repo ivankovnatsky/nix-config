@@ -178,31 +178,6 @@
         system.primaryUser = "ivan";
       }
 
-      # Homebrew module
-      inputs.nix-homebrew.darwinModules.nix-homebrew
-      (
-        { config, ... }:
-        {
-          homebrew.taps = builtins.attrNames config.nix-homebrew.taps;
-          nix-homebrew = {
-            enable = true;
-            enableRosetta = true;
-            user = "ivan";
-            autoMigrate = true;
-            taps = {
-              "homebrew/homebrew-core" = inputs.homebrew-core;
-              "homebrew/homebrew-cask" = inputs.homebrew-cask;
-              "homebrew/homebrew-bundle" = inputs.homebrew-bundle;
-              "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
-            };
-            mutableTaps = false;
-            trust.taps = [
-              "openclaw/tap"
-            ];
-          };
-        }
-      )
-
       # Home Manager module
       inputs.home-manager-darwin-unstable.darwinModules.home-manager
       {

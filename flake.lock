@@ -1,22 +1,5 @@
 {
   "nodes": {
-    "brew-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796238106,
-        "narHash": "sha256-/LbBJzW/AHA5b12oEXrWjcI4poKsE+eaKmRjRtcSHFY=",
-        "owner": "Homebrew",
-        "repo": "brew",
-        "rev": "b8443ca5951c6e793802490f83ebfab3c45aa338",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Homebrew",
-        "ref": "7.0.19",
-        "repo": "brew",
-        "type": "github"
-      }
-    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -197,54 +180,6 @@
         "type": "github"
       }
     },
-    "homebrew-bundle": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1745335228,
-        "narHash": "sha256-TIKR2UgtyUmHLNZp255/vLs+1I10hXe+sciMEbAGFwE=",
-        "owner": "homebrew",
-        "repo": "homebrew-bundle",
-        "rev": "a3265c84b232e13048ecbf6fc18a2eedfadbeb08",
-        "type": "github"
-      },
-      "original": {
-        "owner": "homebrew",
-        "repo": "homebrew-bundle",
-        "type": "github"
-      }
-    },
-    "homebrew-cask": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796618905,
-        "narHash": "sha256-cXIUqsBm7ebIoMGfsKA3qfu0SJQqJ6005yHYG1S9Zsw=",
-        "owner": "homebrew",
-        "repo": "homebrew-cask",
-        "rev": "8144a864f221492df8b4374920aa68ec62a36eab",
-        "type": "github"
-      },
-      "original": {
-        "owner": "homebrew",
-        "repo": "homebrew-cask",
-        "type": "github"
-      }
-    },
-    "homebrew-core": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796627393,
-        "narHash": "sha256-RNXuEtQ5mOzaF/xZfdjDdVbzFFvqRhA6tAgaMqaqIyU=",
-        "owner": "homebrew",
-        "repo": "homebrew-core",
-        "rev": "0e822ad536242c3c6ef1e5f57a3f680db0b06c11",
-        "type": "github"
-      },
-      "original": {
-        "owner": "homebrew",
-        "repo": "homebrew-core",
-        "type": "github"
-      }
-    },
     "nix-darwin-darwin-unstable": {
       "inputs": {
         "nixpkgs": [
@@ -263,26 +198,6 @@
         "owner": "nix-darwin",
         "ref": "master",
         "repo": "nix-darwin",
-        "type": "github"
-      }
-    },
-    "nix-homebrew": {
-      "inputs": {
-        "brew-src": [
-          "brew-src"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795755327,
-        "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=",
-        "owner": "zhaofengli",
-        "repo": "nix-homebrew",
-        "rev": "b279e781fbfede43b2b20e7278cf3c5312ca3301",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zhaofengli",
-        "repo": "nix-homebrew",
         "type": "github"
       }
     },
@@ -456,22 +371,6 @@
         "type": "github"
       }
     },
-    "openclaw-homebrew-tap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796518322,
-        "narHash": "sha256-QWbHg0dkaElYhg6rJW+S1rdJaNffWSP7hHXMbIn1I30=",
-        "owner": "openclaw",
-        "repo": "homebrew-tap",
-        "rev": "cd72c660226e5059c0fd1423262c348521e77a4a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "openclaw",
-        "repo": "homebrew-tap",
-        "type": "github"
-      }
-    },
     "plasma-manager-nixos-unstable": {
       "inputs": {
         "home-manager": [
@@ -519,15 +418,10 @@
     },
     "root": {
       "inputs": {
-        "brew-src": "brew-src",
         "flake-utils": "flake-utils",
         "home-manager-darwin-unstable": "home-manager-darwin-unstable",
         "home-manager-nixos-unstable": "home-manager-nixos-unstable",
-        "homebrew-bundle": "homebrew-bundle",
-        "homebrew-cask": "homebrew-cask",
-        "homebrew-core": "homebrew-core",
         "nix-darwin-darwin-unstable": "nix-darwin-darwin-unstable",
-        "nix-homebrew": "nix-homebrew",
         "nixpkgs-darwin-unstable": "nixpkgs-darwin-unstable",
         "nixpkgs-master-pinned": "nixpkgs-master-pinned",
         "nixpkgs-nixos-master": "nixpkgs-nixos-master",
@@ -536,7 +430,6 @@
         "nixvim-nixos-unstable": "nixvim-nixos-unstable",
         "nur-darwin-unstable": "nur-darwin-unstable",
         "nur-nixos-unstable": "nur-nixos-unstable",
-        "openclaw-homebrew-tap": "openclaw-homebrew-tap",
         "plasma-manager-nixos-unstable": "plasma-manager-nixos-unstable",
         "podservice": "podservice",
         "sops-nix-darwin-unstable": "sops-nix-darwin-unstable",
