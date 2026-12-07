@@ -1,21 +1,5 @@
 {
   "nodes": {
-    "antoniorodr-homebrew-tap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795086119,
-        "narHash": "sha256-nvvtKoIKC8/Sx9kAqUAEYe7gcc3VnrhrssBModlbJBU=",
-        "owner": "antoniorodr",
-        "repo": "homebrew-memo",
-        "rev": "23093c9a99b500ddc71305e928417c8697841128",
-        "type": "github"
-      },
-      "original": {
-        "owner": "antoniorodr",
-        "repo": "homebrew-memo",
-        "type": "github"
-      }
-    },
     "brew-src": {
       "flake": false,
       "locked": {
@@ -258,22 +242,6 @@
       "original": {
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "type": "github"
-      }
-    },
-    "keith-homebrew-tap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791310266,
-        "narHash": "sha256-mbpwHlLYGpIWbvDH5UDkp6zHg2O67RfcaVJXxaNNo0U=",
-        "owner": "keith",
-        "repo": "homebrew-formulae",
-        "rev": "0a2a4d9d4628c35d8e4e304484bdfa7cbb68237e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "keith",
-        "repo": "homebrew-formulae",
         "type": "github"
       }
     },
@@ -549,22 +517,6 @@
         "type": "github"
       }
     },
-    "pomdtr-homebrew-tap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794764438,
-        "narHash": "sha256-hyiHgzrPc6cMwlf4zGTg5NXO5ZkBaGVxlePIDzV4VFQ=",
-        "owner": "pomdtr",
-        "repo": "homebrew-tap",
-        "rev": "141d08dfadd2c09831c9d672fa074fbf16403c34",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pomdtr",
-        "repo": "homebrew-tap",
-        "type": "github"
-      }
-    },
     "raine-homebrew-tap": {
       "flake": false,
       "locked": {
@@ -583,7 +535,6 @@
     },
     "root": {
       "inputs": {
-        "antoniorodr-homebrew-tap": "antoniorodr-homebrew-tap",
         "brew-src": "brew-src",
         "flake-utils": "flake-utils",
         "home-manager-darwin-unstable": "home-manager-darwin-unstable",
@@ -591,7 +542,6 @@
         "homebrew-bundle": "homebrew-bundle",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
-        "keith-homebrew-tap": "keith-homebrew-tap",
         "nix-darwin-darwin-unstable": "nix-darwin-darwin-unstable",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs-darwin-unstable": "nixpkgs-darwin-unstable",
@@ -605,13 +555,11 @@
         "openclaw-homebrew-tap": "openclaw-homebrew-tap",
         "plasma-manager-nixos-unstable": "plasma-manager-nixos-unstable",
         "podservice": "podservice",
-        "pomdtr-homebrew-tap": "pomdtr-homebrew-tap",
         "raine-homebrew-tap": "raine-homebrew-tap",
         "sops-nix-darwin-unstable": "sops-nix-darwin-unstable",
         "sops-nix-nixos-unstable": "sops-nix-nixos-unstable",
         "tools": "tools",
         "username": "username",
-        "xwmx-homebrew-tap": "xwmx-homebrew-tap",
         "zapp": "zapp"
       }
     },
@@ -773,22 +721,6 @@
       "original": {
         "owner": "ivankovnatsky",
         "repo": "username",
-        "type": "github"
-      }
-    },
-    "xwmx-homebrew-tap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795476786,
-        "narHash": "sha256-9x+MdLXrE12GuKiBnOOAon1Ho3Cs9ZOIXl8bB9YBQ7M=",
-        "owner": "xwmx",
-        "repo": "homebrew-taps",
-        "rev": "a1ba25f3019bd83d846212642026021ea9fbeab0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "xwmx",
-        "repo": "homebrew-taps",
         "type": "github"
       }
     },

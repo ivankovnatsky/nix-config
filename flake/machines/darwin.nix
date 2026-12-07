@@ -87,10 +87,6 @@
               "homebrew/homebrew-core" = inputs.homebrew-core;
               "homebrew/homebrew-cask" = inputs.homebrew-cask;
               "homebrew/homebrew-bundle" = inputs.homebrew-bundle;
-              "pomdtr/homebrew-tap" = inputs.pomdtr-homebrew-tap;
-              "keith/homebrew-formulae" = inputs.keith-homebrew-tap;
-              "antoniorodr/homebrew-memo" = inputs.antoniorodr-homebrew-tap;
-              "xwmx/homebrew-taps" = inputs.xwmx-homebrew-tap;
               "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
               "raine/homebrew-workmux" = inputs.raine-homebrew-tap;
             };
@@ -99,10 +95,6 @@
             # = false), so trusting them wholesale doesn't carry the
             # "future formulae" risk docs.brew.sh/Tap-Trust warns about.
             trust.taps = [
-              "pomdtr/tap"
-              "keith/formulae"
-              "antoniorodr/memo"
-              "xwmx/taps"
               "openclaw/tap"
               "raine/workmux"
             ];
@@ -195,19 +187,11 @@
               "homebrew/homebrew-core" = inputs.homebrew-core;
               "homebrew/homebrew-cask" = inputs.homebrew-cask;
               "homebrew/homebrew-bundle" = inputs.homebrew-bundle;
-              "pomdtr/homebrew-tap" = inputs.pomdtr-homebrew-tap;
-              "keith/homebrew-formulae" = inputs.keith-homebrew-tap;
-              "antoniorodr/homebrew-memo" = inputs.antoniorodr-homebrew-tap;
-              "xwmx/homebrew-taps" = inputs.xwmx-homebrew-tap;
               "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
               "raine/homebrew-workmux" = inputs.raine-homebrew-tap;
             };
             mutableTaps = false;
             trust.taps = [
-              "pomdtr/tap"
-              "keith/formulae"
-              "antoniorodr/memo"
-              "xwmx/taps"
               "openclaw/tap"
               "raine/workmux"
             ];
@@ -266,18 +250,10 @@
               "homebrew/homebrew-core" = inputs.homebrew-core;
               "homebrew/homebrew-cask" = inputs.homebrew-cask;
               "homebrew/homebrew-bundle" = inputs.homebrew-bundle;
-              "pomdtr/homebrew-tap" = inputs.pomdtr-homebrew-tap;
-              "keith/homebrew-formulae" = inputs.keith-homebrew-tap;
-              "antoniorodr/homebrew-memo" = inputs.antoniorodr-homebrew-tap;
-              "xwmx/homebrew-taps" = inputs.xwmx-homebrew-tap;
               "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
             };
             mutableTaps = false;
             trust.taps = [
-              "pomdtr/tap"
-              "keith/formulae"
-              "antoniorodr/memo"
-              "xwmx/taps"
               "openclaw/tap"
             ];
           };

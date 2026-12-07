@@ -67,26 +67,6 @@
       flake = false;
     };
 
-    pomdtr-homebrew-tap = {
-      url = "github:pomdtr/homebrew-tap";
-      flake = false;
-    };
-
-    keith-homebrew-tap = {
-      url = "github:keith/homebrew-formulae";
-      flake = false;
-    };
-
-    antoniorodr-homebrew-tap = {
-      url = "github:antoniorodr/homebrew-memo";
-      flake = false;
-    };
-
-    xwmx-homebrew-tap = {
-      url = "github:xwmx/homebrew-taps";
-      flake = false;
-    };
-
     openclaw-homebrew-tap = {
       url = "github:openclaw/homebrew-tap";
       flake = false;
