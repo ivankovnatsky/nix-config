@@ -671,11 +671,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796636472,
-        "narHash": "sha256-kIoxhvzwiGweCpsDwnm+quzSXHnSaQElfiNWv+Q+o64=",
+        "lastModified": 1796652810,
+        "narHash": "sha256-tH5h4vY8wOc//x4hjXfwaUQF0NHGIxwg7/TYF/Ftxu0=",
         "owner": "ivankovnatsky",
         "repo": "tools",
-        "rev": "9f459c96cb164f6d1f77c335df1aa525fd97578c",
+        "rev": "a62c70de9eb0010034eda674dd07a548c3f694a5",
         "type": "github"
       },
       "original": {
