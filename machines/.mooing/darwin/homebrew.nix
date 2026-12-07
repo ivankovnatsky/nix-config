@@ -7,6 +7,8 @@
       # with (e.g. kitty@nightly -> kitty) fails the rebuild. Run
       # `brew uninstall --cask <old>` by hand first.
       cleanup = "zap";
+      # Without it rebuilds pass --no-upgrade, so installed casks never update.
+      upgrade = true;
     };
     global.brewfile = true;
     brews = [
@@ -123,7 +125,11 @@
       "kitty"
       "mac-mouse-fix"
       "obsidian"
-      "microsoft-teams"
+      # Greedy: Teams is auto_updates, which plain upgrade skips.
+      {
+        name = "microsoft-teams";
+        greedy = true;
+      }
       "session-manager-plugin"
     ];
     masApps = {
