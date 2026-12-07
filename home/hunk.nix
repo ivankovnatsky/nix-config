@@ -3,5 +3,8 @@
 
   home.file.".config/hunk/config.toml".text = ''
     mode = "unified"
+    # Follow kitty's palette and background, like plain terminal output
+    theme = "terminal"
+    transparent_background = true
   '';
 }
