@@ -517,22 +517,6 @@
         "type": "github"
       }
     },
-    "raine-homebrew-tap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796161715,
-        "narHash": "sha256-tA5h59+PUkOdJvXuXCgMMSrpDK6okuLeoiQaQjJigNY=",
-        "owner": "raine",
-        "repo": "homebrew-workmux",
-        "rev": "f87850cab86bb75b276dd7e458a16e5dd6a963f8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "raine",
-        "repo": "homebrew-workmux",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "brew-src": "brew-src",
@@ -555,7 +539,6 @@
         "openclaw-homebrew-tap": "openclaw-homebrew-tap",
         "plasma-manager-nixos-unstable": "plasma-manager-nixos-unstable",
         "podservice": "podservice",
-        "raine-homebrew-tap": "raine-homebrew-tap",
         "sops-nix-darwin-unstable": "sops-nix-darwin-unstable",
         "sops-nix-nixos-unstable": "sops-nix-nixos-unstable",
         "tools": "tools",

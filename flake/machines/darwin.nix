@@ -71,36 +71,6 @@
           ];
         };
       }
-
-      # Homebrew module
-      inputs.nix-homebrew.darwinModules.nix-homebrew
-      (
-        { config, ... }:
-        {
-          homebrew.taps = builtins.attrNames config.nix-homebrew.taps;
-          nix-homebrew = {
-            enable = true;
-            enableRosetta = true;
-            user = "mooing";
-            autoMigrate = true;
-            taps = {
-              "homebrew/homebrew-core" = inputs.homebrew-core;
-              "homebrew/homebrew-cask" = inputs.homebrew-cask;
-              "homebrew/homebrew-bundle" = inputs.homebrew-bundle;
-              "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
-              "raine/homebrew-workmux" = inputs.raine-homebrew-tap;
-            };
-            mutableTaps = false;
-            # Third-party taps above are pinned via flake inputs (mutableTaps
-            # = false), so trusting them wholesale doesn't carry the
-            # "future formulae" risk docs.brew.sh/Tap-Trust warns about.
-            trust.taps = [
-              "openclaw/tap"
-              "raine/workmux"
-            ];
-          };
-        }
-      )
     ];
     specialArgs = {
       system = "aarch64-darwin";
@@ -171,33 +141,6 @@
           ];
         };
       }
-
-      # Homebrew module
-      inputs.nix-homebrew.darwinModules.nix-homebrew
-      (
-        { config, ... }:
-        {
-          homebrew.taps = builtins.attrNames config.nix-homebrew.taps;
-          nix-homebrew = {
-            enable = true;
-            enableRosetta = true;
-            user = "mooing";
-            autoMigrate = true;
-            taps = {
-              "homebrew/homebrew-core" = inputs.homebrew-core;
-              "homebrew/homebrew-cask" = inputs.homebrew-cask;
-              "homebrew/homebrew-bundle" = inputs.homebrew-bundle;
-              "openclaw/homebrew-tap" = inputs.openclaw-homebrew-tap;
-              "raine/homebrew-workmux" = inputs.raine-homebrew-tap;
-            };
-            mutableTaps = false;
-            trust.taps = [
-              "openclaw/tap"
-              "raine/workmux"
-            ];
-          };
-        }
-      )
     ];
     specialArgs = {
       system = "aarch64-darwin";
