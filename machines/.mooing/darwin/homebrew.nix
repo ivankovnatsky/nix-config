@@ -105,6 +105,11 @@
       "wget"
       "wireguard-tools"
       "yazi"
+      # A new major comes in as a dependency, left unlinked behind the old one.
+      {
+        name = "python";
+        link = "overwrite";
+      }
       "python-yq"
       "zoxide"
       "cf-terraforming"
