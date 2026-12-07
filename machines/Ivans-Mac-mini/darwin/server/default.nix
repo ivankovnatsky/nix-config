@@ -18,7 +18,6 @@
     ./dns.nix
     ./flags.nix
     ./git.nix
-    ./homebrew.nix
     ./http.nix
     ./mailpit.nix
     ./nix.nix

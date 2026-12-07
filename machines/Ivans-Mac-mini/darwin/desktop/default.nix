@@ -5,6 +5,7 @@
     ../../../../darwin/defaults.nix
     ../../../../darwin/flags.nix
     ../../../../darwin/fonts.nix
+    ../../../../darwin/homebrew-shellenv.nix
     ../../../../darwin/no-dock-restart.nix
     ../../../../darwin/screenshots.nix
     ../../../../darwin/security.nix
@@ -14,7 +15,6 @@
     ../../../../modules/flags
     ../../../../modules/inventory
     ../../../../system/documentation.nix
-    ./homebrew.nix
     ./losslessswitcher.nix
     ./spotlight.nix
     ./users.nix
