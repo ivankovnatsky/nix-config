@@ -15,6 +15,7 @@ in
       { path = "/System/Applications/Apps.app/"; }
       { path = "/Applications/Safari.app/"; }
       { path = "/System/Applications/Messages.app/"; }
+      { path = "/System/Applications/Mail.app/"; }
       { path = "/System/Applications/Calendar.app/"; }
       { path = "/System/Applications/Contacts.app/"; }
       { path = "/System/Applications/iPhone Mirroring.app/"; }
