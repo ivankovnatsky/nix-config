@@ -15,6 +15,7 @@
     ../../../../modules/flags
     ../../../../modules/inventory
     ../../../../system/documentation.nix
+    ./chrome.nix
     ./losslessswitcher.nix
     ./spotlight.nix
     ./users.nix
