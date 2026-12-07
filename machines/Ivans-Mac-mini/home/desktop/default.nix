@@ -73,6 +73,7 @@
     ./battery.nix
     ./dock.nix
     ./flags.nix
+    ./hunk.nix
     ./homebrew-packages.nix
     ./kitty.nix
     ./packages-darwin.nix
