@@ -101,6 +101,7 @@
     "amethyst"
     "losslessswitcher"
     "firefox@developer-edition"
+    "google-chrome"
     "mullvad-vpn"
     "bitwarden"
     "whatsapp"
