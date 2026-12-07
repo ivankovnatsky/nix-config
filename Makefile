@@ -12,7 +12,6 @@
 	flake-update-darwin-unstable \
 	flake-update-nixos-unstable \
 	flake-update-nixvim \
-	flake-update-homebrew \
 	\
 	rebuild-nixos/generic \
 	rebuild-nixos/impure \
@@ -107,12 +106,6 @@ flake-update-nixos-unstable:
 
 flake-update-nixvim:
 	inputs="nixvim-darwin-unstable nixvim-nixos-unstable"; \
-	for input in $$inputs; do \
-		$(NIX) flake update ${NIX_EXTRA_FLAGS} --commit-lock-file $$input; \
-	done
-
-flake-update-homebrew:
-	inputs="nix-homebrew homebrew-core homebrew-cask homebrew-bundle"; \
 	for input in $$inputs; do \
 		$(NIX) flake update ${NIX_EXTRA_FLAGS} --commit-lock-file $$input; \
 	done
