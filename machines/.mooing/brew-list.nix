@@ -125,6 +125,7 @@
   ];
   casks = [
     "firefox@developer-edition"
+    "google-chrome"
     "bitwarden"
     "coconutbattery"
     "amethyst"

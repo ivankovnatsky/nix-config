@@ -23,6 +23,7 @@
     ../../../system/documentation.nix
     ../../../system/time.nix
     ../../.mooing/darwin/aws-sso.nix
+    ../../.mooing/darwin/chrome.nix
     ../../.mooing/darwin/dns.nix
     ../../.mooing/darwin/firefox-policies.nix
     ../../.mooing/darwin/git-identity.nix
