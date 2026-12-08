@@ -67,6 +67,7 @@
     "jira-cli"
     "jq"
     "k9s"
+    "kor"
     "krew"
     "kubecolor"
     "kubectx"
