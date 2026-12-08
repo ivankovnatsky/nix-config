@@ -25,6 +25,7 @@ let
     codex = "codex --sandbox danger-full-access";
     agy = "agy --dangerously-skip-permissions";
     c = "claude";
+    claude = "claude --chrome";
   };
 
 in
