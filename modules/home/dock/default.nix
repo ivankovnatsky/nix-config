@@ -56,7 +56,11 @@ in
   };
 
   config = mkIf cfg.enable {
-    home.activation.dockMgmt = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    # After tools, so apps it installs (brew casks) exist when the Dock is set.
+    home.activation.dockMgmt = lib.hm.dag.entryAfter [
+      "writeBoundary"
+      "manageTools"
+    ] ''
       run ${pkgs.dock-mgmt}/bin/dock-mgmt ${lib.escapeShellArg (builtins.toJSON cfg.entries)} \
         || echo "dock-mgmt failed, Dock left as is" >&2
     '';
