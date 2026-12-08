@@ -6,6 +6,14 @@
 }:
 
 {
+  sops.secrets.weather-label = {
+    key = "weather/label";
+  };
+
+  sops.secrets.weather-id = {
+    key = "weather/id";
+  };
+
   # Configure mouse with slow speed using plasma-manager
   programs = {
     plasma = {

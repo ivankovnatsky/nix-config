@@ -12,7 +12,7 @@ let
       --url http://127.0.0.1:8787/soc \
       --threshold 25 --debounce 1 --interval 30 \
       --shutdown --shutdown-cmd ${pkgs.turnoff}/bin/turnoff \
-      --webhook-file ${config.sops.secrets.battery-monitoring-discord-webhook.path}
+      --webhook-file ${config.sops.secrets.discord-webhook-notifications.path}
   '';
 in
 {
@@ -33,11 +33,6 @@ in
     country: ${config.sops.placeholder.battery-monitoring-country}
   '';
 
-  # Reuse the shared notifications Discord channel for critical alerts.
-  sops.secrets.battery-monitoring-discord-webhook = {
-    key = "discord/webhooks/notifications";
-  };
-
   # Reporter: reads SOC of every Anker device on the account over cloud MQTT and
   # exposes GET /soc on the LAN (0.0.0.0 so Gatus can poll it). The --pn
   # default (C1000 Gen 2) is the primary the check shuts down on.
@@ -50,7 +45,7 @@ in
       ${pkgs.battery-monitoring}/bin/battery-monitoring serve \
         --host 0.0.0.0 --port 8787 --max-age 300 \
         --notify-step 10 --notify-on discharge \
-        --webhook-file ${config.sops.secrets.battery-monitoring-discord-webhook.path} \
+        --webhook-file ${config.sops.secrets.discord-webhook-notifications.path} \
         --secrets-file ${config.sops.templates."battery-monitoring-secrets".path}
     '';
   };

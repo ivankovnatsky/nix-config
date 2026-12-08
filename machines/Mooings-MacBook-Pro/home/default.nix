@@ -36,7 +36,6 @@
     ../../../home/nixvim
     ../../../home/nixvim.nix
     ../../../home/nixvim/plugins/gpg-nvim
-    # ../../../home/notifications.nix
     ../../../home/npm.nix
     ../../../home/nushell.nix
     ../../../home/packages-darwin.nix

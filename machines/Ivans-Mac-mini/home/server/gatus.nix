@@ -82,7 +82,7 @@ let
     };
 
     alerting.discord = {
-      webhook-url = config.sops.placeholder.discord-webhook-gatus;
+      webhook-url = config.sops.placeholder.discord-webhook-notifications;
       default-alert = {
         enabled = true;
         failure-threshold = 3;
@@ -154,10 +154,6 @@ let
   };
 in
 {
-  sops.secrets.discord-webhook-gatus = {
-    key = "discord/webhooks/notifications";
-  };
-
   # JSON is valid YAML; rendered by sops-nix so secrets stay out of the store.
   sops.templates."gatus-config.yaml".content = builtins.toJSON settings;
 
