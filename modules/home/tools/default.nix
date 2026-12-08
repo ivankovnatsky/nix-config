@@ -55,6 +55,7 @@ let
     "brew"
     "flatpak"
     "settingsctl"
+    "plist"
   ];
   # Only declared sections are scoped: tools-config deploys into the same
   # state file on mini, and an undeclared section here must not uninstall it.
