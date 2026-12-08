@@ -1,5 +1,6 @@
 {
   imports = [
+    ../../../../darwin/chrome.nix
     ../../../../darwin/darwin.nix
     ../../../../darwin/default-browser.nix
     ../../../../darwin/defaults.nix
@@ -15,7 +16,6 @@
     ../../../../modules/flags
     ../../../../modules/inventory
     ../../../../system/documentation.nix
-    ./chrome.nix
     ./losslessswitcher.nix
     ./spotlight.nix
     ./users.nix

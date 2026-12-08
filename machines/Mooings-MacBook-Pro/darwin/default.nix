@@ -1,6 +1,7 @@
 {
   imports = [
     ../../../darwin/battery.nix
+    ../../../darwin/chrome.nix
     ../../../darwin/darwin.nix
     ../../../darwin/default-browser.nix
     ../../../darwin/defaults.nix
@@ -23,7 +24,6 @@
     ../../../system/documentation.nix
     ../../../system/time.nix
     ../../.mooing/darwin/aws-sso.nix
-    ../../.mooing/darwin/chrome.nix
     ../../.mooing/darwin/dns.nix
     ../../.mooing/darwin/firefox-policies.nix
     ../../.mooing/darwin/git-identity.nix
