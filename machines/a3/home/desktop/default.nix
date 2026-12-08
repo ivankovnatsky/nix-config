@@ -13,6 +13,7 @@
     ../../../../home/grok.nix
     ../../../../home/gwq.nix
     ../../../../home/home-session-vars.nix
+    ../../../../home/hunk.nix
     ../../../../home/kitty
     ../../../../home/lsd.nix
     ../../../../home/mpv.nix
