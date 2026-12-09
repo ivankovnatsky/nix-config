@@ -22,6 +22,7 @@ in
       id: "${id};https://clients2.google.com/service/update2/crx"
     ) extensionIds;
     "HardwareAccelerationModeEnabled" = true;
+    "HighEfficiencyModeEnabled" = true;
     "MetricsReportingEnabled" = false;
     "PasswordManagerEnabled" = false;
     "PromotionsEnabled" = false;
