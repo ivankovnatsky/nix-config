@@ -1,7 +1,7 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   system.activationScripts.postActivation.text = ''
-    ${pkgs.defaultbrowser}/bin/defaultbrowser firefoxdeveloperedition
+    ${pkgs.defaultbrowser}/bin/defaultbrowser ${config.flags.defaultBrowser}
   '';
 }
