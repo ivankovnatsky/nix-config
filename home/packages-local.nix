@@ -8,6 +8,7 @@
     beszel-mgmt
     claude-statusline
     cleanup-home
+    codex-statusline
     diff-deep
     dns
     eat
