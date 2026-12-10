@@ -107,6 +107,12 @@ with lib;
       default = false;
     };
 
+    defaultBrowser = mkOption {
+      type = types.str;
+      description = "macOS default browser, as named by the defaultbrowser CLI";
+      default = "firefoxdeveloperedition";
+    };
+
     enableFishShell = mkOption {
       type = types.bool;
       description = "Enable fish shell";
