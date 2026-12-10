@@ -35,6 +35,5 @@
     ./users.nix
   ];
 
-  # Trial: Chrome as the default browser; drop this line to go back to Firefox.
   flags.defaultBrowser = "chrome";
 }

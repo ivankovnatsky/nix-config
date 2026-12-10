@@ -34,4 +34,6 @@
     ../../.mooing/darwin/siri.nix
     ./users.nix
   ];
+
+  flags.defaultBrowser = "chrome";
 }
