@@ -564,11 +564,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796911956,
-        "narHash": "sha256-vbaRzzan8bp93vXxkF+9Xy4DfEYPM8S6JMtob6RI+kk=",
+        "lastModified": 1796916460,
+        "narHash": "sha256-gaWyF4YCCo0+oLCy7Xiz2Tnkj7S3PE1Hkt7WCyRwgRQ=",
         "owner": "ivankovnatsky",
         "repo": "tools",
-        "rev": "60319f9d582f2928f53522b411d06a04083bab76",
+        "rev": "a83c4e3ad1db88f99ed512675624d3f4ab915eef",
         "type": "github"
       },
       "original": {
