@@ -64,26 +64,26 @@ in
           set -gx PATH $PATH $HOME/bin
       end
 
-      if test -d ${config.local.tools.toolsPrefix}/.npm/bin
-          set -gx PATH $PATH ${config.local.tools.toolsPrefix}/.npm/bin
+      if test -d ${config.flags.toolsPrefix}/.npm/bin
+          set -gx PATH $PATH ${config.flags.toolsPrefix}/.npm/bin
       end
 
-      if test -d ${config.local.tools.toolsPrefix}/.bun/bin
-          set -gx PATH $PATH ${config.local.tools.toolsPrefix}/.bun/bin
+      if test -d ${config.flags.toolsPrefix}/.bun/bin
+          set -gx PATH $PATH ${config.flags.toolsPrefix}/.bun/bin
       end
 
-      if test -d ${config.local.tools.goPath}/bin
-          set -gx PATH $PATH ${config.local.tools.goPath}/bin
+      if test -d ${config.flags.toolsPrefix}/.go/bin
+          set -gx PATH $PATH ${config.flags.toolsPrefix}/.go/bin
       end
 
       # uv tool install directory
-      set -gx UV_TOOL_BIN_DIR ${config.local.tools.toolsPrefix}/.local/bin
-      set -gx UV_TOOL_DIR ${config.local.tools.toolsPrefix}/.local/share/uv/tools
+      set -gx UV_TOOL_BIN_DIR ${config.flags.toolsPrefix}/.local/bin
+      set -gx UV_TOOL_DIR ${config.flags.toolsPrefix}/.local/share/uv/tools
 
-      if test -d ${config.local.tools.toolsPrefix}/.local/bin
-          set -gx PATH $PATH ${config.local.tools.toolsPrefix}/.local/bin
+      if test -d ${config.flags.toolsPrefix}/.local/bin
+          set -gx PATH $PATH ${config.flags.toolsPrefix}/.local/bin
       end
-${lib.optionalString (config.local.tools.toolsPrefix != config.home.homeDirectory) ''
+${lib.optionalString (config.flags.toolsPrefix != config.home.homeDirectory) ''
       # Claude CLI lives in ~/.local/bin (hardcoded in binary)
       if test -d $HOME/.local/bin
           set -gx PATH $PATH $HOME/.local/bin

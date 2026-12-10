@@ -10,7 +10,6 @@
     ../../../home/brctl.nix
     ../../../home/btop.nix
     ../../../home/carapace.nix
-    ../../../home/claude-settings.nix
     ../../../home/direnv.nix
     ../../../home/firefox-darwin.nix
     ../../../home/fish.nix
@@ -20,7 +19,6 @@
     ../../../home/go.nix
     ../../../home/gpg-darwin-defaults.nix
     ../../../home/gpg.nix
-    ../../../home/grok.nix
     ../../../home/gwq.nix
     ../../../home/hammerspoon
     ../../../home/hammerspoon/defaults.nix
@@ -30,7 +28,6 @@
     ../../../home/hunk.nix
     ../../../home/kitty
     ../../../home/lsd.nix
-    ../../../home/mac-mouse-fix.nix
     ../../../home/mpv.nix
     # ../../../home/nix-registry.nix
     ../../../home/nixvim
@@ -56,7 +53,6 @@
     ../../../home/taskforge.nix
     ../../../home/terminal-app.nix
     ../../../home/tmux.nix
-    ../../../home/tools.nix
     ../../../home/treefmt.nix
     ../../../home/xattr.nix
     ../../../home/z-lua.nix
@@ -71,13 +67,9 @@
     ../../../modules/home/reposync
     ../../../modules/home/settings-daemon
     ../../../modules/home/syncthing-mgmt
-    ../../../modules/home/tools
     # ../../../modules/home/unison
     ../../../modules/inventory
-    ../../.mooing/home/antigravity.nix
     ../../.mooing/home/aws-sso.nix
-    ../../.mooing/home/bitwarden.nix
-    ../../.mooing/home/brew.nix
     ../../.mooing/home/dock.nix
     ../../.mooing/home/firefox.nix
     ../../.mooing/home/flags.nix
@@ -98,10 +90,7 @@
     # FIXME: nix-config only for now; later consider Discord failure
     # notifications and Forgejo repos (home, notes) via sops.
     ../../.mooing/home/settings-daemon.nix
-    ../../.mooing/home/settingsctl.nix
-    ../../.mooing/home/skills.nix
     ../../.mooing/home/sops.nix
     ../../.mooing/home/supertonic.nix
-    ../../.mooing/home/workmux.nix
   ];
 }

@@ -2,11 +2,9 @@
 
 let
   # Absolute path: ~/.npm/bin is on PATH only in interactive shells
-  hunkPager = "LESS=R ${config.local.tools.toolsPrefix}/.npm/bin/hunk pager";
+  hunkPager = "LESS=R ${config.flags.toolsPrefix}/.npm/bin/hunk pager";
 in
 {
-  local.tools.settings.npm.packages.hunkdiff.binary = "hunk";
-
   home.file.".config/hunk/config.toml".text = ''
     mode = "unified"
     wrap_lines = true

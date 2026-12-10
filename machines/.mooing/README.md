@@ -104,6 +104,6 @@ sops machines/.mooing/secrets/default.yaml
 
 ## Homebrew Package Management
 
-The list lives in `machines/.mooing/brew-list.nix`. Both laptops install it with
-the `tools` CLI (`machines/.mooing/home/brew.nix`) on a regular Homebrew
-install, not nix-darwin `homebrew` or nix-homebrew.
+The list lives in the tools-config repo. Both laptops install it with the
+standalone `tools` CLI on a regular Homebrew install, not nix-darwin `homebrew`
+or nix-homebrew.

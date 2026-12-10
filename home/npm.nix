@@ -2,8 +2,8 @@
 {
   home.file = {
     ".npmrc".text = ''
-      prefix=${config.local.tools.toolsPrefix}/.npm
-      cache=${config.local.tools.toolsPrefix}/.npm-cache
+      prefix=${config.flags.toolsPrefix}/.npm
+      cache=${config.flags.toolsPrefix}/.npm-cache
     '';
   };
 }

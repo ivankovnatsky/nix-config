@@ -9,7 +9,7 @@
   programs.go = {
     enable = true;
     env = {
-      GOPATH = config.local.tools.goPath;
+      GOPATH = "${config.flags.toolsPrefix}/.go";
       GO111MODULE = "on";
     };
   };
@@ -18,9 +18,9 @@
   # Support/go/env`); it does not export `$GOPATH` into the shell. Export it
   # explicitly so `$GOPATH` is available as an environment variable for the
   # user and tooling. (`home.sessionPath` below puts `$GOPATH/bin` on PATH.)
-  home.sessionVariables.GOPATH = config.local.tools.goPath;
+  home.sessionVariables.GOPATH = "${config.flags.toolsPrefix}/.go";
 
-  home.sessionPath = [ "${config.local.tools.goPath}/bin" ];
+  home.sessionPath = [ "${config.flags.toolsPrefix}/.go/bin" ];
 
   home.packages = lib.optionals (!config.flags.preferHomebrew) (
     with pkgs;

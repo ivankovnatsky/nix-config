@@ -19,14 +19,4 @@ in
       path = "${config.home.homeDirectory}/Library/Mobile Documents/iCloud~md~obsidian/Documents/Notes";
     };
   };
-
-  # https://github.com/tobi/qmd
-  local.tools.settings.skills = {
-    sources.qmd = {
-      url = "https://github.com/tobi/qmd";
-      subdir = "skills";
-    };
-    targets = [ "${config.home.homeDirectory}/.agents/skills" ];
-    enable = [ "qmd/qmd" ];
-  };
 }

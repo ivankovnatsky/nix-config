@@ -3,14 +3,12 @@
 {
   imports = [
     ../../../../home/atuin.nix
-    ../../../../home/claude-settings.nix
     ../../../../home/codex.nix
     ../../../../home/fish.nix
     ../../../../home/fzf.nix
     ../../../../home/ghorg.nix
     ../../../../home/git
     ../../../../home/go.nix
-    ../../../../home/grok.nix
     ../../../../home/gwq.nix
     ../../../../home/home-session-vars.nix
     ../../../../home/hunk.nix
@@ -27,7 +25,6 @@
     ../../../../home/packages-overlays.nix
     ../../../../home/packages.nix
     ../../../../home/parallel.nix
-    ../../../../home/pi-models.nix
     ../../../../home/ranger.nix
     ../../../../home/rbw.nix
     ../../../../home/rebuild-diff.nix
@@ -44,7 +41,6 @@
     ../../../../modules/home/launchd
     ../../../../modules/home/mail
     ../../../../modules/home/settings-daemon
-    ../../../../modules/home/tools
     ../../../../modules/inventory
     ./btop.nix
     ./chromium.nix
@@ -52,7 +48,6 @@
     ./firefox.nix
     ./flags.nix
     ./gpg.nix
-    ./kwinoutput # KDE window output config
     ./mail.nix
     ./obsidian.nix
     ./packages.nix
@@ -60,6 +55,5 @@
     ./portal-input.nix
     ./settings-daemon.nix
     ./steam.nix
-    ./tools.nix
   ];
 }

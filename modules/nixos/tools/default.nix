@@ -1,20 +1,8 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
-with lib;
-
-let
-  # Check if any home-manager user has local.tools enabled
-  anyToolsEnabled =
-    config.home-manager ? users
-    && any (u: u.local.tools.enable or false) (attrValues config.home-manager.users);
-in
 {
-  config = mkIf anyToolsEnabled {
+  # Runtimes for user-level installs done by the standalone tools CLI (npm, uv, curl installers).
+  config = {
     environment.systemPackages = with pkgs; [
       bash
       curl

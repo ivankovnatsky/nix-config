@@ -9,7 +9,7 @@ with lib;
 
 let
   cfg = config.local.qmd;
-  # Same node local.tools installs qmd with; its native modules need it.
+  # Same node qmd is installed with; its native modules need it.
   nodeBin = if config.flags.preferHomebrew then "/opt/homebrew/bin" else "${pkgs.nodejs}/bin";
 
   # Re-adds a collection whose configured path changed; qmd has no path update.
@@ -95,8 +95,6 @@ in
   };
 
   config = mkIf cfg.enable {
-    local.tools.settings.npm.packages."@tobilu/qmd" = { };
-
     home.file.".cache/qmd" = mkIf (cfg.cacheDir != null) {
       source = config.lib.file.mkOutOfStoreSymlink cfg.cacheDir;
     };
@@ -107,7 +105,7 @@ in
       keepAlive = false;
       inherit (cfg) waitForPath;
       dataDir = cfg.cacheDir;
-      environment.PATH = "${config.local.tools.toolsPrefix}/.npm/bin:${nodeBin}:/usr/bin:/bin";
+      environment.PATH = "${config.flags.toolsPrefix}/.npm/bin:${nodeBin}:/usr/bin:/bin";
       preStart = syncCollections + syncModels;
       # No `qmd cleanup`: on 2.8.3 it permanently drops docs that a run with
       # the vault path missing marked inactive (tobi/qmd#989).

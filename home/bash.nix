@@ -54,22 +54,22 @@ ${lib.optionalString pkgs.stdenv.targetPlatform.isDarwin ''
         export PATH=$PATH:$HOME/bin
       fi
 
-      if [[ -d ${config.local.tools.toolsPrefix}/.npm/bin ]]; then
-        export PATH=$PATH:${config.local.tools.toolsPrefix}/.npm/bin
+      if [[ -d ${config.flags.toolsPrefix}/.npm/bin ]]; then
+        export PATH=$PATH:${config.flags.toolsPrefix}/.npm/bin
       fi
 
-      if [[ -d ${config.local.tools.toolsPrefix}/.bun/bin ]]; then
-        export PATH=$PATH:${config.local.tools.toolsPrefix}/.bun/bin
+      if [[ -d ${config.flags.toolsPrefix}/.bun/bin ]]; then
+        export PATH=$PATH:${config.flags.toolsPrefix}/.bun/bin
       fi
 
       # uv tool install directory
-      export UV_TOOL_BIN_DIR="${config.local.tools.toolsPrefix}/.local/bin"
-      export UV_TOOL_DIR="${config.local.tools.toolsPrefix}/.local/share/uv/tools"
+      export UV_TOOL_BIN_DIR="${config.flags.toolsPrefix}/.local/bin"
+      export UV_TOOL_DIR="${config.flags.toolsPrefix}/.local/share/uv/tools"
 
-      if [[ -d ${config.local.tools.toolsPrefix}/.local/bin ]]; then
-        export PATH=$PATH:${config.local.tools.toolsPrefix}/.local/bin
+      if [[ -d ${config.flags.toolsPrefix}/.local/bin ]]; then
+        export PATH=$PATH:${config.flags.toolsPrefix}/.local/bin
       fi
-${lib.optionalString (config.local.tools.toolsPrefix != config.home.homeDirectory) ''
+${lib.optionalString (config.flags.toolsPrefix != config.home.homeDirectory) ''
       # Claude CLI lives in ~/.local/bin (hardcoded in binary)
       if [[ -d $HOME/.local/bin ]]; then
         export PATH=$PATH:$HOME/.local/bin

@@ -7,8 +7,7 @@ let
   };
 in
 {
-  # mpv binary is installed via Homebrew (laptops: machines/.mooing/brew-list.nix;
-  # mini: machines/Ivans-Mac-mini/brew-list.nix). The
+  # mpv binary is installed via Homebrew (brew list in tools-config). The
   # nixpkgs build was failing versionCheckPhase after the nixpkgs-darwin
   # bump; brew updates mpv on its own cadence.
   # home.packages = with pkgs; [

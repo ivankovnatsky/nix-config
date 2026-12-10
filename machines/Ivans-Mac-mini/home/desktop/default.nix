@@ -7,7 +7,6 @@
     ../../../../home/brctl.nix
     ../../../../home/btop.nix
     ../../../../home/carapace.nix
-    ../../../../home/claude-settings.nix
     ../../../../home/direnv.nix
     ../../../../home/firefox-darwin.nix
     ../../../../home/firefox-darwin.nix
@@ -18,7 +17,6 @@
     ../../../../home/go.nix
     ../../../../home/gpg-darwin-defaults.nix
     ../../../../home/gpg.nix
-    ../../../../home/grok.nix
     ../../../../home/gwq.nix
     ../../../../home/hammerspoon
     ../../../../home/hammerspoon/defaults.nix
@@ -28,7 +26,6 @@
     ../../../../home/hunk.nix
     ../../../../home/kitty
     ../../../../home/lsd.nix
-    ../../../../home/mac-mouse-fix.nix
     ../../../../home/mpv.nix
     ../../../../home/nextdns.nix
     ../../../../home/nix-registry.nix
@@ -41,7 +38,6 @@
     ../../../../home/packages-local.nix
     ../../../../home/packages-overlays.nix
     ../../../../home/parallel.nix
-    ../../../../home/pi-models.nix
     ../../../../home/quit-mac-mouse-fix.nix
     ../../../../home/ranger.nix
     ../../../../home/rbw.nix
@@ -68,7 +64,6 @@
     ../../../../modules/home/reposync
     ../../../../modules/home/settings-daemon
     ../../../../modules/home/syncthing-mgmt
-    ../../../../modules/home/tools
     ../../../../modules/inventory
     ../../../../secrets/sops-nix.nix
     ./battery.nix
@@ -79,12 +74,11 @@
     ./packages-darwin.nix
     ./packages-local.nix
     ./packages.nix
-    ./pi.nix
     ./qmd.nix
     ./settings-daemon.nix
     ./sops.nix
     ./sysstats.nix
     ./tmux.nix
-    ./tools.nix
+    ./storage.nix
   ];
 }

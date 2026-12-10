@@ -141,6 +141,12 @@ with lib;
       default = attrByPath [ "home" "homeDirectory" ] "~" config;
     };
 
+    toolsPrefix = mkOption {
+      type = types.str;
+      description = "Base directory of user-level npm, bun, uv and Go installs (.npm, .bun, .local, .go)";
+      default = attrByPath [ "home" "homeDirectory" ] "~" config;
+    };
+
     externalStoragePath = mkOption {
       type = types.str;
       description = "External storage data path";

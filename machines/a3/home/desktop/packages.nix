@@ -5,7 +5,7 @@
 
 {
   home.packages = with pkgs; [
-    # `whisper` is uv-installed (openai-whisper, prebuilt CUDA wheel — see tools.nix),
+    # `whisper` is uv-installed (openai-whisper, prebuilt CUDA wheel, installed by tools-config),
     # NOT the nixpkgs python3Packages.openai-whisper: the nixpkgs CUDA path pulls
     # torchWithCuda, which has no binary cache here and compiles torch + magma from
     # source for all supported GPU archs — well over an hour on this box. The uv wheel
