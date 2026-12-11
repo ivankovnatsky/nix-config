@@ -36,7 +36,6 @@
     ../../../home/npm.nix
     ../../../home/nushell.nix
     ../../../home/packages-darwin.nix
-    ../../../home/packages-local.nix
     ../../../home/packages-overlays.nix
     ../../../home/packages.nix
     ../../../home/parallel.nix

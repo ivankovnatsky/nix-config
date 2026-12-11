@@ -72,11 +72,11 @@ let
       if cfg.apiKeyFile != null then
         ''
           CONFIG_JSON=$(${runtimeConfigScript})
-          echo "$CONFIG_JSON" | ${pkgs.jellyfin-mgmt}/bin/jellyfin-mgmt sync --config-file /dev/stdin 2>&1 || echo "Warning: Jellyfin sync failed with exit code $?"
+          echo "$CONFIG_JSON" | ${config.flags.toolsBin}/jellyfin-mgmt sync --config-file /dev/stdin 2>&1 || echo "Warning: Jellyfin sync failed with exit code $?"
         ''
       else
         ''
-          ${pkgs.jellyfin-mgmt}/bin/jellyfin-mgmt sync \
+          ${config.flags.toolsBin}/jellyfin-mgmt sync \
             --config-file "${configJson}" 2>&1 || echo "Warning: Jellyfin sync failed with exit code $?"
         ''
     }

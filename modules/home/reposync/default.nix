@@ -178,7 +178,7 @@ let
     echo "Running reposync..."
     # Marks a timer run: reposync then waits out the first minutes after
     # boot. By-hand runs start at once.
-    REPOSYNC_TIMER=1 ${pkgs.reposync}/bin/reposync sync \
+    REPOSYNC_TIMER=1 ${config.flags.toolsBin}/reposync sync \
       --config-file "${configJson}" 2>&1 || echo "Warning: reposync failed with exit code $?"
 
     echo "Reposync completed"

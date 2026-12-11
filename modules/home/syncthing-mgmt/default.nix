@@ -298,7 +298,7 @@ in
               }}' > "$CONFIG_FILE"
 
             # Run declarative sync. The CLI extracts the API key from --config-xml.
-            ${pkgs.syncthing-mgmt}/bin/syncthing-mgmt declarative \
+            ${config.flags.toolsBin}/syncthing-mgmt declarative \
               --base-url "${cfg.baseUrl}" \
               --config-xml "${cfg.configDir}/config.xml" \
               --config-file "$CONFIG_FILE" \

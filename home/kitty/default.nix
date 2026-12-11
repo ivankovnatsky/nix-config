@@ -29,7 +29,7 @@ let
 
     macos_menubar_title_max_length 50
     # Menu-bar title "<prefix>: <tab title>"; set the prefix with `wt <name>`
-    watcher ${pkgs.kitty-title-prefix}/kitty-title-prefix.py
+    watcher ${config.flags.toolsBin}/kitty-title-prefix.py
     # https://github.com/kovidgoyal/kitty/issues/3458#issuecomment-1312957967
     # Make it look more like Terminal.app
     # macos_thicken_font 0.5

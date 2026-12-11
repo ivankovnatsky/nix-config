@@ -17,7 +17,7 @@
         set show_hidden true
         set preview_images true
         set preview_images_method kitty
-        set preview_script ${pkgs.ranger-scope}/scope.sh
+        set preview_script ${config.flags.toolsBin}/ranger-scope
       '';
     };
   };

@@ -1,8 +1,8 @@
-{ pkgs, ... }:
+{ config, ... }:
 {
   local.launchd.services.auto-poweroff = {
     enable = false;
-    command = "${pkgs.homelab}/bin/homelab auto-shutdown";
+    command = "${config.flags.toolsBin}/homelab auto-shutdown";
     runAtLoad = false;
     keepAlive = false;
     extraServiceConfig = {
@@ -15,7 +15,7 @@
 
   local.launchd.services.auto-poweroff-notify = {
     enable = false;
-    command = "${pkgs.homelab}/bin/homelab auto-notify";
+    command = "${config.flags.toolsBin}/homelab auto-notify";
     runAtLoad = false;
     keepAlive = false;
     extraServiceConfig = {

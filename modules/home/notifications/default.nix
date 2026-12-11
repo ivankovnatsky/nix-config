@@ -82,7 +82,7 @@ in
           let
             script = pkgs.writeShellScript "notifications-battery-run" ''
               set -e
-              exec ${pkgs.notifications}/bin/notifications battery \
+              exec ${config.flags.toolsBin}/notifications battery \
                 --webhook-file ${escapeShellArg cfg.discordWebhookFile}
             '';
           in
@@ -106,7 +106,7 @@ in
         runAtLoad = false;
         waitForSecrets = true;
 
-        command = "${pkgs.notifications}/bin/notifications digest-flush";
+        command = "${config.flags.toolsBin}/notifications digest-flush";
 
         extraServiceConfig = {
           StartCalendarInterval = [
@@ -124,7 +124,7 @@ in
         Unit.Description = "Flush the shared notification digest to Discord";
         Service = {
           Type = "oneshot";
-          ExecStart = "${pkgs.notifications}/bin/notifications digest-flush";
+          ExecStart = "${config.flags.toolsBin}/notifications digest-flush";
         };
       };
 

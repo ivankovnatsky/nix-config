@@ -1,6 +1,8 @@
 { config, pkgs, ... }:
 
 let
+  selecttabXpi = config.lib.file.mkOutOfStoreSymlink "${config.flags.toolsBin}/firefox-selecttab.xpi";
+
   commonSettings = {
     settings = (import ../../../../home/firefox.nix) // {
       "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
@@ -85,10 +87,10 @@ in
 
   home.file = {
     "${configPath}/dev-edition-default/extensions/selecttab@ivankovnatsky.net.xpi" = {
-      source = "${pkgs.firefox-selecttab}/share/extensions/firefox-selecttab.zip";
+      source = selecttabXpi;
     };
     "${configPath}/default/extensions/selecttab@ivankovnatsky.net.xpi" = {
-      source = "${pkgs.firefox-selecttab}/share/extensions/firefox-selecttab.zip";
+      source = selecttabXpi;
     };
   };
 }

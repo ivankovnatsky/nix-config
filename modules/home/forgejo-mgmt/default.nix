@@ -176,9 +176,10 @@ in
         let
           syncScript = pkgs.writeShellScript "forgejo-mgmt-sync" ''
             set -e
+            export PATH="${pkgs.gnupg}/bin:$PATH"
 
             echo "Syncing Forgejo configuration..."
-            ${pkgs.forgejo-mgmt}/bin/forgejo-mgmt sync \
+            ${config.flags.toolsBin}/forgejo-mgmt sync \
               --config-file "${configJson}" 2>&1 || echo "Warning: Forgejo sync failed with exit code $?"
 
             echo "Forgejo configuration sync completed"

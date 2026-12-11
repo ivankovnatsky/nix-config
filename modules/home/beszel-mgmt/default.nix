@@ -51,7 +51,7 @@ let
 
     # Auth and webhook are read by the CLI from
     # ~/.config/sops-nix/secrets/{beszel-email,beszel-password,discord-webhook-beszel}.
-    ${pkgs.beszel-mgmt}/bin/beszel-mgmt sync \
+    ${config.flags.toolsBin}/beszel-mgmt sync \
       --config-file "$CONFIG_FILE" 2>&1 || echo "Warning: Beszel update failed with exit code $?"
 
     echo "Beszel systems update completed"

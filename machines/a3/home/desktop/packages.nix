@@ -30,8 +30,6 @@
     file
     mpv
     unixtools.ifconfig
-    backup-system
-    subs
     autossh
     bat
     bubblewrap
@@ -66,6 +64,7 @@
     typstyle
     uv
     velocidrone
+    watchman # rebuild (uv-installed by tools-config) needs it on PATH
     yq
     zsh-forgit
     rocmPackages.rocm-smi

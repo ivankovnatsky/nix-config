@@ -35,7 +35,6 @@
     ../../../../home/npm.nix
     ../../../../home/nushell.nix
     ../../../../home/opentofu.nix
-    ../../../../home/packages-local.nix
     ../../../../home/packages-overlays.nix
     ../../../../home/parallel.nix
     ../../../../home/quit-mac-mouse-fix.nix
@@ -72,7 +71,6 @@
     ./homebrew-packages.nix
     ./kitty.nix
     ./packages-darwin.nix
-    ./packages-local.nix
     ./packages.nix
     ./qmd.nix
     ./settings-daemon.nix

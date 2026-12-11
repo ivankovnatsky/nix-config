@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  username,
   ...
 }:
 
@@ -25,6 +26,12 @@ in
       default = null;
       example = "bee";
       description = "Name to set for this device (the local Syncthing instance)";
+    };
+
+    user = mkOption {
+      type = types.str;
+      default = username;
+      description = "User that runs syncthing-mgmt (owner of configDir)";
     };
 
     configDir = mkOption {
@@ -290,10 +297,12 @@ in
               optionalString (cfg.localDeviceName != null) ", localDeviceName: $localDeviceName"
             }}' > "$CONFIG_FILE"
 
-          ${pkgs.syncthing-mgmt}/bin/syncthing-mgmt declarative \
+          # Piped: the user cannot open the root-only $CONFIG_FILE itself.
+          ${pkgs.coreutils}/bin/cat "$CONFIG_FILE" | ${pkgs.util-linux}/bin/runuser -u ${cfg.user} -- \
+            ${config.flags.toolsBin}/syncthing-mgmt declarative \
             --base-url "${cfg.baseUrl}" \
             --config-xml "${cfg.configDir}/config.xml" \
-            --config-file "$CONFIG_FILE" \
+            --config-file /dev/stdin \
             ${optionalString cfg.restart "--restart"}
         '';
       };

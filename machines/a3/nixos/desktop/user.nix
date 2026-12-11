@@ -14,4 +14,6 @@
     ];
   };
   programs.fish.enable = true;
+
+  flags.toolsPrefix = config.users.users.${username}.home;
 }

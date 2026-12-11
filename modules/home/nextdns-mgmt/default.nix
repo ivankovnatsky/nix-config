@@ -118,7 +118,7 @@ let
       )}
       ${pkgs.gnused}/bin/sed -i -f "$SED_SCRIPT" "$PROFILE_JSON"
 
-      ${pkgs.nextdns-mgmt}/bin/nextdns-mgmt update \
+      ${config.flags.toolsBin}/nextdns-mgmt update \
         --name "${name}" \
         ${secretFileArgs profile} \
         --profile-file "$PROFILE_JSON" 2>&1 || echo "Warning: NextDNS update for ${name} failed with exit code $?"

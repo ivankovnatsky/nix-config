@@ -68,7 +68,7 @@ in
     # collection add exits non-zero (set -e) if md/ is missing.
     local.launchd.services.qmd-update.preStart = mkBefore ''
       /bin/mkdir -p ${escapeShellArg "${cfg.dir}/md"}
-      ${pkgs.agent-sessions}/bin/agent-sessions ${configFile} || echo "agent-sessions failed"
+      PATH="${pkgs.rsync}/bin:$PATH" ${config.flags.toolsBin}/agent-sessions ${configFile} || echo "agent-sessions failed"
     '';
   };
 }

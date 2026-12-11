@@ -478,7 +478,7 @@ let
     ${pkgs.coreutils}/bin/chmod 600 "$CONFIG_FILE"
     ${pkgs.envsubst}/bin/envsubst < ${baseConfigTemplate} > "$CONFIG_FILE"
 
-    ${pkgs.arr-mgmt}/bin/arr-mgmt sync \
+    ${config.flags.toolsBin}/arr-mgmt sync \
       --config-file "$CONFIG_FILE" 2>&1 || echo "Warning: *arr sync failed with exit code $?"
 
     echo "*arr configuration sync completed"

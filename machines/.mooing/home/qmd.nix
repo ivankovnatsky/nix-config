@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -28,6 +27,6 @@ in
 
   # OCR new screenshots before qmd adds collections and updates.
   local.launchd.services.qmd-update.preStart = lib.mkBefore ''
-    ${pkgs.screenshot-ocr}/bin/screenshot-ocr || echo "screenshot-ocr failed"
+    ${config.flags.toolsBin}/screenshot-ocr || echo "screenshot-ocr failed"
   '';
 }

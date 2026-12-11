@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   programs.yazi = {
     enable = true;
@@ -20,7 +20,7 @@
         map
           (ext: {
             url = "*.${ext}";
-            run = ''piper -- ${pkgs.yazi-gpg-preview} "$1"'';
+            run = ''piper -- ${config.flags.toolsBin}/yazi-gpg-preview "$1"'';
           })
           [
             "gpg"

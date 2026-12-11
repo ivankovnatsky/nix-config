@@ -57,7 +57,7 @@ in
 
   config = mkIf cfg.enable {
     home.activation.dockMgmt = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      run ${pkgs.dock-mgmt}/bin/dock-mgmt ${lib.escapeShellArg (builtins.toJSON cfg.entries)} \
+      run ${config.flags.toolsBin}/dock-mgmt ${pkgs.dockutil}/bin/dockutil ${lib.escapeShellArg (builtins.toJSON cfg.entries)} \
         || echo "dock-mgmt failed, Dock left as is" >&2
     '';
   };

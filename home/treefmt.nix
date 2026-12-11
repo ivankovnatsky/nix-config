@@ -9,7 +9,6 @@
   home.packages =
     with pkgs;
     [
-      nix-find-orphans
       deadnix
     ]
     ++ lib.optionals (!config.flags.preferHomebrew) [

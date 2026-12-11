@@ -11,7 +11,7 @@ let
     exec ${pkgs.battery-monitoring}/bin/battery-monitoring check \
       --url http://127.0.0.1:8787/soc \
       --threshold 25 --debounce 1 --interval 30 \
-      --shutdown --shutdown-cmd ${pkgs.turnoff}/bin/turnoff \
+      --shutdown --shutdown-cmd ${config.flags.toolsBin}/turnoff \
       --webhook-file ${config.sops.secrets.discord-webhook-notifications.path}
   '';
 in

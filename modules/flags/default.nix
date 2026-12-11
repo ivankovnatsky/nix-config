@@ -147,6 +147,13 @@ with lib;
       default = attrByPath [ "home" "homeDirectory" ] "~" config;
     };
 
+    toolsBin = mkOption {
+      type = types.str;
+      description = "Directory where tools-config installs the tools repo programs and scripts (uv tool bin dir)";
+      default = "${config.flags.toolsPrefix}/.local/bin";
+      defaultText = literalExpression ''"''${config.flags.toolsPrefix}/.local/bin"'';
+    };
+
     externalStoragePath = mkOption {
       type = types.str;
       description = "External storage data path";

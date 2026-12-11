@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, ... }:
 let
   copyPathScript = builtins.readFile ./copy-path.vim;
   prScript = builtins.readFile ./pr.vim;
@@ -7,7 +7,7 @@ in
 {
   programs.nixvim = {
     globals = {
-      pr_script = "${pkgs.gh-pr}/bin/gh-pr";
+      pr_script = "${config.flags.toolsBin}/gh-pr";
     };
 
     extraConfigVim = completionScript + "\n" + copyPathScript + "\n" + prScript;

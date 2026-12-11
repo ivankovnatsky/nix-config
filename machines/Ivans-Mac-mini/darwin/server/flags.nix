@@ -1,3 +1,4 @@
+{ config, ... }:
 {
   device = {
     name = "mac";
@@ -5,4 +6,5 @@
   };
   inventory.machineBindAddress = "0.0.0.0";
   inventory.machineLocalAddress = "127.0.0.1";
+  flags.toolsPrefix = config.flags.externalStoragePath;
 }
