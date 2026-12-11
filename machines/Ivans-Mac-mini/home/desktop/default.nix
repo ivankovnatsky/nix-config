@@ -44,11 +44,9 @@
     ../../../../home/ssh.nix
     ../../../../home/starship
     ../../../../home/summarize.nix
-    ../../../../home/syncthing.nix
     ../../../../home/taskforge.nix
     ../../../../home/tmux.nix
     ../../../../home/treefmt.nix
-    ../../../../home/xattr.nix
     ../../../../home/yazi.nix
     ../../../../home/z-lua.nix
     ../../../../home/zsh.nix
@@ -56,8 +54,6 @@
     ../../../../modules/home/dock
     ../../../../modules/home/launchd
     ../../../../modules/home/nextdns-mgmt
-    ../../../../modules/home/reposync
-    ../../../../modules/home/syncthing-mgmt
     ../../../../modules/inventory
     ../../../../secrets/sops-nix.nix
     ./battery.nix
@@ -68,8 +64,8 @@
     ./packages-darwin.nix
     ./packages.nix
     ./sops.nix
+    ./storage.nix
     ./sysstats.nix
     ./tmux.nix
-    ./storage.nix
   ];
 }

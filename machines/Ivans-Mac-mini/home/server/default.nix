@@ -9,12 +9,8 @@
     ./gatus.nix
     ./jellyfin
     ./media
-    ./miniserve.nix
     ./navidrome
-    ./podservice.nix
     ./power.nix
-    ./reposync.nix
     ./stash
-    ./syncthing-mgmt.nix
   ];
 }
