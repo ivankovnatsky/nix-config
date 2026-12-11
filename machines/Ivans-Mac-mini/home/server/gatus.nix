@@ -154,6 +154,10 @@ let
   };
 in
 {
+  sops.secrets.discord-webhook-notifications = {
+    key = "discord/webhooks/notifications";
+  };
+
   # JSON is valid YAML; rendered by sops-nix so secrets stay out of the store.
   sops.templates."gatus-config.yaml".content = builtins.toJSON settings;
 

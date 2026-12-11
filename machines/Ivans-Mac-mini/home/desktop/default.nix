@@ -4,7 +4,6 @@
     ../../../../home/atuin.nix
     ../../../../home/bash.nix
     ../../../../home/bat.nix
-    ../../../../home/brctl.nix
     ../../../../home/btop.nix
     ../../../../home/carapace.nix
     ../../../../home/direnv.nix
@@ -37,7 +36,6 @@
     ../../../../home/opentofu.nix
     ../../../../home/packages-overlays.nix
     ../../../../home/parallel.nix
-    ../../../../home/quit-mac-mouse-fix.nix
     ../../../../home/ranger.nix
     ../../../../home/rbw.nix
     ../../../../home/rebuild-diff.nix
@@ -55,11 +53,9 @@
     ../../../../home/z-lua.nix
     ../../../../home/zsh.nix
     ../../../../modules/flags
-    ../../../../modules/home/agent-sessions
     ../../../../modules/home/dock
     ../../../../modules/home/launchd
     ../../../../modules/home/nextdns-mgmt
-    ../../../../modules/home/qmd
     ../../../../modules/home/reposync
     ../../../../modules/home/syncthing-mgmt
     ../../../../modules/inventory
@@ -71,7 +67,6 @@
     ./kitty.nix
     ./packages-darwin.nix
     ./packages.nix
-    ./qmd.nix
     ./sops.nix
     ./sysstats.nix
     ./tmux.nix

@@ -1,13 +1,9 @@
 {
   imports = [
-    ../../../../darwin/unison.nix
     ../../../../modules/home/arr-mgmt
     ../../../../modules/home/beszel-mgmt
     ../../../../modules/home/jellyfin-mgmt
     ../../../../modules/home/launchd
-    ../../../../modules/home/notifications
-    ../../../../modules/home/unison
-    ./arch-wiki.nix
     ./beszel.nix
     ./forgejo
     ./gatus.nix
@@ -15,7 +11,6 @@
     ./media
     ./miniserve.nix
     ./navidrome
-    ./notifications.nix
     ./podservice.nix
     ./power.nix
     ./reposync.nix
