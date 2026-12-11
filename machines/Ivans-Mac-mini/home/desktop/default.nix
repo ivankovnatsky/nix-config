@@ -1,14 +1,11 @@
 {
   imports = [
-    ../../../../home/amethyst
     ../../../../home/atuin.nix
     ../../../../home/bash.nix
     ../../../../home/bat.nix
     ../../../../home/btop.nix
     ../../../../home/carapace.nix
     ../../../../home/direnv.nix
-    ../../../../home/firefox-darwin.nix
-    ../../../../home/firefox-darwin.nix
     ../../../../home/fish.nix
     ../../../../home/fzf.nix
     ../../../../home/ghorg.nix
@@ -16,13 +13,9 @@
     ../../../../home/go.nix
     ../../../../home/gpg.nix
     ../../../../home/gwq.nix
-    ../../../../home/hammerspoon
     ../../../../home/hammerspoon/defaults.nix
-    ../../../../home/hammerspoon/menubar.nix
-    ../../../../home/hammerspoon/sysstats.nix
     ../../../../home/home-session-vars.nix
     ../../../../home/hunk.nix
-    ../../../../home/kitty
     ../../../../home/lsd.nix
     ../../../../home/mpv.nix
     ../../../../home/nextdns.nix
@@ -30,9 +23,7 @@
     ../../../../home/nixvim
     ../../../../home/nixvim.nix
     ../../../../home/nixvim/plugins/gpg-nvim
-    ../../../../home/npm.nix
     ../../../../home/nushell.nix
-    ../../../../home/opentofu.nix
     ../../../../home/packages-overlays.nix
     ../../../../home/parallel.nix
     ../../../../home/ranger.nix
@@ -53,16 +44,13 @@
     ../../../../modules/home/nextdns-mgmt
     ../../../../modules/inventory
     ../../../../secrets/sops-nix.nix
-    ./battery.nix
     ./defaults.nix
     ./flags.nix
     ./homebrew-packages.nix
-    ./kitty.nix
     ./packages-darwin.nix
     ./packages.nix
     ./sops.nix
     ./storage.nix
-    ./sysstats.nix
-    ./tmux.nix
+    ./tools.nix
   ];
 }
