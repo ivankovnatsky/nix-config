@@ -6,7 +6,6 @@
     asusrouter-cli
     backup-home
     beszel-mgmt
-    claude-statusline
     cleanup-home
     codex-statusline
     diff-deep
