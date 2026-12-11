@@ -14,7 +14,6 @@
     ../../../../home/ghorg.nix
     ../../../../home/git
     ../../../../home/go.nix
-    ../../../../home/gpg-darwin-defaults.nix
     ../../../../home/gpg.nix
     ../../../../home/gwq.nix
     ../../../../home/hammerspoon
@@ -39,7 +38,6 @@
     ../../../../home/ranger.nix
     ../../../../home/rbw.nix
     ../../../../home/rebuild-diff.nix
-    ../../../../home/safari.nix
     ../../../../home/sops-secrets.nix
     ../../../../home/ssh.nix
     ../../../../home/starship
@@ -51,13 +49,12 @@
     ../../../../home/z-lua.nix
     ../../../../home/zsh.nix
     ../../../../modules/flags
-    ../../../../modules/home/dock
     ../../../../modules/home/launchd
     ../../../../modules/home/nextdns-mgmt
     ../../../../modules/inventory
     ../../../../secrets/sops-nix.nix
     ./battery.nix
-    ./dock.nix
+    ./defaults.nix
     ./flags.nix
     ./homebrew-packages.nix
     ./kitty.nix

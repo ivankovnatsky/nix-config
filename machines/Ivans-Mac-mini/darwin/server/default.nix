@@ -1,10 +1,8 @@
 {
   imports = [
     ../../../../darwin/darwin.nix
-    ../../../../darwin/defaults.nix
     ../../../../darwin/fonts.nix
     ../../../../darwin/shell.nix
-    ../../../../darwin/system.nix
     ../../../../modules/darwin/dnsmasq
     ../../../../modules/darwin/launchd
     ../../../../modules/darwin/pmset
@@ -23,7 +21,6 @@
     ./nix.nix
     ./openssh.nix
     ./power.nix
-    ./system.nix
     ./tailscale.nix
   ];
 }

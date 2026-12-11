@@ -1,7 +1,4 @@
 {
-  # The Spotlight menu bar item is owned by com.apple.campo, not com.apple.Spotlight.
-  system.defaults.CustomUserPreferences."com.apple.campo"."NSStatusItem VisibleCC Item-0" = false;
-
   # Spotlight on `/nix` is pure waste — the store is immutable and never
   # user-searched, but the index can grow to >1G under `.Spotlight-V100`.
   # `mdutil -i off /nix` returns "unknown indexing state" (Spotlight does not
