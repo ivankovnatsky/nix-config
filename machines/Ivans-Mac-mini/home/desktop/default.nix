@@ -61,7 +61,6 @@
     ../../../../modules/home/nextdns-mgmt
     ../../../../modules/home/qmd
     ../../../../modules/home/reposync
-    ../../../../modules/home/settings-daemon
     ../../../../modules/home/syncthing-mgmt
     ../../../../modules/inventory
     ../../../../secrets/sops-nix.nix
@@ -73,7 +72,6 @@
     ./packages-darwin.nix
     ./packages.nix
     ./qmd.nix
-    ./settings-daemon.nix
     ./sops.nix
     ./sysstats.nix
     ./tmux.nix

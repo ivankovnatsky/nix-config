@@ -64,7 +64,6 @@
     ../../../modules/home/qmd
     # ../../../modules/home/notifications
     ../../../modules/home/reposync
-    ../../../modules/home/settings-daemon
     ../../../modules/home/syncthing-mgmt
     # ../../../modules/home/unison
     ../../../modules/inventory
@@ -85,10 +84,9 @@
     ../../.mooing/home/piper.nix
     ../../.mooing/home/qmd.nix
     ../../.mooing/home/rbw.nix
-    ../../.mooing/home/reposync.nix
     # FIXME: nix-config only for now; later consider Discord failure
     # notifications and Forgejo repos (home, notes) via sops.
-    ../../.mooing/home/settings-daemon.nix
+    ../../.mooing/home/reposync.nix
     ../../.mooing/home/sops.nix
     ../../.mooing/home/supertonic.nix
   ];

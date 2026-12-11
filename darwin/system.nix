@@ -1,8 +1,13 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
+  settings = "${config.flags.toolsBin}/settings";
   appearanceInit = pkgs.writeShellScript "appearance-init" ''
-    ${pkgs.settingsctl}/bin/settings appearance --init
+    if [ ! -x ${settings} ]; then
+      echo "appearance init: ${settings} missing (tools deploy installs it); skipping" >&2
+      exit 1
+    fi
+    /usr/bin/sudo -u ${config.system.primaryUser} --set-home ${settings} appearance --init
   '';
   marker = "/var/lib/nix-config/appearance-init";
 in

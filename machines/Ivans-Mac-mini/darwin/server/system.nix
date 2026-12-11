@@ -1,9 +1,16 @@
-{ pkgs, ... }:
+{ config, ... }:
 
+let
+  settings = "${config.flags.toolsBin}/settings";
+in
 {
   system = {
     activationScripts.postActivation.text = ''
-      ${pkgs.settingsctl}/bin/settings location --init
+      if [ -x ${settings} ]; then
+        /usr/bin/sudo -u ${config.system.primaryUser} --set-home ${settings} location --init
+      else
+        echo "location init: ${settings} missing (tools deploy installs it); skipping" >&2
+      fi
     '';
 
     defaults = {
