@@ -26,6 +26,6 @@ in
     "SpellcheckEnabled" = true;
     "SpellcheckLanguage" = [ "en-US" ];
     "SyncDisabled" = true;
-    "TranslateEnabled" = true;
+    "TranslateEnabled" = false;
   };
 }
