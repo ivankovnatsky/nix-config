@@ -8,7 +8,6 @@
     ../../../../modules/home/notifications
     ../../../../modules/home/unison
     ./arch-wiki.nix
-    ./battery-monitoring.nix
     ./beszel.nix
     ./forgejo
     ./gatus.nix
