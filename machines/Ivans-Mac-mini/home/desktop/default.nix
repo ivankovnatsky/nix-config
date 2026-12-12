@@ -6,19 +6,16 @@
     ../../../../home/nixvim.nix
     ../../../../home/nixvim/plugins/gpg-nvim
     ../../../../home/rebuild-diff.nix
-    ../../../../home/sops-secrets.nix
     ../../../../home/treefmt.nix
     ../../../../modules/flags
     ../../../../modules/home/launchd
     ../../../../modules/inventory
-    ../../../../secrets/sops-nix.nix
     ./defaults.nix
     ./flags.nix
     ./homebrew-packages.nix
     ./man.nix
     ./nix-direnv.nix
     ./packages-darwin.nix
-    ./sops.nix
     ./storage.nix
     ./tools.nix
   ];
