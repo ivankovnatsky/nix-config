@@ -13,5 +13,6 @@
       }
     ];
     preferHomebrew = true;
+    packagesFromTools = true;
   };
 }
