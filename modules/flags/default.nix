@@ -107,6 +107,12 @@ with lib;
       default = false;
     };
 
+    packagesFromTools = mkOption {
+      type = types.bool;
+      description = "Skip Nix packages that tools-config installs on this machine";
+      default = false;
+    };
+
     defaultBrowser = mkOption {
       type = types.str;
       description = "macOS default browser, as named by the defaultbrowser CLI";
