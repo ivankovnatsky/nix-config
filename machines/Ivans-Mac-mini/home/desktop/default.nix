@@ -23,7 +23,6 @@
     ../../../../home/nixvim.nix
     ../../../../home/nixvim/plugins/gpg-nvim
     ../../../../home/nushell.nix
-    ../../../../home/packages-overlays.nix
     ../../../../home/parallel.nix
     ../../../../home/ranger.nix
     ../../../../home/rbw.nix
@@ -43,10 +42,11 @@
     ../../../../modules/inventory
     ../../../../secrets/sops-nix.nix
     ./defaults.nix
+    ./delta.nix
     ./flags.nix
     ./homebrew-packages.nix
+    ./man.nix
     ./packages-darwin.nix
-    ./packages.nix
     ./sops.nix
     ./storage.nix
     ./tools.nix

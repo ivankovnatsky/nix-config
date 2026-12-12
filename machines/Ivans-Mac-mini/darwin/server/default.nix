@@ -1,7 +1,6 @@
 {
   imports = [
     ../../../../darwin/darwin.nix
-    ../../../../darwin/fonts.nix
     ../../../../darwin/shell.nix
     ../../../../modules/darwin/dnsmasq
     ../../../../modules/darwin/launchd

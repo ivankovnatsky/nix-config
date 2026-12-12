@@ -9,6 +9,7 @@
   flags = {
     enableFishShell = true;
     preferHomebrew = true;
+    packagesFromTools = true;
     purpose = "home";
     editor = "nvim";
     hotkeys = {
