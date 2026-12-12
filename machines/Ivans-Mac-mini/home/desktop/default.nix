@@ -18,7 +18,6 @@
     ../../../../home/hunk.nix
     ../../../../home/lsd.nix
     ../../../../home/mpv.nix
-    ../../../../home/nextdns.nix
     ../../../../home/nix-registry.nix
     ../../../../home/nixvim
     ../../../../home/nixvim.nix
@@ -41,7 +40,6 @@
     ../../../../home/zsh.nix
     ../../../../modules/flags
     ../../../../modules/home/launchd
-    ../../../../modules/home/nextdns-mgmt
     ../../../../modules/inventory
     ../../../../secrets/sops-nix.nix
     ./defaults.nix
