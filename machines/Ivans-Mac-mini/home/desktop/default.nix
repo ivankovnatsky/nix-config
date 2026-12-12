@@ -3,7 +3,6 @@
     ../../../../home/hammerspoon/defaults.nix
     ../../../../home/nix-registry.nix
     ../../../../home/rebuild-diff.nix
-    ../../../../home/treefmt.nix
     ../../../../modules/flags
     ../../../../modules/home/launchd
     ../../../../modules/inventory
