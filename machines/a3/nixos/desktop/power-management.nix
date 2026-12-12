@@ -1,5 +1,4 @@
 # Disable sleep/suspend/hibernate, keep screen blanking.
-# Reference: machines/Ivans-Mac-mini/darwin/server/power.nix
 # https://wiki.nixos.org/wiki/NVIDIA#Graphical_corruption_and_system_crashes_on_suspend/resume
 {
   # Disable suspend/hibernate via logind

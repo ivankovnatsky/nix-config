@@ -1,5 +1,4 @@
-# Shared Firefox profile settings, reused by machines/a3 and
-# machines/Ivans-Mac-mini profile definitions.
+# Shared Firefox profile settings, reused by machines/a3 profile definitions.
 {
   # Enable vertical tabs
   "sidebar.verticalTabs" = true;
