@@ -28,24 +28,6 @@ Install rosetta:
 softwareupdate --install-rosetta
 ```
 
-Enable Remote Login (SSH) to generate host keys for sops-nix:
-
-```console
-sudo systemsetup -setremotelogin on
-```
-
-SSH from another machine to trigger host key generation:
-
-```console
-ssh Mooings-MacBook-Air.local
-```
-
-Back on this machine, turn Remote Login off again:
-
-```console
-sudo systemsetup -setremotelogin off
-```
-
 Finally:
 
 ```console
@@ -57,47 +39,8 @@ sudo mv /etc/zshenv /etc/zshenv.before-nix-darwin
 
 ## Secrets (sops)
 
-Own file. The host key (age) decrypts for nix-darwin, the user SSH key (age)
-for home-manager (`home/sops.nix`), GPG key edits. Not a recipient of
-`secrets/default.yaml`.
-
-GPG key:
-
-```console
-gpg --full-generate-key
-gpg --list-secret-keys --keyid-format long   # copy the fingerprint
-```
-
-Import an existing key instead:
-
-```console
-nix run nixpkgs#gnupg -- --import <key.asc>
-```
-
-Host key:
-
-```console
-nix shell nixpkgs#ssh-to-age -c ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub
-```
-
-User key (home-manager):
-
-```console
-nix shell nixpkgs#ssh-to-age -c ssh-to-age < ~/.ssh/id_ed25519.pub
-```
-
-Add the keys to the Mooing rule in `.sops.yaml` (above the generic rule), then
-re-encrypt:
-
-```console
-sops updatekeys machines/Mooings-MacBook-Air/secrets/default.yaml
-```
-
-Create or edit:
-
-```console
-sops machines/Mooings-MacBook-Air/secrets/default.yaml
-```
+The Air's secrets live in the tools-config repo (`secrets/mooing.yaml`),
+rendered by `tools` with the user SSH key.
 
 ## Homebrew Package Management
 
