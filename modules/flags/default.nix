@@ -113,6 +113,12 @@ with lib;
       default = false;
     };
 
+    gnupgFromTools = mkOption {
+      type = types.bool;
+      description = "Skip the Nix gnupg system package; tools-config installs it";
+      default = false;
+    };
+
     defaultBrowser = mkOption {
       type = types.str;
       description = "macOS default browser, as named by the defaultbrowser CLI";
