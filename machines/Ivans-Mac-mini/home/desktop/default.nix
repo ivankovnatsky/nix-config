@@ -1,51 +1,22 @@
 {
   imports = [
-    ../../../../home/atuin.nix
-    ../../../../home/bash.nix
-    ../../../../home/bat.nix
-    ../../../../home/btop.nix
-    ../../../../home/carapace.nix
-    ../../../../home/direnv.nix
-    ../../../../home/fish.nix
-    ../../../../home/fzf.nix
-    ../../../../home/ghorg.nix
-    ../../../../home/git
-    ../../../../home/go.nix
-    ../../../../home/gpg.nix
-    ../../../../home/gwq.nix
     ../../../../home/hammerspoon/defaults.nix
-    ../../../../home/home-session-vars.nix
-    ../../../../home/hunk.nix
-    ../../../../home/lsd.nix
-    ../../../../home/mpv.nix
     ../../../../home/nix-registry.nix
     ../../../../home/nixvim
     ../../../../home/nixvim.nix
     ../../../../home/nixvim/plugins/gpg-nvim
-    ../../../../home/nushell.nix
-    ../../../../home/parallel.nix
-    ../../../../home/ranger.nix
-    ../../../../home/rbw.nix
     ../../../../home/rebuild-diff.nix
     ../../../../home/sops-secrets.nix
-    ../../../../home/ssh.nix
-    ../../../../home/starship
-    ../../../../home/summarize.nix
-    ../../../../home/taskforge.nix
-    ../../../../home/tmux.nix
     ../../../../home/treefmt.nix
-    ../../../../home/yazi.nix
-    ../../../../home/z-lua.nix
-    ../../../../home/zsh.nix
     ../../../../modules/flags
     ../../../../modules/home/launchd
     ../../../../modules/inventory
     ../../../../secrets/sops-nix.nix
     ./defaults.nix
-    ./delta.nix
     ./flags.nix
     ./homebrew-packages.nix
     ./man.nix
+    ./nix-direnv.nix
     ./packages-darwin.nix
     ./sops.nix
     ./storage.nix

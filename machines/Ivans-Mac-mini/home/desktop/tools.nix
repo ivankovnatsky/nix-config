@@ -1,11 +1,10 @@
 # App dotfiles tools-config deploys on this host; shared modules imported
 # here still write them for the other Macs.
-{ lib, pkgs, ... }:
+{ config, pkgs, ... }:
 {
   home.file = {
     ".hammerspoon/init.lua".enable = false;
-    ".gnupg/gpg-agent.conf".enable = false;
-    "Library/Application Support/go/env".enable = lib.mkForce false;
+    "${config.xdg.configHome}/nvim/spell/uk.utf-8.spl".enable = false;
     # shared kitty common.conf runs the kitten from the nvim pack path.
     ".local/share/nvim/site/pack/core/opt/kitty-scrollback.nvim".source =
       pkgs.vimPlugins.kitty-scrollback-nvim;
