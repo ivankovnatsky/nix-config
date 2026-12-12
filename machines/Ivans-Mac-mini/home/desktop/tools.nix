@@ -1,14 +1,7 @@
 # App dotfiles tools-config deploys on this host; shared modules imported
 # here still write them for the other Macs.
-{ config, pkgs, ... }:
 {
-  home.file = {
-    ".hammerspoon/init.lua".enable = false;
-    "${config.xdg.configHome}/nvim/spell/uk.utf-8.spl".enable = false;
-    # shared kitty common.conf runs the kitten from the nvim pack path.
-    ".local/share/nvim/site/pack/core/opt/kitty-scrollback.nvim".source =
-      pkgs.vimPlugins.kitty-scrollback-nvim;
-  };
+  home.file.".hammerspoon/init.lua".enable = false;
 
   # Amethyst update prefs; tools-config writes amethyst.yml.
   targets.darwin.defaults."com.amethyst.Amethyst" = {

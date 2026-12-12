@@ -2,9 +2,6 @@
   imports = [
     ../../../../home/hammerspoon/defaults.nix
     ../../../../home/nix-registry.nix
-    ../../../../home/nixvim
-    ../../../../home/nixvim.nix
-    ../../../../home/nixvim/plugins/gpg-nvim
     ../../../../home/rebuild-diff.nix
     ../../../../home/treefmt.nix
     ../../../../modules/flags
