@@ -10,7 +10,7 @@
       pkgs.vimPlugins.kitty-scrollback-nvim;
   };
 
-  # From home/amethyst, which also writes amethyst.yml and init.lua.
+  # Amethyst update prefs; tools-config writes amethyst.yml.
   targets.darwin.defaults."com.amethyst.Amethyst" = {
     SUEnableAutomaticChecks = false;
     SUAutomaticallyUpdate = false;
