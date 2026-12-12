@@ -16,7 +16,7 @@
 
       # SOPS secrets management
       inputs.sops-nix-darwin-unstable.darwinModules.sops
-      ../../machines/.mooing/secrets/sops-nix.nix
+      ../../machines/Mooings-MacBook-Air/secrets/sops-nix.nix
 
       # Basic system configuration
       {

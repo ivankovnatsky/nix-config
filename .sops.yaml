@@ -15,7 +15,7 @@ keys:
 creation_rules:
   # Must come before the generic rule below: sops uses the first match, and
   # `secrets/.*\.yaml$` would match this path too.
-  - path_regex: machines/\.mooing/secrets/.*\.yaml$
+  - path_regex: machines/Mooings-MacBook-Air/secrets/.*\.yaml$
     key_groups:
     - pgp:
       - *mooing

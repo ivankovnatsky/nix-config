@@ -15,10 +15,10 @@
     ../../../modules/inventory
     ../../../system/documentation.nix
     ../../../system/time.nix
-    ../../.mooing/darwin/dns.nix
-    ../../.mooing/darwin/firefox-policies.nix
-    ../../.mooing/darwin/hotspot.nix
-    ../../.mooing/darwin/info.nix
+    ./dns.nix
+    ./firefox-policies.nix
+    ./hotspot.nix
+    ./info.nix
     ./users.nix
   ];
 

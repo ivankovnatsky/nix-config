@@ -1,7 +1,4 @@
-# nix-darwin
-
-Shared by the mooing Macs (Mooings-MacBook-Air): they import their modules
-and the sops file from here. `<host>` below is the host name.
+# Mooings-MacBook-Air
 
 The one-time manual steps for a fresh laptop (Claude Code, Terminal permissions,
 logins, GPG signing, GitHub and GHE access, aws-sso, k8s-context, Bitwarden
@@ -40,7 +37,7 @@ sudo systemsetup -setremotelogin on
 SSH from another machine to trigger host key generation:
 
 ```console
-ssh <host>.local
+ssh Mooings-MacBook-Air.local
 ```
 
 Back on this machine, turn Remote Login off again:
@@ -53,25 +50,25 @@ Finally:
 
 ```console
 sudo nix --extra-experimental-features nix-command --extra-experimental-features \
-  flakes run nix-darwin -- switch  --flake ".#<host>"
+  flakes run nix-darwin -- switch  --flake ".#Mooings-MacBook-Air"
 sudo mv /etc/nix/nix.conf /etc/nix/nix.conf.before-nix-darwin
 sudo mv /etc/zshenv /etc/zshenv.before-nix-darwin
 ```
 
 ## Secrets (sops)
 
-Own file, shared by both hosts. Each host key (age) decrypts for nix-darwin,
-each user SSH key (age) for home-manager (`home/sops.nix`), GPG key edits. Not a
-recipient of `secrets/default.yaml`.
+Own file. The host key (age) decrypts for nix-darwin, the user SSH key (age)
+for home-manager (`home/sops.nix`), GPG key edits. Not a recipient of
+`secrets/default.yaml`.
 
-GPG key (first host only; import it on the other host instead):
+GPG key:
 
 ```console
 gpg --full-generate-key
 gpg --list-secret-keys --keyid-format long   # copy the fingerprint
 ```
 
-Import on the other host:
+Import an existing key instead:
 
 ```console
 nix run nixpkgs#gnupg -- --import <key.asc>
@@ -93,17 +90,17 @@ Add the keys to the Mooing rule in `.sops.yaml` (above the generic rule), then
 re-encrypt:
 
 ```console
-sops updatekeys machines/.mooing/secrets/default.yaml
+sops updatekeys machines/Mooings-MacBook-Air/secrets/default.yaml
 ```
 
 Create or edit:
 
 ```console
-sops machines/.mooing/secrets/default.yaml
+sops machines/Mooings-MacBook-Air/secrets/default.yaml
 ```
 
 ## Homebrew Package Management
 
-The list lives in the tools-config repo. Both laptops install it with the
+The list lives in the tools-config repo. The laptop installs it with the
 standalone `tools` CLI on a regular Homebrew install, not nix-darwin `homebrew`
 or nix-homebrew.
