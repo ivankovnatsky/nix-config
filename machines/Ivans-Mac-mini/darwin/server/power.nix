@@ -8,9 +8,4 @@
     display = 10; # default: 10
     harddisk = "never"; # default: 10
   };
-
-  local.services.pmset = {
-    enable = true;
-    autoRestartOnPowerConnect = true;
-  };
 }

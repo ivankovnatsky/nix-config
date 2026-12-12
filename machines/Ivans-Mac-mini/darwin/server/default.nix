@@ -2,24 +2,15 @@
   imports = [
     ../../../../darwin/darwin.nix
     ../../../../darwin/shell.nix
-    ../../../../modules/darwin/dnsmasq
-    ../../../../modules/darwin/launchd
-    ../../../../modules/darwin/pmset
-    ../../../../modules/darwin/stubby
     ../../../../modules/flags
     ../../../../modules/inventory
     ../../../../system/documentation.nix
     ../../../../system/sops-secrets.nix
     ../../../../system/time.nix
-    ./beszel.nix
-    ./dns.nix
     ./flags.nix
     ./git.nix
-    ./http.nix
-    ./mailpit.nix
     ./nix.nix
     ./openssh.nix
     ./power.nix
-    ./tailscale.nix
   ];
 }
