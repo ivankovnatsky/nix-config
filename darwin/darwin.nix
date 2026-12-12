@@ -17,9 +17,8 @@
   # $ nix-env -qaP | grep wget
   environment.systemPackages =
     with pkgs;
-    [
-      gnupg
-
+    lib.optionals (!config.flags.gnupgFromTools) [ gnupg ]
+    ++ [
       # https://github.com/nix-darwin/nix-darwin/pull/553#issuecomment-1348696468
       ncurses
     ]
