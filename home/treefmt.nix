@@ -8,7 +8,7 @@
 {
   home.packages =
     with pkgs;
-    [
+    lib.optionals (!config.flags.packagesFromTools) [
       deadnix
     ]
     ++ lib.optionals (!config.flags.preferHomebrew) [
