@@ -14,9 +14,7 @@ in
 #   sha256 = "sha256:12gsfifj00rlx8nw1zs6cr0g7jxslxhph4mbkkg7fxsyl811c4ad";
 # };
 {
-  home.packages = with pkgs; [
-    zsh-forgit
-  ];
+  home.packages = lib.optionals (!config.flags.packagesFromTools) [ pkgs.zsh-forgit ];
 
   # https://github.com/nix-community/home-manager/blob/master/modules/programs/zsh.nix
   programs.zsh = {
@@ -116,7 +114,11 @@ ${lib.optionalString pkgs.stdenv.targetPlatform.isDarwin ''
       if [[ -d ${config.flags.toolsPrefix}/.bun/bin ]]; then
         export PATH=$PATH:${config.flags.toolsPrefix}/.bun/bin
       fi
-
+${lib.optionalString config.flags.packagesFromTools ''
+      if [[ -d ${config.flags.toolsPrefix}/.go/bin ]]; then
+        export PATH=$PATH:${config.flags.toolsPrefix}/.go/bin
+      fi
+''}
       # uv tool install directory
       export UV_TOOL_BIN_DIR="${config.flags.toolsPrefix}/.local/bin"
       export UV_TOOL_DIR="${config.flags.toolsPrefix}/.local/share/uv/tools"

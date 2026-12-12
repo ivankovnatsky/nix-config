@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   # Disable nix-darwin's Nix management since we're using Determinate
@@ -10,13 +15,15 @@
 
   # List packages installed in system profile. To search by name, run:
   # $ nix-env -qaP | grep wget
-  environment.systemPackages = with pkgs; [
-    gnupg
+  environment.systemPackages =
+    with pkgs;
+    [
+      gnupg
 
-    # https://github.com/nix-darwin/nix-darwin/pull/553#issuecomment-1348696468
-    ncurses
-    syncthing
-  ];
+      # https://github.com/nix-darwin/nix-darwin/pull/553#issuecomment-1348696468
+      ncurses
+    ]
+    ++ lib.optionals (!config.flags.packagesFromTools) [ syncthing ];
 
   device = {
     name = "mac";

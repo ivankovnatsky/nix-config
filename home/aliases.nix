@@ -20,7 +20,9 @@ let
     # Let's not use GNU Coreutils mkdir for now.
     mkdir = "mkdir -p";
     less = "less -RS";
-    syncthing = "${pkgs.syncthing}/bin/syncthing serve --no-browser";
+    syncthing = "${
+      if config.flags.packagesFromTools then "syncthing" else "${pkgs.syncthing}/bin/syncthing"
+    } serve --no-browser";
     stc = "${pkgs.stc-cli}/bin/stc -homedir ${syncthingHomeDir}";
     codex = "codex --sandbox danger-full-access";
     agy = "agy --dangerously-skip-permissions";

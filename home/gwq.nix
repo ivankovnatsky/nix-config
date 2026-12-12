@@ -1,10 +1,15 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   basedir = "${config.flags.homeWorkPath}/Worktrees";
 in
 {
-  home.packages = [ pkgs.gwq ];
+  home.packages = lib.optionals (!config.flags.packagesFromTools) [ pkgs.gwq ];
 
   xdg.configFile."gwq/config.toml".text = ''
     [worktree]
