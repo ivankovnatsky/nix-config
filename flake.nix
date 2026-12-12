@@ -78,11 +78,6 @@
     };
 
     # Secrets management with SOPS
-    sops-nix-darwin-unstable = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs-darwin-unstable";
-    };
-
     sops-nix-nixos-unstable = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";
