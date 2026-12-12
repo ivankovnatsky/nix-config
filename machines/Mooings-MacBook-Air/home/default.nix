@@ -13,8 +13,6 @@
     ./man.nix
     ./nix-direnv.nix
     ./packages.nix
-    ./pi.nix
-    ./sops.nix
     ./tools.nix
   ];
 }

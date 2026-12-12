@@ -1,6 +1,5 @@
 {
   imports = [
-    ../../../darwin/battery.nix
     ../../../darwin/darwin.nix
     ../../../darwin/flags.nix
     ../../../darwin/git.nix
@@ -14,13 +13,10 @@
     ../../../modules/flags
     ../../../modules/inventory
     ../../../system/documentation.nix
-    ../../../system/time.nix
-    ./dns.nix
-    ./firefox-policies.nix
-    ./hotspot.nix
     ./info.nix
     ./users.nix
   ];
 
   flags.packagesFromTools = true;
+  flags.gnupgFromTools = true;
 }

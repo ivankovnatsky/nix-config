@@ -14,10 +14,6 @@
       # Import machine-specific configuration
       ../../machines/Mooings-MacBook-Air
 
-      # SOPS secrets management
-      inputs.sops-nix-darwin-unstable.darwinModules.sops
-      ../../machines/Mooings-MacBook-Air/secrets/sops-nix.nix
-
       # Basic system configuration
       {
         nixpkgs.overlays = [
@@ -50,7 +46,6 @@
             imports = [
               ../../machines/Mooings-MacBook-Air/home
               inputs.nixvim-darwin-unstable.homeModules.nixvim
-              inputs.sops-nix-darwin-unstable.homeManagerModules.sops
               {
                 programs.home-manager.enable = true;
                 home.username = "mooing";
