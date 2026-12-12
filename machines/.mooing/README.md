@@ -1,7 +1,7 @@
 # nix-darwin
 
-Shared by Mooings-MacBook-Pro and Mooings-MacBook-Air: both import their modules
-and the sops file from here. `<host>` below is either name.
+Shared by the mooing Macs (Mooings-MacBook-Air): they import their modules
+and the sops file from here. `<host>` below is the host name.
 
 The one-time manual steps for a fresh laptop (Claude Code, Terminal permissions,
 logins, GPG signing, GitHub and GHE access, aws-sso, k8s-context, Bitwarden
