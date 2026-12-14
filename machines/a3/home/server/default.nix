@@ -1,9 +1,8 @@
 {
   imports = [
-    ../../../../modules/home/launchd
+    ../../../../home/direnv.nix
     ../../../../modules/home/notifications
     ../../../../modules/home/reposync
-    ../../../../home/direnv.nix
     ./notifications.nix
     ./reposync.nix
     ./syncthing.nix

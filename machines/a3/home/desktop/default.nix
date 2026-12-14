@@ -37,7 +37,6 @@
     ../../../../home/z-lua.nix
     ../../../../home/zsh.nix
     ../../../../modules/flags
-    ../../../../modules/home/launchd
     ../../../../modules/home/mail
     ../../../../modules/home/settings-daemon
     ../../../../modules/inventory
