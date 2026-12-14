@@ -13,7 +13,6 @@ jobs:
   discover:
     runs-on: ubuntu-latest
     outputs:
-      darwin: ${{ steps.list.outputs.darwin }}
       nixos: ${{ steps.list.outputs.nixos }}
     steps:
       - uses: actions/checkout@v7
@@ -22,23 +21,7 @@ jobs:
           github-token: ${{ secrets.TOOLS_GITHUB_TOKEN || github.token }}
       - id: list
         run: |
-          echo "darwin=$(nix eval --json .#darwinConfigurations --apply builtins.attrNames)" >> "$GITHUB_OUTPUT"
           echo "nixos=$(nix eval --json .#nixosConfigurations --apply builtins.attrNames)" >> "$GITHUB_OUTPUT"
-
-  darwin:
-    needs: discover
-    if: needs.discover.outputs.darwin != '[]'
-    runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        machine: ${{ fromJSON(needs.discover.outputs.darwin) }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: DeterminateSystems/nix-installer-action@v23
-        with:
-          github-token: ${{ secrets.TOOLS_GITHUB_TOKEN || github.token }}
-      - run: nix eval --raw ".#darwinConfigurations.\"${{ matrix.machine }}\".system.drvPath"
 
   nixos:
     needs: discover
