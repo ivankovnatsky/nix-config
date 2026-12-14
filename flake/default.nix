@@ -5,7 +5,7 @@ let
   forAllSystems = inputs.flake-utils.lib.eachDefaultSystem;
 in
 {
-  inherit (machines) darwinConfigurations nixosConfigurations;
+  inherit (machines) nixosConfigurations;
   overlay = import ./overlay.nix { inherit inputs; };
 }
 // forAllSystems (

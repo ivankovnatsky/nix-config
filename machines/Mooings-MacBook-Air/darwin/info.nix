@@ -1,3 +1,0 @@
-{
-  programs.info.enable = false;
-}
