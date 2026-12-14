@@ -19,21 +19,6 @@
       url = "github:nixos/nixpkgs/nixos-unstable";
     };
 
-    # Unstable Darwin packages
-    nixpkgs-darwin-unstable = {
-      url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    };
-
-    nix-darwin-darwin-unstable = {
-      url = "github:nix-darwin/nix-darwin/master";
-      inputs.nixpkgs.follows = "nixpkgs-darwin-unstable";
-    };
-
-    home-manager-darwin-unstable = {
-      url = "github:nix-community/home-manager/master";
-      inputs.nixpkgs.follows = "nixpkgs-darwin-unstable";
-    };
-
     home-manager-nixos-unstable = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";
@@ -42,17 +27,6 @@
     nur-nixos-unstable = {
       url = "github:nix-community/NUR/main";
       inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";
-    };
-
-    nur-darwin-unstable = {
-      url = "github:nix-community/NUR/main";
-      inputs.nixpkgs.follows = "nixpkgs-darwin-unstable";
-    };
-
-    # https://discourse.nixos.org/t/error-atopile-cannot-be-found-in-pkgs/70461
-    nixvim-darwin-unstable = {
-      url = "github:nix-community/nixvim/main";
-      inputs.nixpkgs.follows = "nixpkgs-darwin-unstable";
     };
 
     nixvim-nixos-unstable = {
@@ -66,7 +40,7 @@
 
     username = {
       url = "github:ivankovnatsky/username";
-      inputs.nixpkgs.follows = "nixpkgs-darwin-unstable";
+      inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";
       inputs.flake-utils.follows = "flake-utils";
     };
 
