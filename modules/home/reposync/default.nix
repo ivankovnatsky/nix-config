@@ -206,15 +206,6 @@ in
       description = "Path to file for storing alert suppression state (defaults to platform-specific path)";
     };
 
-    runAtLoad = mkOption {
-      type = types.bool;
-      default = false;
-      description = ''
-        Whether to launch reposync immediately when the launchd job is loaded.
-        Disable this to defer the first sync until the first StartInterval tick.
-      '';
-    };
-
     repositories = mkOption {
       type = types.listOf repoSubmodule;
       default = [ ];
@@ -255,20 +246,6 @@ in
 
     # Default config for running `reposync` by hand.
     xdg.configFile."reposync/config.json".source = configJson;
-
-    local.launchd.services.reposync = mkIf pkgs.stdenv.hostPlatform.isDarwin {
-      enable = true;
-      keepAlive = false;
-      inherit (cfg) runAtLoad;
-      waitForSecrets =
-        cfg.discordWebhookFile != null || cfg.domainFile != null || cfg.usernameFile != null;
-
-      command = "${syncScript}";
-
-      extraServiceConfig = {
-        StartInterval = cfg.interval;
-      };
-    };
 
     # On NixOS, sops-nix is a system unit rendered in stage-2 boot (long before
     # any user unit starts), so secrets are already present and no user-level

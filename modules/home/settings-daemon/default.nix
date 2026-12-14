@@ -86,16 +86,6 @@ in
       home.packages = [ settingsPackage ];
     }
 
-    (mkIf pkgs.stdenv.hostPlatform.isDarwin {
-      local.launchd.services.settings-daemon = {
-        enable = true;
-        command = daemonCommand;
-        runAtLoad = true;
-        keepAlive = true;
-        throttleInterval = 30;
-      };
-    })
-
     (mkIf pkgs.stdenv.hostPlatform.isLinux {
       systemd.user.services.settings-daemon = {
         Unit = {

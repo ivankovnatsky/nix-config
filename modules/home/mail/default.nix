@@ -33,20 +33,7 @@ in
     syncInterval = mkOption {
       type = types.int;
       default = 600;
-      description = "mbsync sync interval, in seconds (launchd StartInterval / systemd OnUnitActiveSec).";
-    };
-
-    waitForPath = mkOption {
-      type = types.nullOr types.str;
-      default = null;
-      description = ''
-        External volume mountpoint to wait for before mbsync starts.
-        Darwin only — passed to launchd's wait4path. Set this when
-        maildirRoot lives on a removable disk so the agent blocks until
-        the volume is mounted. Must be a path that exists once the volume
-        is online — typically the volume root, NOT maildirRoot itself
-        (which is created on first sync).
-      '';
+      description = "mbsync sync interval, in seconds (systemd OnUnitActiveSec).";
     };
   };
 
@@ -150,21 +137,6 @@ in
           run ln -sf ${config.sops.templates."msmtprc".path} ${config.home.homeDirectory}/.msmtprc
           run ln -sf ${config.sops.templates."himalaya-config.toml".path} "${himalayaConfig}"
         '';
-
-    local.launchd.services = mkIf pkgs.stdenv.hostPlatform.isDarwin {
-      mbsync-icloud = {
-        enable = true;
-        command = "${pkgs.isync}/bin/mbsync -a";
-        waitForSecrets = true;
-        inherit (cfg) waitForPath;
-        dataDir = cfg.maildirRoot;
-        runAtLoad = true;
-        keepAlive = false;
-        extraServiceConfig = {
-          StartInterval = cfg.syncInterval;
-        };
-      };
-    };
 
     systemd.user.services = mkIf pkgs.stdenv.hostPlatform.isLinux {
       mbsync-icloud = {

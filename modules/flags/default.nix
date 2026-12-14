@@ -101,30 +101,6 @@ with lib;
       default = "Hack Nerd Font Mono";
     };
 
-    preferHomebrew = mkOption {
-      type = types.bool;
-      description = "Skip Nix packages that the machine installs via Homebrew";
-      default = false;
-    };
-
-    packagesFromTools = mkOption {
-      type = types.bool;
-      description = "Skip Nix packages that tools-config installs on this machine";
-      default = false;
-    };
-
-    gnupgFromTools = mkOption {
-      type = types.bool;
-      description = "Skip the Nix gnupg system package; tools-config installs it";
-      default = false;
-    };
-
-    defaultBrowser = mkOption {
-      type = types.str;
-      description = "macOS default browser, as named by the defaultbrowser CLI";
-      default = "firefoxdeveloperedition";
-    };
-
     enableFishShell = mkOption {
       type = types.bool;
       description = "Enable fish shell";
@@ -165,71 +141,5 @@ with lib;
       default = "${config.flags.toolsPrefix}/.local/bin";
       defaultText = literalExpression ''"''${config.flags.toolsPrefix}/.local/bin"'';
     };
-
-    externalStoragePath = mkOption {
-      type = types.str;
-      description = "External storage data path";
-      default = "/Volumes/Storage/Data";
-    };
-
-    hotkeys = {
-      terminal = mkOption {
-        type = types.enum [
-          "kitty"
-          "Terminal"
-        ];
-        description = "Default terminal application";
-        default = "kitty";
-      };
-
-      browser = mkOption {
-        type = types.enum [
-          "Safari"
-          "Firefox"
-          "Firefox Developer Edition"
-          "Google Chrome"
-          "Chromium"
-        ];
-        description = "Default browser application";
-        default = "Safari";
-      };
-
-      shortcuts = mkOption {
-        type = types.listOf (
-          types.submodule {
-            options = {
-              key = mkOption {
-                type = types.str;
-                description = "Keyboard shortcut key";
-              };
-              app = mkOption {
-                type = types.str;
-                description = "Application name to launch";
-              };
-            };
-          }
-        );
-        description = "Application shortcuts for Hammerspoon";
-        default = [
-          {
-            key = "0";
-            app = "Finder";
-          }
-          {
-            key = "1";
-            app = "kitty";
-          }
-          {
-            key = "2";
-            app = "Safari";
-          }
-          {
-            key = "9";
-            app = "System Settings";
-          }
-        ];
-      };
-    };
-
   };
 }
