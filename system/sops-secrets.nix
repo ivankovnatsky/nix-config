@@ -1,6 +1,6 @@
 { ... }:
 {
-  # Common sops secrets declarations for system-level (darwin/nixos)
+  # Common sops secrets declarations for system-level (NixOS)
   # Import this in machines that use sops for these secrets
 
   sops.secrets.external-domain = {
