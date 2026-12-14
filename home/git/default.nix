@@ -101,15 +101,12 @@ in
       '';
     };
 
-    packages = lib.optionals (!config.flags.preferHomebrew) (
-      with pkgs;
-      [
-        git-extras
-        ghq
-        git-crypt
-        git-filter-repo
-      ]
-    );
+    packages = with pkgs; [
+      git-extras
+      ghq
+      git-crypt
+      git-filter-repo
+    ];
 
     # Git started to read global config and opens up osxkeychain windows first by
     # default, I've tried using override, but that re-builds the package, that's
@@ -126,20 +123,11 @@ in
         "$HOME/.config/git/forgejo-includes.inc"
     '';
 
-    activation.ghAuth = lib.hm.dag.entryAfter [ "writeBoundary" ] (
-      if pkgs.stdenv.hostPlatform.isDarwin then
-        ''
-          if [ ! -f "$HOME/.config/gh/hosts.yml" ] || ! /usr/bin/security find-generic-password -s "gh:github.com" -w >/dev/null 2>&1; then
-            PATH="/usr/bin:$PATH" ${pkgs.gh}/bin/gh auth login --git-protocol https --web
-          fi
-        ''
-      else
-        ''
-          if [ ! -f "$HOME/.config/gh/hosts.yml" ]; then
-            ${pkgs.gh}/bin/gh auth login --git-protocol https --web
-          fi
-        ''
-    );
+    activation.ghAuth = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      if [ ! -f "$HOME/.config/gh/hosts.yml" ]; then
+        ${pkgs.gh}/bin/gh auth login --git-protocol https --web
+      fi
+    '';
   };
 
   programs = {

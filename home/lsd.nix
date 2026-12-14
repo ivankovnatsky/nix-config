@@ -1,6 +1,4 @@
 {
-  config,
-  lib,
   pkgs,
   ...
 }:
@@ -11,7 +9,7 @@
   # command.
   # https://github.com/lsd-rs/lsd
   # https://github.com/lsd-rs/lsd/blob/master/README.md#config-file-content
-  home.packages = lib.optionals (!config.flags.preferHomebrew) [ pkgs.lsd ];
+  home.packages = [ pkgs.lsd ];
   home.file = {
     ".config/lsd/config.yaml".text = ''
       color:

@@ -6,15 +6,13 @@
 }:
 
 let
-  inherit (pkgs.stdenv.targetPlatform) isDarwin;
-
   shellAliases = import ./aliases.nix { inherit config lib pkgs; };
 
 in
 {
   home.packages = with pkgs; [
     # Install grc only when config.flags.enableFishShell = true
-    (lib.mkIf (config.flags.enableFishShell && !config.flags.preferHomebrew) grc)
+    (lib.mkIf config.flags.enableFishShell grc)
   ];
 
   # https://github.com/nix-community/home-manager/blob/master/modules/programs/fish.nix
@@ -88,11 +86,6 @@ ${lib.optionalString (config.flags.toolsPrefix != config.home.homeDirectory) ''
       if test -d $HOME/.local/bin
           set -gx PATH $PATH $HOME/.local/bin
       end
-''}${lib.optionalString isDarwin ''
-      # Obsidian CLI
-      if test -d /Applications/Obsidian.app/Contents/MacOS
-          set -gx PATH $PATH /Applications/Obsidian.app/Contents/MacOS
-      end
 ''}
 
       # Git completions; FIXME: remove this once landed in upstream in
@@ -132,27 +125,19 @@ ${lib.optionalString (config.flags.toolsPrefix != config.home.homeDirectory) ''
       #     source $HOME/.env.fish
       # end
     '';
-    plugins =
-      with pkgs.fishPlugins;
-      [
-        { inherit (fzf-fish) name src; }
-        { inherit (grc) name src; }
-        # { inherit (plugin-git) name src; }  # Disabled - using carapace for git completions
-        { inherit (forgit) name src; }
-        { inherit (autopair) name src; }
-        { inherit (puffer) name src; }
-        { inherit (colored-man-pages) name src; }
-        { inherit (git-abbr) name src; }
-        { inherit (fish-bd) name src; }
-        { inherit (done) name src; }
-        { inherit (bass) name src; }
-      ]
-      ++ lib.optionals isDarwin (
-        with pkgs.fishPlugins;
-        [
-          { inherit (macos) name src; }
-        ]
-      );
+    plugins = with pkgs.fishPlugins; [
+      { inherit (fzf-fish) name src; }
+      { inherit (grc) name src; }
+      # { inherit (plugin-git) name src; }  # Disabled - using carapace for git completions
+      { inherit (forgit) name src; }
+      { inherit (autopair) name src; }
+      { inherit (puffer) name src; }
+      { inherit (colored-man-pages) name src; }
+      { inherit (git-abbr) name src; }
+      { inherit (fish-bd) name src; }
+      { inherit (done) name src; }
+      { inherit (bass) name src; }
+    ];
 
     functions = {
       mkcd.body = ''

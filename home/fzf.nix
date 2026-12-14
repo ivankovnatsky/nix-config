@@ -1,18 +1,14 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }:
 
 {
-  home.packages = lib.optionals (!config.flags.preferHomebrew) (
-    with pkgs;
-    [
-      ripgrep
-      fd
-    ]
-  );
+  home.packages = with pkgs; [
+    ripgrep
+    fd
+  ];
 
   programs.fzf = {
     enable = true;

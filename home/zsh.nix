@@ -14,7 +14,7 @@ in
 #   sha256 = "sha256:12gsfifj00rlx8nw1zs6cr0g7jxslxhph4mbkkg7fxsyl811c4ad";
 # };
 {
-  home.packages = lib.optionals (!config.flags.packagesFromTools) [ pkgs.zsh-forgit ];
+  home.packages = [ pkgs.zsh-forgit ];
 
   # https://github.com/nix-community/home-manager/blob/master/modules/programs/zsh.nix
   programs.zsh = {
@@ -85,14 +85,6 @@ in
     envExtra = ''
       export GPG_TTY=$(tty)
 
-${lib.optionalString pkgs.stdenv.targetPlatform.isDarwin ''
-      if [[ -d /usr/local/bin ]]; then
-        export PATH="/usr/local/bin:$PATH"
-      fi
-      if [[ -d /opt/homebrew/bin ]]; then
-        export PATH="/opt/homebrew/bin:$PATH"
-      fi
-''}
       if [[ -d /etc/profiles/per-user/$USER/bin ]]; then
         export PATH="/etc/profiles/per-user/$USER/bin:$PATH"
       fi
@@ -114,11 +106,7 @@ ${lib.optionalString pkgs.stdenv.targetPlatform.isDarwin ''
       if [[ -d ${config.flags.toolsPrefix}/.bun/bin ]]; then
         export PATH=$PATH:${config.flags.toolsPrefix}/.bun/bin
       fi
-${lib.optionalString config.flags.packagesFromTools ''
-      if [[ -d ${config.flags.toolsPrefix}/.go/bin ]]; then
-        export PATH=$PATH:${config.flags.toolsPrefix}/.go/bin
-      fi
-''}
+
       # uv tool install directory
       export UV_TOOL_BIN_DIR="${config.flags.toolsPrefix}/.local/bin"
       export UV_TOOL_DIR="${config.flags.toolsPrefix}/.local/share/uv/tools"
@@ -130,11 +118,6 @@ ${lib.optionalString (config.flags.toolsPrefix != config.home.homeDirectory) ''
       # Claude CLI lives in ~/.local/bin (hardcoded in binary)
       if [[ -d $HOME/.local/bin ]]; then
         export PATH=$PATH:$HOME/.local/bin
-      fi
-''}${lib.optionalString pkgs.stdenv.targetPlatform.isDarwin ''
-      # Obsidian CLI
-      if [[ -d /Applications/Obsidian.app/Contents/MacOS ]]; then
-        export PATH=$PATH:/Applications/Obsidian.app/Contents/MacOS
       fi
 ''}
 

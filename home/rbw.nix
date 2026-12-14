@@ -6,13 +6,7 @@
 }:
 
 let
-  inherit (pkgs.stdenv.targetPlatform) isDarwin;
-
-  configFile =
-    if isDarwin then
-      "${config.home.homeDirectory}/Library/Application Support/rbw/config.json"
-    else
-      "${config.xdg.configHome}/rbw/config.json";
+  configFile = "${config.xdg.configHome}/rbw/config.json";
   pinentryPackage = pkgs.pinentry-tty;
 in
 {

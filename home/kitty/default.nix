@@ -6,10 +6,8 @@
 }:
 
 let
-  inherit (pkgs.stdenv.targetPlatform) isDarwin;
-  fontSizeT = if config.device.graphicsEnv == "xorg" then 8.5 else 10;
-  fontSize = if isDarwin then 13 else fontSizeT;
-  windowPaddingWidth = if isDarwin then 8 else 4;
+  fontSize = if config.device.graphicsEnv == "xorg" then 8.5 else 10;
+  windowPaddingWidth = 4;
 
   # Keybindings:
   # Ctrl + Shift + g -- opens a Pager of the last output
@@ -101,24 +99,10 @@ let
     map ctrl+7 goto_tab 7
     map ctrl+8 goto_tab 8
     map ctrl+9 goto_tab 9
-
-    ${lib.optionalString isDarwin ''
-      map cmd+t launch_tab
-      map cmd+1 goto_tab 1
-      map cmd+2 goto_tab 2
-      map cmd+3 goto_tab 3
-      map cmd+4 goto_tab 4
-      map cmd+5 goto_tab 5
-      map cmd+6 goto_tab 6
-      map cmd+7 goto_tab 7
-      map cmd+8 goto_tab 8
-      map cmd+9 goto_tab 9
-    ''}
   '';
 
 in
 {
-  # Install kitty package on Linux only, use Homebrew on macOS
   home.packages =
     with pkgs;
     lib.optionals pkgs.stdenv.hostPlatform.isLinux [
