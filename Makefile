@@ -9,7 +9,6 @@
 	\
 	trigger-rebuild \
 	\
-	flake-update-darwin-unstable \
 	flake-update-nixos-unstable \
 	flake-update-nixvim \
 	\
@@ -18,8 +17,6 @@
 	rebuild-nixos/a3 \
 	rebuild-nixos/a3-user \
 	\
-	rebuild-darwin \
-	rebuild-darwin-auth \
 	verbose \
 	debug \
 	rebuild \
@@ -29,16 +26,11 @@
 	build \
 	test-build
 
-PLATFORM := $(shell uname)
-# TODO: This is temporary until we figure out how to properly configure nix.conf
-# Currently determinate.nix doesn't support nix.enable in darwin configuration
-# Remove these flags once we have proper nix configuration
 NIX_EXTRA_FLAGS := --extra-experimental-features flakes --extra-experimental-features nix-command
 
 # Use full nix path so targets work even when nix is not in PATH (e.g. after reboot/migration)
 NIX_BIN := /nix/var/nix/profiles/default/bin/nix
 NIX := $(shell command -v nix 2>/dev/null || echo $(NIX_BIN))
-DARWIN_REBUILD := $(shell command -v darwin-rebuild 2>/dev/null || echo $(NIX_BIN) run $(NIX_EXTRA_FLAGS) nix-darwin --)
 NIXOS_REBUILD := $(shell command -v nixos-rebuild 2>/dev/null || echo $(NIX_BIN) run $(NIX_EXTRA_FLAGS) nixpkgs\#nixos-rebuild --)
 REBUILD := $(shell command -v rebuild 2>/dev/null || echo $(NIX_BIN) run $(NIX_EXTRA_FLAGS) .\#rebuild --)
 
@@ -52,12 +44,7 @@ ifdef DEBUG
 COMMON_REBUILD_FLAGS += -vvvvv --print-build-logs
 endif
 
-# Default target will run rebuild based on platform
-ifeq (${PLATFORM}, Darwin)
-default: rebuild-darwin
-else
 default: rebuild-nixos/generic
-endif
 
 verbose:
 	@$(MAKE) VERBOSE=1
@@ -69,13 +56,8 @@ addall:
 	git add -A
 
 # One-time rebuild and exit terminal
-ifeq (${PLATFORM}, Darwin)
-rebuild-once:
-	@$(MAKE) rebuild-darwin && exit
-else
 rebuild-once:
 	@$(MAKE) rebuild-nixos/generic && exit
-endif
 
 # FIXME:
 # ```console
@@ -92,12 +74,6 @@ endif
 trigger-rebuild:
 	while true; do touch .trigger-rebuild && sleep 1; done
 
-flake-update-darwin-unstable:
-	inputs="nixpkgs-darwin-unstable nix-darwin-darwin-unstable home-manager-darwin-unstable nixvim-darwin-unstable nur-darwin-unstable"; \
-	for input in $$inputs; do \
-		$(NIX) flake update ${NIX_EXTRA_FLAGS} --commit-lock-file $$input; \
-	done
-
 flake-update-nixos-unstable:
 	inputs="nixpkgs-nixos-unstable home-manager-nixos-unstable nixvim-nixos-unstable plasma-manager-nixos-unstable sops-nix-nixos-unstable nur-nixos-unstable"; \
 	for input in $$inputs; do \
@@ -105,7 +81,7 @@ flake-update-nixos-unstable:
 	done
 
 flake-update-nixvim:
-	inputs="nixvim-darwin-unstable nixvim-nixos-unstable"; \
+	inputs="nixvim-nixos-unstable"; \
 	for input in $$inputs; do \
 		$(NIX) flake update ${NIX_EXTRA_FLAGS} --commit-lock-file $$input; \
 	done
@@ -114,19 +90,11 @@ flake-update-nixvim:
 # Run with --impure + NIXPKGS_ALLOW_UNFREE=1 to match the auto-rebuild loop
 # (rebuild's main.py in the tools repo sets these), so manual builds reproduce loop env.
 HOSTNAME := $(shell hostname)
-ifeq (${PLATFORM}, Darwin)
-build: addall
-	NIXPKGS_ALLOW_UNFREE=1 $(NIX) build --impure .#darwinConfigurations.${HOSTNAME}.system ${NIX_EXTRA_FLAGS}
-
-test-build:
-	NIXPKGS_ALLOW_UNFREE=1 $(NIX) build --impure .#darwinConfigurations.${HOSTNAME}.system --dry-run ${NIX_EXTRA_FLAGS}
-else
 build: addall
 	NIXPKGS_ALLOW_UNFREE=1 $(NIX) build --impure .#nixosConfigurations.${HOSTNAME}.config.system.build.toplevel ${NIX_EXTRA_FLAGS}
 
 test-build:
 	NIXPKGS_ALLOW_UNFREE=1 $(NIX) build --impure .#nixosConfigurations.${HOSTNAME}.config.system.build.toplevel --dry-run ${NIX_EXTRA_FLAGS}
-endif
 
 # NixOS rebuild targets
 rebuild-nixos/generic: addall
@@ -140,18 +108,6 @@ rebuild-nixos/a3:
 
 rebuild-nixos/a3-user:
 	$(NIXOS_REBUILD) switch $(COMMON_REBUILD_FLAGS) --build-host a3 --sudo
-
-# Darwin-specific rebuild target
-rebuild-darwin: addall
-	# NIXPKGS_ALLOW_UNFREE=1 is needed for unfree packages like codeium when using --impure
-	NIXPKGS_ALLOW_UNFREE=1 sudo -H -E $(DARWIN_REBUILD) switch --impure $(COMMON_REBUILD_FLAGS)
-
-# Same as rebuild-darwin but authenticates GitHub source fetches via a gh token.
-# Use when anonymous GitHub archive downloads fail with HTTP 504 (rate limiting).
-rebuild-darwin-auth: addall
-	NIXPKGS_ALLOW_UNFREE=1 \
-	NIX_CONFIG="access-tokens = github.com=$$(gh auth token)" \
-	sudo -H -E $(DARWIN_REBUILD) switch --impure $(COMMON_REBUILD_FLAGS)
 
 # Simple rebuild via CLI tool (quiet output, notifications)
 rebuild:
