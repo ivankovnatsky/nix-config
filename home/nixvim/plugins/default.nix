@@ -10,6 +10,8 @@
         enable = true;
         settings = {
           filesystem = {
+            # Leave directory buffers to oil.
+            hijack_netrw_behavior = "disabled";
             filtered_items = {
               show_hidden_count = false;
               hide_dotfiles = false;
