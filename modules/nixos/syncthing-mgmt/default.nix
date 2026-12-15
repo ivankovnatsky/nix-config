@@ -297,12 +297,13 @@ in
               optionalString (cfg.localDeviceName != null) ", localDeviceName: $localDeviceName"
             }}' > "$CONFIG_FILE"
 
-          # Piped: the user cannot open the root-only $CONFIG_FILE itself.
-          ${pkgs.coreutils}/bin/cat "$CONFIG_FILE" | ${pkgs.util-linux}/bin/runuser -u ${cfg.user} -- \
+          # A pipe from root can't be reopened as /dev/stdin by the user.
+          ${pkgs.coreutils}/bin/chown ${cfg.user} "$STATE_DIR" "$CONFIG_FILE"
+          ${pkgs.util-linux}/bin/runuser -u ${cfg.user} -- \
             ${config.flags.toolsBin}/syncthing-mgmt declarative \
             --base-url "${cfg.baseUrl}" \
             --config-xml "${cfg.configDir}/config.xml" \
-            --config-file /dev/stdin \
+            --config-file "$CONFIG_FILE" \
             ${optionalString cfg.restart "--restart"}
         '';
       };
