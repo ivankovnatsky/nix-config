@@ -16,6 +16,7 @@
     ./rebuild-diff.nix
     ./remote-build.nix
     ./security.nix
+    ./storage-binds.nix
     ./storage-disk.nix
     ./storage0-disk.nix
     ./sudo.nix
