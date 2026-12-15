@@ -20,6 +20,7 @@
     golangci-lint
     hyperfine
     jq
+    just
     prettier
     nodejs
     pigz
