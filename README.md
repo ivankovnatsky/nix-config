@@ -18,11 +18,13 @@ secrets/               Encrypted secrets managed with sops-nix
 ## Repository visibility
 
 ```console
-gh repo edit ivankovnatsky/nix-config --visibility private --accept-visibility-change-consequences
+gh repo edit ivankovnatsky/nix-config --visibility private \
+  --accept-visibility-change-consequences
 ```
 
 ## GitHub Actions
 
 ```console
-gh api -X PUT repos/ivankovnatsky/nix-config/actions/permissions -F enabled=true -f allowed_actions=all
+gh api -X PUT repos/ivankovnatsky/nix-config/actions/permissions -F \
+  enabled=true -f allowed_actions=all
 ```
