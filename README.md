@@ -19,13 +19,13 @@ secrets/               Encrypted secrets managed with sops-nix
 
 ```console
 # Create the GitHub repo
-gh repo create ivankovnatsky/nix-config --private --disable-wiki
+gh repo create ivankovnatsky/nix-config --public --disable-wiki
 
 # Push main
 git push -u origin main
 
-# Or switch an existing public repo
-gh repo edit ivankovnatsky/nix-config --visibility private \
+# Or switch an existing private repo
+gh repo edit ivankovnatsky/nix-config --visibility public \
   --accept-visibility-change-consequences
 ```
 
