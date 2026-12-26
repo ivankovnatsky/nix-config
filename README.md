@@ -39,20 +39,13 @@ To change something, start in `machines/<hostname>/` and follow its imports.
 
 ## Repo setup
 
-For creating the repo again from scratch:
+Create repo:
 
 ```console
 gh repo create ivankovnatsky/nix-config --public --disable-wiki
 git push -u origin main
 gh api -X PUT repos/ivankovnatsky/nix-config/actions/permissions \
   -F enabled=true -f allowed_actions=all
-```
-
-To make an existing private repo public:
-
-```console
-gh repo edit ivankovnatsky/nix-config --visibility public \
-  --accept-visibility-change-consequences
 ```
 
 ## License
