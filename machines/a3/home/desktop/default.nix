@@ -21,7 +21,6 @@
     ../../../../home/nixvim/plugins/himalaya
     ../../../../home/npm.nix
     ../../../../home/nushell.nix
-    ../../../../home/packages-overlays.nix
     ../../../../home/packages.nix
     ../../../../home/parallel.nix
     ../../../../home/ranger.nix

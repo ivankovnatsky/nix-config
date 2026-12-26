@@ -34,13 +34,7 @@ let
     };
   };
 
-  # 4. Direct packages from other flakes
-  flakeOverlays = {
-    inherit (inputs.username.packages.${system}) username;
-    inherit (inputs.podservice.packages.${system}) podservice;
-  };
-
-  # 5. In-place overrides of upstream nixpkgs derivations
+  # 4. In-place overrides of upstream nixpkgs derivations
   extraOverrides = {
     # kvazaar tests get killed by the macOS sandbox/OOM during ffmpeg pipe
     # tests on aarch64-darwin, breaking ffmpeg-full → pydub → markitdown.
@@ -85,4 +79,4 @@ let
   };
 
 in
-autoOverlays // toolsPackages // masterOverlays // flakeOverlays // extraOverrides
+autoOverlays // toolsPackages // masterOverlays // extraOverrides

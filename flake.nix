@@ -38,12 +38,6 @@
       url = "github:numtide/flake-utils";
     };
 
-    username = {
-      url = "github:ivankovnatsky/username";
-      inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";
-      inputs.flake-utils.follows = "flake-utils";
-    };
-
     # KDE Plasma configuration manager
     plasma-manager-nixos-unstable = {
       url = "github:nix-community/plasma-manager/trunk";
@@ -55,12 +49,6 @@
     sops-nix-nixos-unstable = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs-nixos-unstable";
-    };
-
-    # Pod Service - YouTube to Podcast Feed Service
-    podservice = {
-      url = "github:ivankovnatsky/podservice";
-      inputs.nixpkgs.follows = "nixpkgs-nixos-master";
     };
 
     # tools - declarative configuration manager

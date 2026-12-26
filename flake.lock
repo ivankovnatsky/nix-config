@@ -78,24 +78,6 @@
         "type": "github"
       }
     },
-    "flake-utils_3": {
-      "inputs": {
-        "systems": "systems_4"
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
     "home-manager-nixos-unstable": {
       "inputs": {
         "nixpkgs": [
@@ -250,27 +232,6 @@
         "type": "github"
       }
     },
-    "podservice": {
-      "inputs": {
-        "flake-utils": "flake-utils_2",
-        "nixpkgs": [
-          "nixpkgs-nixos-master"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792781784,
-        "narHash": "sha256-v8X6U721p5vx3U5LQG3VcWOOx+FpRzWRcQ8HAYGU8EE=",
-        "owner": "ivankovnatsky",
-        "repo": "podservice",
-        "rev": "1ddd11f17d1a2ad57d4a47f61d5aff1922e63bf9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ivankovnatsky",
-        "repo": "podservice",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -281,10 +242,8 @@
         "nixvim-nixos-unstable": "nixvim-nixos-unstable",
         "nur-nixos-unstable": "nur-nixos-unstable",
         "plasma-manager-nixos-unstable": "plasma-manager-nixos-unstable",
-        "podservice": "podservice",
         "sops-nix-nixos-unstable": "sops-nix-nixos-unstable",
         "tools": "tools",
-        "username": "username",
         "zapp": "zapp"
       }
     },
@@ -355,24 +314,9 @@
         "type": "github"
       }
     },
-    "systems_4": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
     "tools": {
       "inputs": {
-        "flake-utils": "flake-utils_3",
+        "flake-utils": "flake-utils_2",
         "nixpkgs": "nixpkgs"
       },
       "locked": {
@@ -386,29 +330,6 @@
       "original": {
         "owner": "ivankovnatsky",
         "repo": "tools",
-        "type": "github"
-      }
-    },
-    "username": {
-      "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs-nixos-unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1779545591,
-        "narHash": "sha256-wmZoa8SeWf7CrJA4pBUkepUGChyXEj2UbmnQO2noQQU=",
-        "owner": "ivankovnatsky",
-        "repo": "username",
-        "rev": "48ee671ba29985963a3bfb72d261e77787823fa9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ivankovnatsky",
-        "repo": "username",
         "type": "github"
       }
     },
