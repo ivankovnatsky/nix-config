@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: DeterminateSystems/nix-installer-action@v23
         with:
-          github-token: ${{ secrets.TOOLS_GITHUB_TOKEN || github.token }}
+          github-token: ${{ github.token }}
       - id: list
         run: |
           echo "nixos=$(nix eval --json .#nixosConfigurations --apply builtins.attrNames)" >> "$GITHUB_OUTPUT"
@@ -32,5 +32,5 @@ jobs:
       - uses: actions/checkout@v7
       - uses: DeterminateSystems/nix-installer-action@v23
         with:
-          github-token: ${{ secrets.TOOLS_GITHUB_TOKEN || github.token }}
+          github-token: ${{ github.token }}
       - run: nix eval --raw ".#nixosConfigurations.\"${{ matrix.machine }}\".config.system.build.toplevel.drvPath"
