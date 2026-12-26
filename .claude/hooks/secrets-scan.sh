@@ -17,18 +17,18 @@ case "$FILE_PATH" in
   ;;
 esac
 
-# Skip if gitleaks is not installed
-GITLEAKS=$(command -v gitleaks || echo "/etc/profiles/per-user/ivan/bin/gitleaks")
-if [ ! -x "$GITLEAKS" ]; then
+# Skip if no scanner is installed
+SCANNER=$(command -v betterleaks || command -v gitleaks)
+if [ -z "$SCANNER" ]; then
   exit 0
 fi
 
 # Scan file contents via stdin subcommand (no temp dir needed)
-RESULT=$(cat "$FILE_PATH" | "$GITLEAKS" stdin --no-banner --no-color --exit-code 1 2>&1)
+RESULT=$(cat "$FILE_PATH" | "$SCANNER" stdin --no-banner --no-color --exit-code 1 2>&1)
 EXIT_CODE=$?
 
 if [ $EXIT_CODE -ne 0 ]; then
-  echo "BLOCKED: gitleaks detected potential secrets in $FILE_PATH"
+  echo "BLOCKED: potential secrets detected in $FILE_PATH"
   echo "$RESULT"
   echo ""
   echo "If this is a false positive, add a 'gitleaks:allow' comment on the line."
